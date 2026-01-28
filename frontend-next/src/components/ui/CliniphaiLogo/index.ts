@@ -1,0 +1,4 @@
+export { CliniphaiLogo } from './CliniphaiLogo';
+
+
+

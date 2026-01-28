@@ -1,0 +1,70 @@
+// SidebarUserMenu styles
+.sidebar-user-menu__trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2);
+  border-radius: var(--radius-2);
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: var(--gray-a2);
+  }
+}
+
+.sidebar-user-menu__avatar {
+  flex-shrink: 0;
+}
+
+.sidebar-user-menu__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: var(--space-0);
+}
+
+.sidebar-user-menu__name {
+  margin-bottom: calc(var(--space-1) * -1);
+}
+
+.sidebar-user-menu__email {
+}
+
+.sidebar-user-menu__dropdown {
+  min-width: 280px;
+}
+
+.sidebar-user-menu__dropdown-header {
+  padding: var(--space-2) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.sidebar-user-menu__icon {
+  width: 16px;
+  height: 16px;
+}
+
+.sidebar-user-menu__logout {
+}
+
+.sidebar-user-menu__avatar-fallback {
+}
+
+.sidebar-user-menu__select-system-popover {
+  min-width: 280px;
+}
+
+.sidebar-user-menu__org-item {
+  &:hover {
+    background: var(--gray-a2);
+  }
+}
+
+
+

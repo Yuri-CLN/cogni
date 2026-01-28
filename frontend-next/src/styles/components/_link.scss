@@ -1,0 +1,13 @@
+// Component: Link
+// Styles for Link component
+
+.link {
+  // Base link styles
+  // Add custom styles here as needed
+
+  // Size variants - sizes are handled by Radix UI, but we add classes for consistency
+  &_size {
+    // Size classes are added for consistency with other components
+    // Actual sizing is handled by Radix UI Link component
+  }
+}

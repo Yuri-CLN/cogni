@@ -1,0 +1,210 @@
+.progress-circle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &__svg {
+    display: block;
+    overflow: visible;
+  }
+
+  &__background {
+    stroke: var(--gray-5);
+    transition: stroke 0.2s ease;
+
+    &--default {
+      stroke: var(--gray-5) !important;
+    }
+  }
+
+  &__progress {
+    stroke-linecap: round;
+    transition:
+      stroke-dashoffset 0.3s ease-out,
+      stroke 0.2s ease;
+
+    &--animated {
+      transition:
+        stroke-dashoffset 0.3s ease-out,
+        stroke 0.2s ease;
+    }
+
+    &_color--primary {
+      stroke: var(--blue-9) !important;
+    }
+
+    &_color--secondary {
+      stroke: var(--gray-9) !important;
+    }
+
+    &_color--success {
+      stroke: var(--jade-9) !important;
+    }
+
+    &_color--warning {
+      stroke: var(--amber-9) !important;
+    }
+
+    &_color--error {
+      stroke: var(--crimson-9) !important;
+    }
+
+    &_color--info {
+      stroke: var(--blue-9) !important;
+    }
+
+    &_color--destructive {
+      stroke: var(--ruby-9) !important;
+    }
+
+    &_color--default {
+      stroke: var(--gray-9) !important;
+    }
+  }
+
+  &__content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 600;
+    color: var(--gray-12);
+  }
+
+  &__value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Size modifiers
+  &_size--xsmall {
+    .progress-circle__content {
+      font-size: var(--font-size-1);
+      line-height: var(--line-height-1);
+    }
+  }
+
+  &_size--small {
+    .progress-circle__content {
+      font-size: var(--font-size-2);
+      line-height: var(--line-height-2);
+    }
+  }
+
+  &_size--medium {
+    .progress-circle__content {
+      font-size: var(--font-size-3);
+      line-height: var(--line-height-3);
+    }
+  }
+
+  &_size--large {
+    .progress-circle__content {
+      font-size: var(--font-size-4);
+      line-height: var(--line-height-4);
+    }
+  }
+
+  &_size--xlarge {
+    .progress-circle__content {
+      font-size: var(--font-size-5);
+      line-height: var(--line-height-5);
+    }
+  }
+
+  &_size--xxlarge {
+    .progress-circle__content {
+      font-size: var(--font-size-6);
+      line-height: var(--line-height-6);
+    }
+  }
+
+  // Color modifiers
+  &_color--default {
+    .progress-circle__progress {
+      stroke: var(--secondary-9);
+    }
+  }
+
+  &_color--primary {
+    .progress-circle__progress {
+      stroke: var(--accent-9);
+    }
+  }
+
+  &_color--secondary {
+    .progress-circle__progress {
+      stroke: var(--secondary-9);
+    }
+  }
+
+  &_color--success {
+    .progress-circle__progress {
+      stroke: var(--success-9);
+    }
+  }
+
+  &_color--warning {
+    .progress-circle__progress {
+      stroke: var(--warning-9);
+    }
+  }
+
+  &_color--error {
+    .progress-circle__progress {
+      stroke: var(--error-9);
+    }
+  }
+
+  &_color--info {
+    .progress-circle__progress {
+      stroke: var(--info-9);
+    }
+  }
+
+  &_color--destructive {
+    .progress-circle__progress {
+      stroke: var(--error-9);
+    }
+  }
+
+  // Variant modifiers
+  &_variant--solid {
+    .progress-circle__progress {
+      opacity: 1;
+    }
+  }
+
+  &_variant--classic {
+    .progress-circle__background {
+      stroke: var(--secondary-6);
+    }
+
+    .progress-circle__progress {
+      opacity: 0.9;
+    }
+  }
+
+  // High contrast mode
+  &[data-high-contrast='true'] {
+    .progress-circle__progress {
+      stroke-width: calc(var(--progress-circle-stroke-width, 5) + 1);
+    }
+  }
+
+  // Accessibility
+  @media (prefers-reduced-motion: reduce) {
+    .progress-circle__progress {
+      transition: none;
+    }
+  }
+
+  // Hover effects (for interactive use cases)
+  &:hover {
+    .progress-circle__progress {
+      opacity: 0.8;
+    }
+  }
+}

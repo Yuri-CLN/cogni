@@ -1,0 +1,182 @@
+.create-assignment-modal {
+
+  --max-width: 1000px;
+
+  &__panel {
+    min-width: 0;
+  }
+
+  &__panel--left {
+    .card__header {
+      --card-padding: var(--space-4) !important;
+    }
+
+    //width: 240px;
+    flex-shrink: 0;
+  }
+
+  &__panel--right {
+    flex: 1;
+
+    .tabs__content:not([data-state="inactive"]) {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+
+  &__panel-content {
+    padding: var(--card-padding);
+  }
+
+  &__type-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: 360px 1fr 360px;
+    gap: 0;
+    min-height: 600px;
+
+    .card__header_size--xsmall {
+      --card-padding: var(--space-4) !important;
+    }
+
+    .card_isPanel {
+      flex: 1;
+
+      form {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    flex: 1;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--gray-6);
+  }
+
+  &__label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--gray-12);
+    margin-bottom: 8px;
+  }
+
+  &__hint {
+    font-size: 0.75rem;
+    color: var(--gray-10);
+    margin-top: 6px;
+  }
+
+  &__callout {
+    width: 100%;
+  }
+
+  &__checklist {
+    border: 1px solid var(--gray-6);
+    border-radius: 6px;
+    padding: 12px;
+    max-height: 300px;
+    overflow: auto;
+    background-color: var(--gray-1);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &--large {
+      max-height: 400px;
+    }
+  }
+
+  &__check-item {
+    border-radius: 6px;
+    min-height: auto;
+  }
+
+  &__locale-divider {
+    height: 1px;
+    width: 100%;
+    background: var(--gray-6);
+    margin: var(--space-1) 0;
+  }
+
+  // Common properties
+  &__common {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__common-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  &__common-communication {
+    display: flex;
+    //align-items: center;
+    //gap: 12px;
+
+    .create-assignment-modal__label {
+      margin: 0;
+      white-space: nowrap;
+    }
+  }
+
+  &__common-title {
+    //display: grid;
+    //grid-template-columns: auto auto 1fr;
+    //gap: 20px;
+    //align-items: center;
+
+    .create-assignment-modal__label {
+      margin: 0;
+      white-space: nowrap;
+    }
+  }
+
+  .dialog__body__content {
+    padding: 0 !important;
+  }
+}
+
+// Styles for Dialog content
+.dialog__content.create-assignment-modal {
+  max-width: 1200px;
+  width: 90vw;
+}
+
+
+

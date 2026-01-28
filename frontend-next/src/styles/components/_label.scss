@@ -1,0 +1,13 @@
+.label {
+  display: inline-flex;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gray-12);
+
+  // margin-bottom: 4px;
+
+  &__required {
+    color: var(--red-11);
+    margin-left: 2px;
+  }
+}

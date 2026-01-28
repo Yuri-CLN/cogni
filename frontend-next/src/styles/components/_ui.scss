@@ -1,0 +1,132 @@
+// Centralized imports for all design system component styles
+// This file imports all SCSS files for components from Radix UI, UI, and Smart groups
+
+// ============================================
+// Radix UI Components - Layout
+// ============================================
+@use './_box.scss' as *;
+@use './_flex.scss' as *;
+@use './_grid.scss' as *;
+@use './_container.scss' as *;
+@use './_section.scss' as *;
+@use './_inset.scss' as *;
+@use './_row.scss' as *;
+
+// ============================================
+// Radix UI Components - Typography
+// ============================================
+@use './_text.scss' as *;
+@use './_heading.scss' as *;
+@use './_code.scss' as *;
+@use './_blockquote.scss' as *;
+@use './_quote.scss' as *;
+@use './_em.scss' as *;
+@use './_strong.scss' as *;
+@use './_kbd.scss' as *;
+
+// ============================================
+// Radix UI Components - Buttons
+// ============================================
+@use './_button.scss' as *;
+@use './_icon-button.scss' as *;
+
+// ============================================
+// Radix UI Components - Cards
+// ============================================
+@use './_card.scss' as *;
+
+// ============================================
+// Radix UI Components - Badges
+// ============================================
+@use './_badge.scss' as *;
+
+// ============================================
+// Radix UI Components - Forms
+// ============================================
+@use './_text-field.scss' as *;
+@use './_date-field.scss' as *;
+@use './_date-picker.scss' as *;
+@use './_text-area.scss' as *;
+@use './_select.scss' as *;
+@use './_checkbox.scss' as *;
+@use './_radio.scss' as *;
+@use './_radio-group.scss' as *;
+@use './_switch.scss' as *;
+@use './_slider.scss' as *;
+@use './_label.scss' as *;
+
+// ============================================
+// Radix UI Components - Navigation
+// ============================================
+@use './_tabs.scss' as *;
+@use './_tab-nav.scss' as *;
+@use './_link.scss' as *;
+@use './_breadcrumb.scss' as *;
+
+// ============================================
+// Radix UI Components - Overlays
+// ============================================
+@use './_dialog.scss' as *;
+@use './_alert-dialog.scss' as *;
+@use './_popover.scss' as *;
+@use './_hover-card.scss' as *;
+@use './_tooltip.scss' as *;
+@use './_dropdown-menu.scss' as *;
+@use './_context-menu.scss' as *;
+
+// ============================================
+// Radix UI Components - Data Display
+// ============================================
+@use './_table.scss' as *;
+@use './_avatar.scss' as *;
+@use './_progress.scss' as *;
+@use './_progress-circle.scss' as *;
+@use './_skeleton.scss' as *;
+@use './_spinner.scss' as *;
+
+// ============================================
+// Radix UI Components - Other
+// ============================================
+@use './_separator.scss' as *;
+@use './_divider.scss' as *;
+@use './_visually-hidden.scss' as *;
+@use './_portal.scss' as *;
+@use './_accessible-icon.scss' as *;
+@use './_reset.scss' as *;
+@use './_slot.scss' as *;
+@use './_aspect-ratio.scss' as *;
+@use './_list.scss' as *;
+@use './_list-item.scss' as *;
+@use './_callout.scss' as *;
+@use './_data-list.scss' as *;
+@use './_checkbox-cards.scss' as *;
+@use './_checkbox-group.scss' as *;
+@use './_radio-cards.scss' as *;
+@use './_segmented-control.scss' as *;
+
+// ============================================
+// UI Components (not Radix wrappers, not Smart)
+// ============================================
+@use './_alert.scss' as *;
+@use './_copy-to-clipboard.scss' as *;
+@use './_decorative-box.scss' as *;
+@use './_empty-content.scss' as *;
+@use './_file-icon.scss' as *;
+@use './FileFormatIcon.scss' as *;
+@use './_help-text.scss' as *;
+@use './_hint.scss' as *;
+@use './_icon-box.scss' as *;
+@use './_page-header.scss' as *;
+@use './_scroll-area.scss' as *;
+@use './_typography.scss' as *;
+@use './_toast.scss' as *;
+@use './_data-cell.scss' as *;
+@use './_new-data-grid.scss' as *;
+
+// ============================================
+// Smart Components (with business logic)
+// ============================================
+@use './_status-chip.scss' as *;
+@use './_assignment-type-badge.scss' as *;
+@use './_project-priority-badge.scss' as *;
+@use './_methodology-badge.scss' as *;

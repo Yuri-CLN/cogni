@@ -1,0 +1,25 @@
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+
+export interface UIState {
+  sidebarCollapsed: boolean;
+}
+
+const initialState: UIState = {
+  sidebarCollapsed: false,
+};
+
+const uiSlice = createSlice({
+  name: 'ui',
+  initialState,
+  reducers: {
+    toggleSidebar(state) {
+      state.sidebarCollapsed = !state.sidebarCollapsed;
+    },
+    setSidebarCollapsed(state, action: PayloadAction<boolean>) {
+      state.sidebarCollapsed = action.payload;
+    },
+  },
+});
+
+export const { toggleSidebar, setSidebarCollapsed } = uiSlice.actions;
+export const uiReducer = uiSlice.reducer;

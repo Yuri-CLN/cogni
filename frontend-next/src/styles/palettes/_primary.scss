@@ -1,0 +1,67 @@
+// Primary color palette - aliases for blue palette
+// Primary and accent are now the same color from Radix UI (blue)
+
+:root,
+.light,
+.light-theme {
+  --primary-1: var(--accent-1);
+  --primary-2: var(--accent-2);
+  --primary-3: var(--accent-3);
+  --primary-4: var(--accent-4);
+  --primary-5: var(--accent-5);
+  --primary-6: var(--accent-6);
+  --primary-7: var(--accent-7);
+  --primary-8: var(--accent-8);
+  --primary-9: var(--accent-9);
+  --primary-10: var(--accent-10);
+  --primary-11: var(--accent-11);
+  --primary-12: var(--accent-12);
+  --primary-a1: var(--accent-a1);
+  --primary-a2: var(--accent-a2);
+  --primary-a3: var(--accent-a3);
+  --primary-a4: var(--accent-a4);
+  --primary-a5: var(--accent-a5);
+  --primary-a6: var(--accent-a6);
+  --primary-a7: var(--accent-a7);
+  --primary-a8: var(--accent-a8);
+  --primary-a9: var(--accent-a9);
+  --primary-a10: var(--accent-a10);
+  --primary-a11: var(--accent-a11);
+  --primary-a12: var(--accent-a12);
+  --primary-contrast: var(--accent-contrast);
+  --primary-surface: var(--accent-surface);
+  --primary-indicator: var(--accent-indicator);
+  --primary-track: var(--accent-track);
+}
+
+.dark,
+.dark-theme {
+  --primary-1: var(--accent-1);
+  --primary-2: var(--accent-2);
+  --primary-3: var(--accent-3);
+  --primary-4: var(--accent-4);
+  --primary-5: var(--accent-5);
+  --primary-6: var(--accent-6);
+  --primary-7: var(--accent-7);
+  --primary-8: var(--accent-8);
+  --primary-9: var(--accent-9);
+  --primary-10: var(--accent-10);
+  --primary-11: var(--accent-11);
+  --primary-12: var(--accent-12);
+  --primary-a1: var(--accent-a1);
+  --primary-a2: var(--accent-a2);
+  --primary-a3: var(--accent-a3);
+  --primary-a4: var(--accent-a4);
+  --primary-a5: var(--accent-a5);
+  --primary-a6: var(--accent-a6);
+  --primary-a7: var(--accent-a7);
+  --primary-a8: var(--accent-a8);
+  --primary-a9: var(--accent-a9);
+  --primary-a10: var(--accent-a10);
+  --primary-a11: var(--accent-a11);
+  --primary-a12: var(--accent-a12);
+  --primary-contrast: var(--accent-contrast);
+  --primary-surface: var(--accent-surface);
+  --primary-indicator: var(--accent-indicator);
+  --primary-track: var(--accent-track);
+}

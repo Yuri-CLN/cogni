@@ -1,0 +1,4 @@
+export { LocaleTag } from './LocaleTag';
+
+
+

@@ -1,0 +1,230 @@
+// Global styles file
+// Contains global utility classes and styles that need to be available app-wide
+
+// ============================================================================
+// Loader wrapper styles
+// ============================================================================
+// These styles were moved from src/components/ui/Loader/styles.module.css
+// They were originally :global() selectors in CSS Modules, but CSS Modules
+// requires at least one local class or id in pure selectors.
+// Source: src/components/ui/Loader/styles.module.css (lines 128-223)
+
+.loader-wrapper-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+// Card with loader wrapper
+// Source: src/components/ui/Loader/styles.module.css (line 140)
+.rt-Card:has(.loader-wrapper-empty) {
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  height: 100%;
+}
+
+// Source: src/components/ui/Loader/styles.module.css (line 147)
+.rt-Card .loader-wrapper-empty {
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+
+// Grid item with loader wrapper - ensure it stretches
+// Source: src/components/ui/Loader/styles.module.css (line 154)
+[style*='grid'] > *:has(.loader-wrapper-empty) {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+// Direct child of grid with loader-wrapper-empty
+// Source: src/components/ui/Loader/styles.module.css (line 162)
+[style*='grid'] > .loader-wrapper-empty {
+  height: 100%;
+  min-height: 0;
+  align-self: stretch;
+}
+
+// Page section and container with loader wrapper
+// Source: src/components/ui/Loader/styles.module.css (line 169)
+.page__section:has(.loader-wrapper-empty) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+// Source: src/components/ui/Loader/styles.module.css (line 176)
+.page__container:has(.loader-wrapper-empty) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+// Source: src/components/ui/Loader/styles.module.css (line 183)
+.page__container > *:not(.loader-wrapper-empty) {
+  flex-shrink: 0;
+}
+
+// Grid container that should stretch
+// Source: src/components/ui/Loader/styles.module.css (line 188)
+.page__container [style*='grid']:has(.loader-wrapper-empty),
+.dashboards-grid:has(.loader-wrapper-empty) {
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+// Grid items in dashboards grid
+// Source: src/components/ui/Loader/styles.module.css (line 196)
+.dashboards-grid > *:has(.loader-wrapper-empty) {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+// Source: src/components/ui/Loader/styles.module.css (line 203)
+.dashboards-grid > .loader-wrapper-empty {
+  height: 100%;
+  min-height: 0;
+  align-self: stretch;
+}
+
+// EmptyContent with loader
+// Source: src/components/ui/Loader/styles.module.css (line 210)
+.empty-content:has([class*='loader']) {
+  flex: 1;
+  min-height: 0;
+  padding: 0 !important;
+}
+
+// Source: src/components/ui/Loader/styles.module.css (line 216)
+.empty-content:has([class*='loader']) .empty-content__inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+// ============================================================================
+// TanstackTable Global Styles
+// ============================================================================
+// Base table container styles (only for TanstackTable)
+.table-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+
+  &.table_dividers {
+    .table__row {
+      .table__cell,
+      .table__header-cell {
+        border-right: 1px solid var(--gray-6);
+
+        &:last-child {
+          border-right: none;
+        }
+      }
+    }
+  }
+}
+
+// TanstackTable-specific overrides
+.table-container.tanstack-table {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.table-container.tanstack-table .table {
+  min-width: fit-content;
+  width: 100%;
+}
+
+.table-container.tanstack-table .table__header {
+  width: 100%;
+  min-width: 100%;
+  max-width: 100%;
+}
+
+.table-container.tanstack-table .table__header-cell {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-11);
+  white-space: nowrap;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+.table-container.tanstack-table .table__header-cell.rt-TableColumnHeaderCell {
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+.table-container.tanstack-table .table__cell {
+  font-size: 0.876rem;
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+.table-container.tanstack-table .table__cell.rt-TableCell {
+  text-align: left !important;
+  justify-content: flex-start !important;
+}
+
+// Clickable rows styles (only for body rows, not header)
+.table-container.tanstack-table-clickable .table__body > .table__row {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: var(--gray-2);
+  }
+}
+
+// ============================================================================
+// Global CSS Variables
+// ============================================================================
+// These variables are used throughout the application
+
+:root {
+  // Table-specific variables
+  --table-columns: 1fr;
+  --color-surface: var(--gray-1);
+}
+
+// ============================================================================
+// Loading Bar Animation
+// ============================================================================
+// Animation for the minimal loading bar at the top of the page
+
+@keyframes loading-bar {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  50% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-loading-bar {
+  animation: loading-bar 1s ease-in-out infinite;
+}

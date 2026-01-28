@@ -1,0 +1,245 @@
+.alert {
+  --alert-bg: var(--gray-a2);
+  --alert-border: transparent;
+  --alert-color: var(--text-primary);
+
+  // --alert-desc-color: var(--text-secondary);
+  --alert-radius: var(--radius-2);
+  --alert-padding: var(--space-2);
+  --alert-title-font-size: 1rem;
+  --alert-font-size: 1rem;
+  --alert-icon-color: inherit;
+  --alert-icon-size: 1.5rem;
+  --alert-close-size: 1.25rem;
+  --alert-shadow: none;
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--alert-padding);
+  padding: var(--alert-padding, 12px);
+  border-radius: var(--alert-radius, 8px);
+  background: var(--alert-bg, #f8f9fa);
+  border: 1px solid var(--alert-border, #e5e7eb);
+  color: var(--alert-color, #222);
+  transition: all 0.2s ease-out;
+
+  &__wrapper {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto;
+    grid-template-areas:
+      'icon content actions'
+      'icon content actions';
+    align-items: flex-start;
+    gap: var(--alert-padding, 12px);
+    width: 100%;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    display: flex;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--alert-icon-size, 1.5rem);
+    color: var(--alert-color, #222);
+    grid-area: icon;
+  }
+
+  &__content {
+    color: var(--alert-color, #222);
+    grid-area: content;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__title {
+    font-weight: 600;
+    font-size: var(--alert-title-font-size, 1rem);
+    color: var(--alert-title-color, --alert-color, inherit);
+
+    // margin-bottom: 2px;
+  }
+
+  &__description {
+    font-size: calc(var(--alert-font-size, 1rem) * 1);
+    color: var(--alert-desc-color, --alert-color, #222);
+    opacity: 0.8;
+  }
+
+  &__actions {
+    margin-left: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__close {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    color: inherit;
+    opacity: 0.72;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    &:focus {
+      outline: 2px solid currentcolor;
+      outline-offset: -2px;
+    }
+  }
+
+  // Size modifiers
+  &_size--xsmall {
+    --alert-padding: var(--space-2);
+    --alert-icon-size: var(--space-4);
+    --alert-font-size: var(--space-3);
+    --alert-radius: var(--radius-4);
+    --alert-title-font-size: var(--space-3);
+  }
+
+  &_size--small {
+    --alert-padding: var(--space-3);
+    --alert-icon-size: calc(var(--space-4) * 1.25);
+    --alert-title-font-size: calc(var(--space-3) * 1.25);
+    --alert-font-size: calc(var(--space-3) * 1);
+    --alert-radius: var(--radius-4);
+  }
+
+  &_size--medium {
+    --alert-padding: var(--space-4);
+    --alert-icon-size: calc(var(--space-4) * 1.25);
+    --alert-title-font-size: calc(var(--space-3) * 1.25);
+    --alert-font-size: calc(var(--space-3) * 1.25);
+    --alert-radius: var(--radius-4);
+  }
+
+  &_size--large {
+    --alert-padding: var(--space-3);
+    --alert-icon-size: calc(var(--space-4) * 1.5);
+    --alert-title-font-size: calc(var(--space-4) * 1.1);
+    --alert-font-size: calc(var(--space-4) * 1);
+    --alert-radius: var(--radius-4);
+  }
+
+  // Variant modifiers
+  &.alert_variant--solid {
+    &.alert_color--default {
+      --alert-bg: var(--gray-a3);
+    }
+
+    &.alert_color--primary {
+      --alert-color: var(--accent-contrast);
+      --alert-desc-color: var(--accent-contrast);
+      --alert-bg: var(--accent-main);
+    }
+
+    &.alert_color--secondary {
+      --alert-color: var(--secondary-contrast);
+      --alert-bg: var(--gray-darkest);
+    }
+
+    &.alert_color--error {
+      --alert-color: var(--error-contrast);
+      --alert-bg: var(--error-main);
+    }
+
+    &.alert_color--warning {
+      --alert-color: var(--warning-contrast);
+      --alert-bg: var(--warning-main);
+    }
+
+    &.alert_color--success {
+      --alert-color: var(--success-contrast);
+      --alert-bg: var(--success-main);
+    }
+
+    &.alert_color--info {
+      --alert-color: var(--info-contrast);
+      --alert-bg: var(--info-main);
+    }
+
+    &.alert_color--feature {
+      --alert-color: var(--feature-contrast);
+      --alert-bg: var(--feature-main);
+    }
+  }
+
+  &.alert_variant--soft {
+    &.alert_color--default {
+      --alert-bg: var(--gray-a1);
+      --alert-border: var(--gray-a3);
+    }
+
+    &.alert_color--primary {
+      --alert-bg: var(--accent-a2);
+      --alert-border: var(--accent-a3);
+      --alert-color: var(--accent-9);
+      --alert-title-color: var(--accent-darkest);
+      --alert-desc-color: var(--accent-darkest);
+    }
+
+    &.alert_color--secondary {
+      --alert-bg: var(--secondary-a2);
+      --alert-border: var(--secondary-a3);
+      --alert-color: var(--secondary-9);
+      --alert-title-color: var(--text-primary);
+      --alert-desc-color: var(--text-secondary);
+    }
+
+    &.alert_color--error {
+      --alert-bg: var(--error-a2);
+      --alert-border: var(--error-a3);
+      --alert-color: var(--error-9);
+      --alert-title-color: var(--error-darkest);
+      --alert-desc-color: var(--error-darkest);
+    }
+
+    &.alert_color--warning {
+      --alert-bg: var(--warning-a2);
+      --alert-border: var(--warning-a3);
+      --alert-color: var(--warning-9);
+      --alert-title-color: var(--warning-darkest);
+      --alert-desc-color: var(--warning-darkest);
+    }
+
+    &.alert_color--success {
+      --alert-bg: var(--success-a2);
+      --alert-border: var(--success-a3);
+      --alert-color: var(--success-9);
+      --alert-title-color: var(--success-darkest);
+      --alert-desc-color: var(--success-darkest);
+    }
+
+    &.alert_color--info {
+      --alert-bg: var(--info-a2);
+      --alert-border: var(--info-a3);
+      --alert-color: var(--info-9);
+      --alert-title-color: var(--info-darkest);
+      --alert-desc-color: var(--info-darkest);
+    }
+
+    &.alert_color--feature {
+    }
+  }
+
+  &.alert_variant--surface {
+  }
+
+  &.alert_variant--outlined {
+  }
+
+  &.alert_variant--ghost {
+    --alert-shadow: var(--default-shadow);
+    --alert-bg: transparent;
+  }
+}

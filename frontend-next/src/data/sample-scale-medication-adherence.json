@@ -1,0 +1,107 @@
+{
+  "scale_name": "Medication Adherence Scale",
+  "language": "uk",
+  "version": "1.0",
+  "items": [
+    {
+      "item_id": "Q1",
+      "item_text": "Як часто ви забуваєте приймати ліки?",
+      "item_text_en": "How often do you forget to take your medication?",
+      "response_options": [
+        "Ніколи",
+        "Рідко",
+        "Іноді",
+        "Часто",
+        "Завжди"
+      ],
+      "response_options_en": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often",
+        "Always"
+      ],
+      "concept": "forgetting"
+    },
+    {
+      "item_id": "Q2",
+      "item_text": "Чи приймаєте ви ліки в правильний час?",
+      "item_text_en": "Do you take your medication at the right time?",
+      "response_options": [
+        "Завжди",
+        "Часто",
+        "Іноді",
+        "Рідко",
+        "Ніколи"
+      ],
+      "response_options_en": [
+        "Always",
+        "Often",
+        "Sometimes",
+        "Rarely",
+        "Never"
+      ],
+      "concept": "timing"
+    },
+    {
+      "item_id": "Q3",
+      "item_text": "Чи пропускаєте ви прийом ліків, коли відчуваєте себе добре?",
+      "item_text_en": "Do you skip taking your medication when you feel well?",
+      "response_options": [
+        "Ніколи",
+        "Рідко",
+        "Іноді",
+        "Часто",
+        "Завжди"
+      ],
+      "response_options_en": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often",
+        "Always"
+      ],
+      "concept": "skipping_when_well"
+    },
+    {
+      "item_id": "Q4",
+      "item_text": "Чи зменшуєте ви дозу ліків, коли відчуваєте побічні ефекти?",
+      "item_text_en": "Do you reduce your medication dose when you experience side effects?",
+      "response_options": [
+        "Ніколи",
+        "Рідко",
+        "Іноді",
+        "Часто",
+        "Завжди"
+      ],
+      "response_options_en": [
+        "Never",
+        "Rarely",
+        "Sometimes",
+        "Often",
+        "Always"
+      ],
+      "concept": "dose_reduction"
+    },
+    {
+      "item_id": "Q5",
+      "item_text": "Наскільки важливо для вас приймати ліки точно за призначенням?",
+      "item_text_en": "How important is it for you to take your medication exactly as prescribed?",
+      "response_options": [
+        "Дуже важливо",
+        "Важливо",
+        "Дещо важливо",
+        "Не дуже важливо",
+        "Зовсім не важливо"
+      ],
+      "response_options_en": [
+        "Very important",
+        "Important",
+        "Somewhat important",
+        "Not very important",
+        "Not important at all"
+      ],
+      "concept": "importance"
+    }
+  ]
+}

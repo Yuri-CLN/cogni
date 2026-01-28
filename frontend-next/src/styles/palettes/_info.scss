@@ -1,0 +1,62 @@
+:root, .light, .light-theme  {
+  --info-25: #f5feff;
+  --info-50: #ecfdff;
+  --info-100: #cff9fe;
+  --info-200: #a5f0fc;
+  --info-300: #67e3f9;
+  --info-400: #2ce;
+  --info-500: #06aed4;
+  --info-600: #088ab2;
+  --info-700: #0e7090;
+  --info-800: #155b75;
+  --info-900: #164c63;
+  --info-950: #0d2d3a;
+}
+
+
+.dark, .dark-theme {
+  --info-950: #f5feff;
+  --info-900: #ecfdff;
+  --info-800: #cff9fe;
+  --info-700: #a5f0fc;
+  --info-600: #67e3f9;
+  --info-500: #2ce;
+  --info-400: #06aed4;
+  --info-300: #088ab2;
+  --info-200: #0e7090;
+  --info-100: #155b75;
+  --info-50: #164c63;
+  --info-25: #0d2d3a;
+}
+
+
+:root {
+  --info-1: var(--cyan-1);
+  --info-2: var(--cyan-2);
+  --info-3: var(--cyan-3);
+  --info-4: var(--cyan-4);
+  --info-5: var(--cyan-5);
+  --info-6: var(--cyan-6);
+  --info-7: var(--cyan-7);
+  --info-8: var(--cyan-8);
+  --info-9: var(--cyan-9);
+  --info-10: var(--cyan-10);
+  --info-11: var(--cyan-11);
+  --info-12: var(--cyan-12);
+  --info-a1: var(--cyan-a1);
+  --info-a2: var(--cyan-a2);
+  --info-a3: var(--cyan-a3);
+  --info-a4: var(--cyan-a4);
+  --info-a5: var(--cyan-a5);
+  --info-a6: var(--cyan-a6);
+  --info-a7: var(--cyan-a7);
+  --info-a8: var(--cyan-a8);
+  --info-a9: var(--cyan-a9);
+  --info-a10: var(--cyan-a10);
+  --info-a11: var(--cyan-a11);
+  --info-a12: var(--cyan-a12);
+  --info-contrast: var(--cyan-contrast);
+  --info-surface: var(--cyan-surface);
+  --info-indicator: var(--cyan-indicator);
+  --info-track: var(--cyan-track);
+}

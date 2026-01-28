@@ -1,0 +1,36 @@
+//////////////////////////////////////////////////////
+
+:root{
+  --white: #fff;
+  --white-a1: #ffffff0d;
+  --white-a2: #ffffff1a;
+  --white-a3: #ffffff26;
+  --white-a4: #fff3;
+  --white-a5: #ffffff4d;
+  --white-a6: #fff6;
+  --white-a7: #ffffff80;
+  --white-a8: #fff9;
+  --white-a9: #ffffffb3;
+  --white-a10: #fffc;
+  --white-a11: #ffffffe6;
+  --white-a12: #fffffff2;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root {
+      --white-a1: color(display-p3 1 1 1/5%);
+      --white-a2: color(display-p3 1 1 1/10%);
+      --white-a3: color(display-p3 1 1 1/15%);
+      --white-a4: color(display-p3 1 1 1/20%);
+      --white-a5: color(display-p3 1 1 1/30%);
+      --white-a6: color(display-p3 1 1 1/40%);
+      --white-a7: color(display-p3 1 1 1/50%);
+      --white-a8: color(display-p3 1 1 1/60%);
+      --white-a9: color(display-p3 1 1 1/70%);
+      --white-a10: color(display-p3 1 1 1/80%);
+      --white-a11: color(display-p3 1 1 1/90%);
+      --white-a12: color(display-p3 1 1 1/95%);
+    }
+  }
+}

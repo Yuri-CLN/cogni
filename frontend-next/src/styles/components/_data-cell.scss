@@ -1,0 +1,404 @@
+// Data Cell - Universal data renderer
+.data-cell {
+  display: flex;
+  align-items: center;
+  min-height: 1.5rem;
+  width: 100%;
+  min-width: 0; // Critical for truncate to work in flex containers
+
+  // Type modifiers for truncate support
+  &_type--project,
+  &_type--userName,
+  &_type--email {
+    min-width: 0;
+    overflow: hidden; // Ensure truncate works
+
+    > * {
+      min-width: 0;
+    }
+  }
+
+  // Type modifiers
+  &__id {
+    // color: var(--gray-8);
+    font-variant-numeric: tabular-nums;
+
+    &::before {
+      content: '#';
+      user-select: none;
+      opacity: 0.5;
+      margin-right: var(--space-1);
+    }
+  }
+
+  &_type--text {
+    .data-cell__text {
+      color: var(--gray-12);
+    }
+  }
+
+  &_type--number {
+    justify-content: flex-end;
+
+    .data-cell__number {
+      font-variant-numeric: tabular-nums;
+      color: var(--gray-11);
+    }
+  }
+
+  &_type--date {
+    .data-cell__date {
+      font-variant-numeric: tabular-nums;
+      color: var(--gray-10);
+      font-size: var(--font-size-1);
+    }
+  }
+
+  &_type--boolean {
+    justify-content: center;
+
+    .data-cell__boolean {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: var(--radius-2);
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-1);
+
+      &_value_true {
+        background: var(--green-3);
+        color: var(--green-11);
+      }
+
+      &_value_false {
+        background: var(--gray-3);
+        color: var(--gray-9);
+      }
+    }
+  }
+
+  &_type--badge {
+    .data-cell__badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-2);
+      font-size: var(--font-size-1);
+      font-weight: var(--font-weight-medium);
+      background: var(--gray-3);
+      color: var(--gray-11);
+
+      // Size variants
+      &_size--small {
+        padding: calc(var(--space-1) * 0.5) var(--space-1);
+        font-size: calc(var(--font-size-1) * 0.875);
+      }
+
+      &_size--large {
+        padding: var(--space-2) var(--space-3);
+        font-size: var(--font-size-2);
+      }
+
+      // Color variants
+      &_color--green {
+        background: var(--green-3);
+        color: var(--green-11);
+      }
+
+      &_color--red {
+        background: var(--red-3);
+        color: var(--red-11);
+      }
+
+      &_color--blue {
+        background: var(--blue-3);
+        color: var(--blue-11);
+      }
+
+      &_color--orange {
+        background: var(--orange-3);
+        color: var(--orange-11);
+      }
+
+      &_color--yellow {
+        background: var(--yellow-3);
+        color: var(--yellow-11);
+      }
+    }
+  }
+
+  &_type--actions {
+    justify-content: flex-end;
+    gap: var(--space-1);
+  }
+
+  &_type--custom {
+    // Custom content styling handled by the content itself
+  }
+
+  &_type--avatar {
+    .data-cell__avatar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+  }
+
+  &_type--icon {
+    justify-content: center;
+
+    .data-cell__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  // Element modifiers
+  &__icon {
+    &_size--small {
+      // Small icon size styles
+    }
+
+    &_size--medium {
+      // Medium icon size styles
+    }
+
+    &_size--large {
+      // Large icon size styles
+    }
+  }
+
+  &__avatar {
+    &_size--small {
+      // Small avatar size styles
+    }
+
+    &_size--medium {
+      // Medium avatar size styles
+    }
+
+    &_size--large {
+      // Large avatar size styles
+    }
+  }
+
+  // Numeric modifier - applies tabular-nums to all numeric cells
+  &--numeric {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__count {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__files-count, &__words-count {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    font-variant-numeric: tabular-nums;
+
+    svg {
+      font-size: 0.8em;
+      flex-shrink: 0;
+      display: inline-flex;
+      vertical-align: middle;
+      opacity: 0.5;
+    }
+
+    &--huge {
+    }
+  }
+
+  &__files-count-number {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__files-words-count {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__file-size {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__price {
+    font-variant-numeric: tabular-nums;
+
+    &--huge {
+      font-weight: 500;
+      text-align: left;
+      color: var(--green-11);
+    }
+  }
+
+  // Type & Language (assignment)
+  &__type-and-language {
+    // Default (most places): compact, content-sized.
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 0;
+    flex-grow: 0;
+  }
+
+  &__type-and-language--no-grow {
+    // Explicitly keep compact behavior (alias for default).
+    display: inline-flex;
+    flex-grow: 0;
+  }
+
+  &__type-and-language--grow {
+    // Table use-case: fill available width and keep the type centered via grid.
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    min-width: 0;
+    flex-grow: 1;
+  }
+
+  &__type-and-language-left,
+  &__type-and-language-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  // Note: this is intentionally "outside" alignment (matches current table UX)
+  &__type-and-language-left {
+    justify-content: flex-start;
+  }
+
+  &__type-and-language-right {
+    justify-content: flex-end;
+  }
+
+  &__type-and-language-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  &__type-and-language-center-placeholder {
+    // Keep the center column stable even when there's no assignment type.
+    // This avoids subtle layout shifts row-to-row.
+    display: block;
+    width: 1px;
+    height: 1px;
+  }
+
+  &__type-and-language-arrow {
+    //width: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: var(--space-1);
+    margin-right: var(--space-1);
+    color: var(--gray-9);
+    font-size: 0.7em;
+
+    &--hidden {
+      visibility: hidden;
+    }
+  }
+}
+
+
+// Show underlined decoration on row hover for DataCell with HoverCard
+.data-cell--has-hover-card {
+  svg {
+    font-size: 0.8em;
+  }
+  .hasHoverCard, &.hasHoverCard {
+    text-decoration: underline !important;
+    text-decoration-style: dotted !important;
+    text-decoration-color: var(--gray-6) !important;
+    text-underline-offset: 3px !important;
+    text-decoration-thickness: 1.5px !important;
+
+    &:hover {
+      text-decoration-color: var(--accent-9) !important;
+    }
+  }
+
+}
+
+// Global styles for underlined-link (works outside table context)
+.data-cell--underlined-link {
+  // min-width: 30px;
+  // flex-grow: 1;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--gray-5);
+  text-underline-offset: 2px;
+  transition: text-decoration-color 0.15s ease-in-out;
+
+  .underlinedLinkIcon {
+    margin-left: 4px;
+    color: var(--gray-4);
+    opacity: 1;
+    transform: none;
+    transition: all 0.15s ease-in-out;
+  }
+
+  &:hover {
+    text-decoration-color: var(--accent-9);
+
+    .underlinedLinkIcon {
+      color: var(--accent-9);
+      transform: translateX(20%);
+    }
+  }
+}
+
+// Ensure table styles take precedence when inside table
+.table__body > .table__row {
+  .data-cell--underlined-link {
+    // Table-specific styles will override these via more specific selectors
+  }
+}
+
+// Batch Edit Assignments Table cell styles
+// Apply styles directly to Table.Cell
+.data-table-cell {
+  &.batch-edit-cell--changed {
+    background-color: var(--indigo-4) !important;
+    transition: background-color 0.15s ease;
+  }
+
+  &.batch-edit-cell--new {
+    background-color: var(--gray-3) !important;
+  }
+
+  &.batch-edit-cell--blink {
+    animation: batch-edit-blink 0.5s ease-in-out;
+  }
+}
+
+@keyframes batch-edit-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+// Batch Edit Assignments Table row styles
+.data-table-row {
+  &.batch-edit-row--selected {
+    background-color: var(--indigo-3) !important;
+    border-left: 3px solid var(--indigo-9);
+
+    &:hover {
+      background-color: var(--indigo-4) !important;
+    }
+  }
+}

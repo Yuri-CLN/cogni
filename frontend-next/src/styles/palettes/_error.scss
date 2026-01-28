@@ -1,0 +1,61 @@
+:root, .light, .light-theme  {
+  --error-25: #fff5f6;
+  --error-50: #fff1f3;
+  --error-100: #ffe4e8;
+  --error-200: #fecdd6;
+  --error-300: #fea3b4;
+  --error-400: #fd6f8e;
+  --error-500: #f63d68;
+  --error-600: #e31b54;
+  --error-700: #c01048;
+  --error-800: #a11043;
+  --error-900: #89123e;
+  --error-950: #510b24;
+}
+
+
+.dark, .dark-theme {
+  --error-950: #fff5f6;
+  --error-900: #fff1f3;
+  --error-800: #ffe4e8;
+  --error-700: #fecdd6;
+  --error-600: #fea3b4;
+  --error-500: #fd6f8e;
+  --error-400: #f63d68;
+  --error-300: #e31b54;
+  --error-200: #c01048;
+  --error-100: #a11043;
+  --error-50: #89123e;
+  --error-25: #510b24;
+}
+
+:root {
+  --error-1: var(--ruby-1);
+  --error-2: var(--ruby-2);
+  --error-3: var(--ruby-3);
+  --error-4: var(--ruby-4);
+  --error-5: var(--ruby-5);
+  --error-6: var(--ruby-6);
+  --error-7: var(--ruby-7);
+  --error-8: var(--ruby-8);
+  --error-9: var(--ruby-9);
+  --error-10: var(--ruby-10);
+  --error-11: var(--ruby-11);
+  --error-12: var(--ruby-12);
+  --error-a1: var(--ruby-a1);
+  --error-a2: var(--ruby-a2);
+  --error-a3: var(--ruby-a3);
+  --error-a4: var(--ruby-a4);
+  --error-a5: var(--ruby-a5);
+  --error-a6: var(--ruby-a6);
+  --error-a7: var(--ruby-a7);
+  --error-a8: var(--ruby-a8);
+  --error-a9: var(--ruby-a9);
+  --error-a10: var(--ruby-a10);
+  --error-a11: var(--ruby-a11);
+  --error-a12: var(--ruby-a12);
+  --error-contrast: var(--ruby-contrast);
+  --error-surface: var(--ruby-surface);
+  --error-indicator: var(--ruby-indicator);
+  --error-track: var(--ruby-track);
+}

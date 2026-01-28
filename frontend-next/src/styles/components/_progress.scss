@@ -1,0 +1,67 @@
+// Component: Progress
+// Styles for Progress component
+
+.progress-wrapper {
+  // Wrapper styles
+}
+
+.progress {
+  // Base Progress styles
+
+  // Size modifiers
+  &_size--xsmall {
+  }
+
+  &_size--small {
+  }
+
+  &_size--medium {
+  }
+
+  &_size--large {
+  }
+
+  // Color modifiers
+  &_color--default {
+  }
+
+  &_color--primary {
+  }
+
+  &_color--secondary {
+  }
+
+  &_color--error {
+  }
+
+  &_color--success {
+  }
+
+  &_color--warning {
+  }
+
+  &_color--info {
+  }
+
+  // Variant modifiers
+  &_variant--surface {
+  }
+
+  &_variant--classic {
+  }
+
+  &_variant--soft {
+  }
+
+  &_variant--ghost {
+  }
+
+  // State modifiers
+  &.error {
+    // Error state styles
+  }
+}
+
+.progress__label {
+  // Label styles
+}

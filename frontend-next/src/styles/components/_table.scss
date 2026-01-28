@@ -1,0 +1,399 @@
+// Table Container with Radix UI classes
+.table-container {
+  width: 100%;
+  height: 100%;
+  min-height: 0; // Critical for flex children
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column; // Ensure column layout for ScrollArea
+
+  .table__row {
+    .table__cell,
+    .table__header-cell {
+      border-right: 1px solid transparent;
+      transition: none !important;
+    }
+  }
+
+  &.table_dividers {
+    .table__row {
+      .table__cell,
+      .table__header-cell {
+        border-right: 1px solid var(--gray-6);
+
+        &:last-child {
+          border-right: none;
+        }
+      }
+    }
+  }
+
+  &.table_variant--striped {
+    .table__row:nth-child(even) {
+      background-color: var(--secondary-a1);
+    }
+  }
+
+  // Integration with Radix UI Table classes
+  &.rt-Table {
+    display: grid !important;
+    background: var(--color-surface);
+    border-radius: var(--radius-4);
+    border: 1px solid var(--gray-6);
+    flex: 1;
+
+    // Sizes from Radix UI
+    &.rt-r-size-1 {
+      --table-cell-padding: var(--space-2) var(--space-3);
+      --table-cell-min-height: 40px;
+      --table-font-size: var(--font-size-1);
+    }
+
+    &.rt-r-size-2 {
+      --table-cell-padding: var(--space-3) var(--space-4);
+      --table-cell-min-height: 48px;
+      --table-font-size: var(--font-size-2);
+    }
+
+    &.rt-r-size-3 {
+      --table-cell-padding: var(--space-4) var(--space-5);
+      --table-cell-min-height: 56px;
+      --table-font-size: var(--font-size-3);
+    }
+
+    // Variants from Radix UI
+    &.rt-variant-surface {
+      // background: var(--gray-2);
+      border: 1px solid var(--gray-6);
+    }
+
+    &.rt-variant-ghost {
+      background: transparent;
+      border: 1px solid var(--gray-6);
+    }
+  }
+}
+
+.table__cell {
+  background: transparent;
+  transition: background-color 0.15s ease-in-out;
+  overflow: hidden;
+}
+
+// ScrollArea inside container
+.table-scroll {
+  flex: 1;
+  height: 100%;
+  min-height: 0; // Allow flex shrinking for proper sticky context
+  .rt-ScrollAreaViewport {
+    > div {
+      width: 100%;
+      min-width: calc(100% - 2px) !important;
+      display: table;
+      max-width: calc(100% - 2px);
+    }
+  }
+}
+
+// Main table (inside ScrollArea)
+.table {
+  display: grid;
+  grid-template-columns: var(--table-columns, (auto-fill, minmax(150px, 1fr)));
+  grid-template-rows: auto 1fr;
+  width: 100%;
+  min-height: 100%;
+  position: relative;
+}
+
+// Table Header with Radix UI classes
+.table__header {
+  --table-bg: var(--gray-2);
+  --table-header-bg: var(--gray-2);
+
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  background: var(--table-bg, var(--table-header-bg, var(--gray-1)));
+  border-bottom: 1px solid var(--gray-6);
+  position: relative;
+  z-index: 2;
+
+  &_position--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+
+    // Ensure sticky works within scroll container
+    // The sticky element needs a scrolling ancestor with a constrained height
+  }
+
+  // Integration with Radix UI
+  &.rt-TableHeader {
+    // Radix UI styles are already applied through CSS variables
+  }
+}
+
+// Header Cell with Radix UI classes
+.table__header-cell {
+  padding: var(--table-cell-padding, var(--space-3) var(--space-4));
+  font-weight: var(--font-weight-medium);
+  font-size: var(--table-font-size, var(--font-size-2));
+  color: var(--gray-11);
+  text-align: left;
+  position: relative;
+  background: var(--gray-2);
+  display: flex;
+  align-items: center;
+  min-height: var(--table-cell-min-height, 48px);
+
+  &_position--sticky-first {
+    position: sticky;
+    left: 0;
+    z-index: 4;
+    border-right: 1px solid var(--gray-6);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -1px;
+      bottom: 0;
+      width: 1px;
+      background: var(--gray-6);
+    }
+  }
+
+  // Integration with Radix UI alignment classes
+  &.rt-TableColumnHeaderCell {
+    // Radix UI justify classes
+    &.rt-r-jc-start {
+      justify-content: flex-start;
+    }
+
+    &.rt-r-jc-center {
+      justify-content: center;
+    }
+
+    &.rt-r-jc-end {
+      justify-content: flex-end;
+    }
+  }
+}
+
+// Table Body with Radix UI classes
+.table__body {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  position: relative;
+  align-items: flex-start;
+  align-content: flex-start;
+
+  // Integration with Radix UI
+  &.rt-TableBody {
+    gap: 0;
+
+    // Radix UI styles are already applied
+  }
+}
+
+// Virtualization spacer elements
+.table__virtualization-spacer {
+  grid-column: 1 / -1;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+
+// Underlined link icon behavior should be scoped to table rows only.
+// Outside tables (cards, lists), global DataCell styles control icon visibility.
+.table__row {
+  .underlinedLinkIcon {
+    margin-left: 4px;
+    color: var(--gray-4);
+    opacity: 0;
+    transform: translateX(-50%);
+    transition: all 0.15s ease-in-out;
+  }
+}
+
+// Table Row with Radix UI classes
+.table__row {
+  overflow: clip;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  transition: none;
+
+  // Hide cells with showOnHover class by default
+  .data-cell--show-on-hover {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  // Hide underline for ProjectCell by default
+  .data-cell--underlined-link {
+    text-decoration: none;
+  }
+
+  // Hide underline for DataCell with HoverCard by default
+  .data-cell--has-hover-card {
+    .hasHoverCard {
+      text-decoration: none;
+    }
+  }
+
+  &:not(:last-child) {
+    border-bottom: 1px solid var(--gray-4);
+  }
+}
+
+// Hover effects only for rows inside table body (not header)
+.table__body > .table__row {
+  &:hover {
+    // Show cells with showOnHover class on row hover (regardless of no-hover class)
+    .data-cell--show-on-hover {
+      opacity: 1;
+    }
+
+    .underlinedLinkIcon {
+      opacity: 1;
+      transform: none;
+    }
+
+    // Show underlined link decoration on row hover with subtle gray color
+    .data-cell--underlined-link {
+      text-decoration: underline !important;
+      text-decoration-style: dotted !important;
+      text-decoration-color: var(--gray-5) !important;
+      text-underline-offset: 2px !important;
+
+      &:hover {
+        text-decoration-color: var(--accent-9) !important;
+
+        .underlinedLinkIcon {
+          color: var(--accent-9);
+          transform: translateX(20%);
+        }
+      }
+    }
+
+
+    &:not(.no-hover) {
+      background-color: var(--hover-bg);
+      transition: none;
+
+      .table__cell:not(.data-table-empty-cell) {
+        background: inherit;
+        transition: none;
+
+        // background-color: var(--accent-a1);
+      }
+    }
+  }
+
+  // Clickable row styles only for body rows
+  &.table__row_state--clickable {
+    &:hover {
+      background: var(--gray-2);
+    }
+
+    .table__cell {
+      // cursor: pointer;
+    }
+  }
+}
+
+// Integration with Radix UI alignment classes for table rows
+.table__row {
+  &.rt-TableRow {
+    // Radix UI align classes
+    &.rt-r-ai-start {
+      align-items: flex-start;
+    }
+
+    &.rt-r-ai-center {
+      align-items: center;
+    }
+
+    &.rt-r-ai-end {
+      align-items: flex-end;
+    }
+
+    &.rt-r-ai-baseline {
+      align-items: baseline;
+    }
+  }
+}
+
+// Table Cell with Radix UI classes
+.table__cell {
+  padding: var(--table-cell-padding, var(--space-3) var(--space-4));
+
+  // border-bottom: 1px solid var(--gray-4);
+  font-size: var(--table-font-size, var(--font-size-2));
+  color: var(--gray-12);
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--table-cell-min-height, 48px);
+  height: auto;
+  border-left: 1px solid transparent;
+  border-right: 1px solid transparent;
+
+  &_position--sticky-first {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    border-right: 1px solid var(--gray-6);
+    background: var(--color-surface);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: -1px;
+      bottom: 0;
+      width: 1px;
+      background: var(--gray-6);
+    }
+  }
+
+  // Integration with Radix UI alignment classes
+  &.rt-TableCell {
+    // Radix UI justify classes
+    &.rt-r-jc-start {
+      justify-content: flex-start;
+    }
+
+    &.rt-r-jc-center {
+      justify-content: center;
+    }
+
+    &.rt-r-jc-end {
+      justify-content: flex-end;
+    }
+  }
+}
+
+// Fallback for browsers without subgrid support
+@supports not (grid-template-columns: subgrid) {
+  .table__header,
+  .table__body,
+  .table__row {
+    grid-template-columns: var(--table-columns, 1fr);
+  }
+}
+
+// Responsive behavior
+@media (width <= 768px) {
+  .table {
+    font-size: var(--font-size-1);
+  }
+
+  .table__header-cell,
+  .table__cell {
+    padding: var(--space-2) var(--space-3);
+    min-height: 40px;
+  }
+}

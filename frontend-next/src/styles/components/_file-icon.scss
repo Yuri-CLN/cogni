@@ -1,0 +1,67 @@
+.file-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  // Size modifiers
+  &_size--small {
+    width: 16px;
+    height: 16px;
+  }
+
+  &_size--medium {
+    width: 24px;
+    height: 24px;
+  }
+
+  &_size--large {
+    width: 32px;
+    height: 32px;
+  }
+
+  &__folder {
+    color: var(--color-primary);
+  }
+
+  &__file {
+    &_type--pdf {
+      color: var(--color-error);
+    }
+
+    &_type--doc {
+      color: var(--color-info);
+    }
+
+    &_type--xls {
+      color: var(--color-success);
+    }
+
+    &_type--txt {
+      color: var(--color-text-secondary);
+    }
+
+    &_type--image {
+      color: var(--color-purple);
+    }
+
+    &_type--video {
+      color: var(--color-warning);
+    }
+
+    &_type--audio {
+      color: var(--color-error-light);
+    }
+
+    &_type--archive {
+      color: var(--color-brown);
+    }
+
+    &_type--code {
+      color: var(--color-text-primary);
+    }
+
+    &_type--default {
+      color: var(--color-text-tertiary);
+    }
+  }
+}

@@ -1,0 +1,82 @@
+.file-reattach-popup {
+  max-width: 720px;
+}
+
+.file-reattach-popup__group {
+  margin-bottom: var(--space-6);
+}
+
+.file-reattach-popup__group-header {
+  margin-bottom: var(--space-3);
+}
+
+.file-reattach-popup__list {
+  display: grid;
+  gap: var(--space-2);
+  border: 1px solid var(--gray-4);
+  border-radius: var(--radius-3);
+  padding: var(--space-3);
+}
+
+.file-reattach-popup__row {
+  border-radius: var(--radius-2);
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.file-reattach-popup__row:hover {
+  background-color: var(--gray-2);
+}
+
+.file-reattach-popup__row--selected {
+  background-color: var(--accent-3);
+  border-color: var(--accent-6);
+}
+
+.file-reattach-popup__row--editing {
+  cursor: default;
+}
+
+.file-reattach-popup__row--editing:hover {
+  background-color: inherit;
+}
+
+.file-reattach-popup__row-inner {
+  width: 100%;
+}
+
+.file-reattach-popup__row-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.file-reattach-popup__row-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-reattach-popup__row-secondary {
+  margin-top: var(--space-1);
+}
+
+.file-reattach-popup__row-end {
+  flex-shrink: 0;
+}
+
+.file-reattach-popup__row-actions {
+  flex-shrink: 0;
+  align-content: center;
+}
+
+.file-reattach-popup__comment {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--gray-4);
+  display: grid;
+  gap: var(--space-3);
+}
+

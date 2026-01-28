@@ -1,0 +1,26 @@
+// SimplifiedSidebar styles - separate block with button
+.simplified-sidebar {
+  position: absolute;
+  top: calc(var(--app-layout-padding) + var(--space-2));
+  left: calc(var(--app-layout-padding) + var(--space-2));
+  z-index: 1000;
+  pointer-events: auto;
+}
+
+.simplified-sidebar__button {
+  // box-shadow: var(--shadow-2);
+  // border: 1px solid var(--gray-a4);
+  opacity: 0.2;
+  isolation: isolate;
+  transition: all 0.2s ease-in-out;
+
+  &:hover {
+    background: var(--color-panel);
+
+    // box-shadow: var(--shadow-3);
+    opacity: 1;
+  }
+}
+
+
+

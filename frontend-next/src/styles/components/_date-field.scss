@@ -1,0 +1,178 @@
+// Component: DateField (react-aria-components)
+// Styles aligned to existing TextField look & tokens
+
+.datefield {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+
+  --datefield-height: var(--space-8);
+  --datefield-padding-x: var(--space-3);
+  --datefield-bg-hover: var(--gray-a3);
+}
+
+.datefield__input {
+  display: inline-flex;
+  align-items: center;
+  height: var(--datefield-height);
+  padding: 0 var(--datefield-padding-x, var(--text-field-padding, var(--space-2)));
+  border-radius: var(--radius-3);
+  border: 1px solid var(--gray-5);
+  box-shadow: var(--default-shadow);
+  background: transparent;
+  color: var(--gray-12);
+  cursor: text;
+  min-width: calc(12ch) !important;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: clip;
+  scrollbar-width: none;
+
+  &[data-disabled] {
+    cursor: default;
+    color: var(--gray-10);
+    opacity: 0.7;
+  }
+
+  &:hover:not([data-disabled]) {
+    background: var(--datefield-bg-hover);
+  }
+
+  &[data-focus-within]:not([data-disabled]) {
+    //outline: 2px solid var(--accent-8);
+    outline-offset: -2px;
+    border-color: var(--accent-7);
+    background: transparent;
+  }
+}
+
+.datefield__segment {
+  padding: var(--space-1);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+  -webkit-tap-highlight-color: transparent;
+
+  &[data-type='literal'] {
+    padding: 0;
+  }
+
+  &[data-placeholder] {
+    color: var(--gray-9);
+  }
+
+  &:focus {
+    outline: none;
+    background: var(--accent-9);
+    color: white;
+    caret-color: transparent;
+  }
+
+  &[data-disabled] {
+    cursor: default;
+    color: var(--gray-9);
+  }
+}
+
+// Size variants
+.datefield_size--small {
+  --datefield-height: var(--space-6);
+}
+
+.datefield_size--medium {
+  --datefield-height: var(--space-7);
+}
+
+.datefield_size--large,
+.datefield_size--default {
+  --datefield-height: var(--space-8);
+}
+
+// Visual variants (subset matching TextField)
+.datefield_variant--ghost {
+  .datefield__input {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+
+    &:hover:not([data-disabled]) {
+      background: var(--gray-a3);
+    }
+
+    &[data-focus-within]:not([data-disabled]) {
+      background: var(--gray-1);
+      border-color: var(--accent-8);
+    }
+  }
+}
+
+.datefield_variant--classic {
+  .datefield__input {
+    background-color: var(--color-surface);
+
+    // Match TextField classic: use the light Radix shadow level.
+    box-shadow: var(--shadow-1);
+    border-color: transparent;
+  }
+}
+
+.datefield_variant--soft {
+  .datefield__input {
+    background: var(--gray-3);
+    box-shadow: none;
+    border-color: transparent;
+
+    &:hover:not([data-disabled]) {
+      background: var(--gray-4);
+    }
+
+    &[data-focus-within]:not([data-disabled]) {
+      background: var(--gray-2);
+      border-color: var(--blue-7);
+    }
+  }
+}
+
+.datefield_variant--surface {
+  .datefield__input {
+    background: var(--color-surface);
+
+    &:hover:not([data-disabled]) {
+      border-color: transparent;
+      background: var(--gray-a3);
+      box-shadow: none;
+    }
+
+    &[data-focus-within]:not([data-disabled]) {
+      border-color: var(--accent-7);
+    }
+  }
+}
+
+.datefield_variant--outlined {
+  .datefield__input {
+    background: transparent;
+
+    &:hover:not([data-disabled]) {
+      border-color: transparent;
+      background: var(--gray-a3);
+    }
+
+    &[data-focus-within]:not([data-disabled]) {
+      border-color: var(--accent-7);
+      background: transparent;
+    }
+  }
+}
+
+// Error state
+.datefield_color--error {
+  .datefield__input {
+    border-color: var(--red-7);
+  }
+
+  .datefield__input[data-focus-within] {
+    outline-color: var(--red-8);
+  }
+}
+

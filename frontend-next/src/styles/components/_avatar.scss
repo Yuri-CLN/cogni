@@ -1,0 +1,527 @@
+.avatar-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.avatar {
+  position: relative;
+  display: inline-block;
+}
+
+.avatar__status {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+
+  &--online {
+    background-color: var(--jade-9, #22c55e);
+  }
+
+  &--offline {
+    background-color: var(--gray-7, #a3a3a3);
+  }
+
+  &--away {
+    background-color: var(--amber-9, #fbbf24);
+  }
+}
+
+.avatar_status--online::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  background-color: var(--jade-9, #22c55e);
+}
+
+.avatar_status--offline::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  background-color: var(--gray-7, #a3a3a3);
+}
+
+.avatar_status--away::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  background-color: var(--amber-9, #fbbf24);
+}
+
+.status-badge-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.status-badge {
+  z-index: 1;
+  pointer-events: none;
+}
+
+// Avatar variants - Radix only supports 'solid' and 'soft', so we style others via CSS
+.rt-AvatarRoot {
+  &.avatar {
+    // Contained variant (solid) - default color with white background
+    &_size {
+      &--2xsmall {
+        font-size: var(--font-size-1);
+
+        .rt-AvatarFallback {
+          font-size: 1em;
+        }
+      }
+
+      &--xsmall {
+        font-size: var(--font-size-1);
+      }
+
+      &--small {
+        font-size: var(--font-size-2);
+      }
+
+      &--medium {
+
+      }
+
+      &--large {
+
+      }
+
+      &--xlarge {
+
+      }
+    }
+
+    &_variant--contained {
+      box-shadow: var(--shadow-2);
+
+      &.avatar_color--default {
+        .rt-AvatarFallback {
+          background-color: var(--white) !important;
+          color: var(--gray-12) !important;
+          box-shadow: var(--shadow-2) !important;
+        }
+      }
+    }
+
+    // Outlined variant - border with transparent background
+    &_variant--outlined {
+      .rt-AvatarFallback {
+        background: transparent !important;
+        border: 1px solid var(--gray-a5) !important;
+        box-shadow: var(--default-shadow) !important;
+      }
+    }
+
+    // Text variant - no background, no border
+    &_variant--text {
+      .rt-AvatarFallback {
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+    }
+
+    // Soft variant - lighter background for default color
+    &_variant--soft {
+      &.avatar_color--default {
+        .rt-AvatarFallback {
+          background: var(--gray-1) !important;
+        }
+      }
+    }
+
+    // Classic variant - gradient background with volume effect (like Button)
+    &_variant--classic {
+      position: relative;
+      z-index: 0;
+
+      .rt-AvatarFallback {
+        --avatar-falback-background-color: var(--accent-9) !important;
+        --avatar-falback-background-light-color: var(--accent-a4) !important;
+        --avatar-falback-contrast-color: var(--accent-contrast) !important;
+
+        background-color: var(--avatar-falback-background-color) !important;
+        color: var(--avatar-falback-contrast-color) !important;
+        position: relative;
+        z-index: 0;
+        background-image: linear-gradient(to bottom, transparent 50%, var(--avatar-falback-background-light-color)),
+        linear-gradient(to bottom, transparent 50%, var(--avatar-falback-background-color) 80%) !important;
+        box-shadow:
+          var(--base-button-classic-box-shadow-top, 0 1px 2px 0 var(--black-a2)),
+          inset 0 0 0 1px var(--avatar-falback-background-color),
+          var(--base-button-classic-box-shadow-bottom, 0 -1px 1px 0 var(--black-a1)) !important;
+      }
+
+      // Pseudo-element ::before for volume effect
+      .rt-AvatarFallback::before {
+        content: '';
+        position: absolute;
+        border-radius: inherit;
+        pointer-events: none;
+        inset: 0;
+        z-index: -1;
+        border: var(--base-button-classic-after-inset, 1px) solid transparent;
+        background-clip: content-box;
+        background-color: inherit;
+        background-image: linear-gradient(var(--black-a1), transparent, var(--white-a2)) !important;
+        box-shadow: inset 0 2px 3px -1px var(--white-a4) !important;
+      }
+
+      // Default color - light background with dark text
+      &.avatar_color--default {
+        --avatar-falback-background-color: var(--gray-2) !important;
+        --avatar-falback-background-light-color: var(--accent-a4) !important;
+        --avatar-falback-contrast-color: var(--accent-contrast) !important;
+
+        .rt-AvatarFallback {
+          background-color: var(--gray-2) !important;
+          color: var(--gray-12) !important;
+          background-image:
+            linear-gradient(to bottom, transparent 50%, var(--gray-a3)),
+            linear-gradient(to bottom, transparent 50%, var(--gray-2) 80%) !important;
+          box-shadow:
+            var(--base-button-classic-box-shadow-top, 0 1px 2px 0 var(--black-a2)),
+            inset 0 0 0 1px var(--gray-6),
+            var(--base-button-classic-box-shadow-bottom, 0 -1px 1px 0 var(--black-a1)) !important;
+        }
+      }
+
+      // Secondary color - gray with highContrast (almost black)
+      &.avatar_color--secondary {
+        .rt-AvatarFallback {
+          --avatar-falback-background-color: var(--gray-12) !important;
+          --avatar-falback-background-light-color: var(--accent-a4) !important;
+          --avatar-falback-contrast-color: var(--accent-contrast) !important;
+        }
+      }
+
+      // Primary color - keep accent color
+      &.avatar_color--primary {
+        .rt-AvatarFallback {
+        }
+      }
+
+      &.avatar_color--error {
+        .rt-AvatarFallback {
+        }
+      }
+    }
+
+    // Surface variant - like soft but with subtle border
+    &_variant--surface {
+      .rt-AvatarFallback {
+        box-shadow: inset 0 0 0 1px var(--surface-border-color, var(--gray-a4)) !important;
+      }
+
+      // Lighter background for default color
+      &.avatar_color--default {
+        .rt-AvatarFallback {
+          background: var(--gray-1) !important;
+        }
+      }
+    }
+
+    // Ghost variant - transparent background
+    &_variant--ghost {
+      .rt-AvatarFallback {
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+    }
+
+    // Dashed variant - dashed border
+    &_variant--dashed {
+      position: relative;
+
+      .rt-AvatarFallback {
+        box-shadow: none !important;
+        background: transparent !important;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 1px dashed var(--dashed-border-color, var(--gray-a5));
+        border-radius: inherit;
+        pointer-events: none;
+        box-shadow: var(--default-shadow);
+      }
+
+      &.avatar_color--default {
+        --dashed-border-color: var(--gray-a5) !important;
+      }
+
+      &.avatar_color--primary {
+        --dashed-border-color: var(--accent--a7) !important;
+      }
+
+      &.avatar_color--secondary {
+        --dashed-border-color: var(--secondary-a9) !important;
+      }
+
+      &.avatar_color--success {
+        --dashed-border-color: var(--success-a7) !important;
+      }
+
+      &.avatar_color--error {
+        --dashed-border-color: var(--error-a7) !important;
+      }
+
+      &.avatar_color--warning {
+        --dashed-border-color: var(--warning-a7) !important;
+      }
+
+      &.avatar_color--info {
+        --dashed-border-color: var(--info-a7) !important;
+      }
+
+      &.avatar_color--destructive {
+        --dashed-border-color: var(--destructive-a7) !important;
+      }
+    }
+
+    // Color-specific styles for outlined variant
+    &_variant--outlined {
+      &.avatar_color--default {
+        .rt-AvatarFallback {
+          border-color: var(--gray-a5) !important;
+        }
+      }
+
+      &.avatar_color--primary {
+        .rt-AvatarFallback {
+          border-color: var(--accent--a7) !important;
+        }
+      }
+
+      &.avatar_color--secondary {
+        .rt-AvatarFallback {
+          border-color: var(--secondary-a9) !important;
+        }
+      }
+
+      &.avatar_color--success {
+        .rt-AvatarFallback {
+          border-color: var(--success-a7) !important;
+        }
+      }
+
+      &.avatar_color--error {
+        .rt-AvatarFallback {
+          border-color: var(--error-a7) !important;
+        }
+      }
+
+      &.avatar_color--warning {
+        .rt-AvatarFallback {
+          border-color: var(--warning-a7) !important;
+        }
+      }
+
+      &.avatar_color--info {
+        .rt-AvatarFallback {
+          border-color: var(--info-a7) !important;
+        }
+      }
+
+      &.avatar_color--destructive {
+        .rt-AvatarFallback {
+          border-color: var(--destructive-a7) !important;
+        }
+      }
+    }
+
+    // Color-specific styles for text variant
+    &_variant--text {
+      &.avatar_color--primary {
+        .rt-AvatarFallback {
+          color: var(--accent--11) !important;
+        }
+      }
+
+      &.avatar_color--secondary {
+        .rt-AvatarFallback {
+          color: var(--secondary-11) !important;
+        }
+      }
+
+      &.avatar_color--success {
+        .rt-AvatarFallback {
+          color: var(--success-11) !important;
+        }
+      }
+
+      &.avatar_color--error {
+        .rt-AvatarFallback {
+          color: var(--error-11) !important;
+        }
+      }
+
+      &.avatar_color--warning {
+        .rt-AvatarFallback {
+          color: var(--warning-11) !important;
+        }
+      }
+
+      &.avatar_color--info {
+        .rt-AvatarFallback {
+          color: var(--info-11) !important;
+        }
+      }
+
+      &.avatar_color--destructive {
+        .rt-AvatarFallback {
+          color: var(--destructive-11) !important;
+        }
+      }
+    }
+
+    // Color-specific styles for ghost variant
+    &_variant--ghost {
+      &.avatar_color--primary {
+        .rt-AvatarFallback {
+          color: var(--accent--11) !important;
+
+          &:hover {
+            background: var(--accent--a3) !important;
+          }
+        }
+      }
+
+      &.avatar_color--secondary {
+        .rt-AvatarFallback {
+          color: var(--secondary-11) !important;
+
+          &:hover {
+            background: var(--secondary-a3) !important;
+          }
+        }
+      }
+
+      &.avatar_color--success {
+        .rt-AvatarFallback {
+          color: var(--success-11) !important;
+
+          &:hover {
+            background: var(--success-a3) !important;
+          }
+        }
+      }
+
+      &.avatar_color--error {
+        .rt-AvatarFallback {
+          color: var(--error-11) !important;
+
+          &:hover {
+            background: var(--error-a3) !important;
+          }
+        }
+      }
+
+      &.avatar_color--warning {
+        .rt-AvatarFallback {
+          color: var(--warning-11) !important;
+
+          &:hover {
+            background: var(--warning-a3) !important;
+          }
+        }
+      }
+
+      &.avatar_color--info {
+        .rt-AvatarFallback {
+          color: var(--info-11) !important;
+
+          &:hover {
+            background: var(--info-a3) !important;
+          }
+        }
+      }
+
+      &.avatar_color--destructive {
+        .rt-AvatarFallback {
+          color: var(--destructive-11) !important;
+
+          &:hover {
+            background: var(--destructive-a3) !important;
+          }
+        }
+      }
+    }
+
+    // Color-specific styles for surface variant - border with transparency
+    &_variant--surface {
+      &.avatar_color--default {
+        --surface-border-color: var(--gray-a4) !important;
+      }
+
+      &.avatar_color--primary {
+        --surface-border-color: var(--accent--a5) !important;
+      }
+
+      &.avatar_color--secondary {
+        --surface-border-color: var(--secondary-a5) !important;
+      }
+
+      &.avatar_color--success {
+        --surface-border-color: var(--success-a5) !important;
+      }
+
+      &.avatar_color--error {
+        --surface-border-color: var(--error-a5) !important;
+      }
+
+      &.avatar_color--warning {
+        --surface-border-color: var(--warning-a5) !important;
+      }
+
+      &.avatar_color--info {
+        --surface-border-color: var(--info-a5) !important;
+      }
+
+      &.avatar_color--destructive {
+        --surface-border-color: var(--destructive-a5) !important;
+      }
+    }
+  }
+}
+
+// Classic variant with gradient (similar to Button) - high contrast support for primary only
+.rt-AvatarRoot.avatar_variant--classic:where(.rt-variant-solid):where(.rt-high-contrast):where(
+    .avatar_color--primary
+  ) {
+  .rt-AvatarFallback {
+    background-color: var(--accent-12) !important;
+    color: var(--gray-1) !important;
+    background-image:
+      linear-gradient(to bottom, transparent 50%, var(--gray-a4)),
+      linear-gradient(to bottom, transparent 50%, var(--blue-12) 80%) !important;
+    box-shadow:
+      var(--base-button-classic-box-shadow-top, 0 1px 2px 0 var(--black-a2)),
+      inset 0 0 0 1px var(--blue-12),
+      var(--base-button-classic-box-shadow-bottom, 0 -1px 1px 0 var(--black-a1)) !important;
+
+    &::before {
+      background-image: linear-gradient(var(--black-a3), transparent, var(--white-a2)) !important;
+    }
+  }
+}

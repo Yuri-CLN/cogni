@@ -1,0 +1,216 @@
+// Component: TextField
+// Styles for TextField component
+
+.textfield-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+
+}
+
+.textfield {
+  --text-field-backgound-hover: var(--gray-a3);
+
+  // Base TextField styles
+  --text-field-border-radius: var(--radius, var(--radius-2));
+  --text-field-border-width: 1px;
+
+  border-radius: calc(var(--text-field-border-radius) - var(--text-field-border-width));
+
+  &:hover:not(:disabled, [disabled], [data-disabled]) {
+    background: var(--text-field-backgound-hover);
+  }
+
+  // Size modifiers
+  &_size--xsmall {
+    --text-field-border-radius: var(--radius-1);
+    --text-field-height: var(--space-5);
+
+    font-size: var(--font-size-1);
+  }
+
+  &_size--small {
+    --text-field-height: var(--space-6);
+  }
+
+  &_size--medium {
+    --text-field-height: var(--space-7);
+  }
+
+  &_size--large {
+    --text-field-height: var(--space-8);
+  }
+
+  &_size--default {
+    --text-field-height: var(--space-8);
+  }
+
+  // Variant modifiers
+  &_variant--classic {
+    // Classic variant - uses Radix classic variant as base
+    background-color: var(--color-surface);
+
+    // Set Radix focus color variables for classic variant (using accent colors)
+    --text-field-selection-color: var(--accent-a5);
+    --text-field-focus-color: var(--accent-8);
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      --text-field-backgound-hover: var(--gray-a1);
+
+      // background: var(--color-surface) !important;
+    }
+  }
+
+  &_variant--surface {
+    box-shadow: var(--default-shadow);
+    border: 1px solid var(--gray-5);
+
+    &:where(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--gray-5);
+    }
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      border: 1px solid var(--accent-7);
+      border-color: transparent;
+      background: var(--gray-a3);
+      box-shadow: none;
+
+      input::placeholder {
+        color: var(--text-primary);
+      }
+    }
+
+    &:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--accent-7);
+    }
+  }
+
+  &_variant--soft {
+    // Soft variant - gray background, accent colors for focus/active states when default color
+    background: var(--gray-3);
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      // background: var(--gray-4);
+    }
+
+    // Default color: use accent colors for focus
+    &:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-2);
+      border-color: var(--blue-7);
+    }
+
+    // Gray color: use gray colors for focus (can be added later if needed)
+    &[data-color='gray']:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-2);
+      border-color: var(--gray-7);
+    }
+  }
+
+  &_variant--ghost {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none !important;
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--gray-6);
+      box-shadow: none !important;
+    }
+
+    &:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-1);
+      border-color: var(--blue-8);
+    }
+  }
+
+  &_variant--outlined {
+    box-shadow: var(--default-shadow);
+    border: 1px solid var(--gray-5);
+    background: transparent;
+
+    &:where(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--gray-5);
+    }
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      border: 1px solid var(--accent-7);
+      border-color: transparent;
+      background: transparent;
+      background: var(--gray-a3) !important;
+
+      // Keep box-shadow on hover for outlined variant
+
+      input::placeholder {
+        color: var(--text-primary);
+      }
+    }
+
+    &:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--accent-7);
+      background: transparent;
+    }
+  }
+
+  // Error state
+  &.error,
+  &[data-error='true'] {
+    border-color: var(--red-7);
+
+    &:focus-within {
+      border-color: var(--red-8);
+    }
+  }
+
+  // Date input specific styling
+  &--date {
+    // Hide the default browser date picker icon completely
+    input[type='date']::-webkit-calendar-picker-indicator,
+    input[type='datetime-local']::-webkit-calendar-picker-indicator,
+    input[type='month']::-webkit-calendar-picker-indicator,
+    input[type='week']::-webkit-calendar-picker-indicator {
+      display: none;
+    }
+
+    // Style the custom calendar icon slot (Radix creates .rt-TextFieldSlot)
+    .rt-TextFieldSlot {
+      svg {
+        color: var(--gray-9);
+        transition: color 0.15s ease;
+        cursor: pointer;
+      }
+    }
+
+    &:hover .rt-TextFieldSlot svg {
+      color: var(--gray-11);
+    }
+
+    &:focus-within .rt-TextFieldSlot svg {
+      color: var(--blue-9);
+    }
+  }
+
+  // Slot styles (Radix creates .rt-TextFieldSlot, we style it through BEM structure)
+  .rt-TextFieldSlot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:where(:not([data-side="right"])) {
+      padding-right: var(--space-2);
+      padding-left: var(--space-2);
+    }
+  }
+}
+
+.textfield__required {
+  color: var(--red-11);
+  margin-left: 2px;
+}
+
+// Support for Radix focus outline using :has() selector
+@supports selector(:has(*)) {
+  .textfield:where(:has(.rt-TextFieldInput:focus)) {
+    outline: 2px solid var(--text-field-focus-color);
+    outline-offset: -2px;
+  }
+}

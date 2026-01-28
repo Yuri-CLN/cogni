@@ -1,0 +1,179 @@
+:where(.radix-themes, .radix-theme) :where(
+  .sd-root-modern,
+  .sv-root-modern,
+  .svc-creator,
+  .svc-creator__container,
+  .svc-creator__content
+) {
+  --background-dim: var(--app-background);
+  --base-unit: 5px;
+  --border-light: var(--divider);
+  --green-light: var(--success-light);
+  --red-light: var(--error-light);
+  --red: var(--error-main);
+  --yellow-light: var(--warning-light);
+  --yellow: var(--warning-main);
+  --lbr-font-small-size: var(--font-size-1);
+  --lbr-popup-menu-background-color: var(--color-panel);
+  --lbr-popup-menu-corner-radius: var(--radius-3);
+  --sd-page-vertical-padding: var(--space-1);
+  --sjs-base-unit: 6px;
+  --sjs-border-default: var(--divider);
+  --sjs-border-light: var(--divider);
+  --sjs-corner-radius: var(--card-radius, var(--radius-3, 12px));
+  --sjs-editorpanel-backcolor: var(--gray-a2);
+  --sjs-editorpanel-cornerRadius: var(--radius, var(--radius-3, 6px));
+  --sjs-font-editorfont-color: var(--text-primary);
+  --sjs-font-family: var(--default-font-family);
+  --sjs-font-pagetitle-weight: 500;
+  --sjs-font-questiondescription-color: var(--text-secondary);
+  --sjs-font-questiontitle-color: var(--text-primary);
+  --sjs-font-questiontitle-weight: 500;
+  --sjs-font-surveydescription-size: var(--font-size-3);
+  --sjs-font-surveytitle-color: var(--text-primary);
+  --sjs-font-surveytitle-family: var(--default-font-family);
+  --sjs-font-surveytitle-size: var(--font-size-5);
+  --sjs-font-surveytitle-weight: 500;
+  --sjs-general-backcolor-dim-dark: var(--gray-3);
+  --sjs-general-backcolor-dim-light: var(--gray-lightest);
+  --sjs-general-backcolor-dim: var(--app-background);
+  --sjs-general-backcolor: var(--color-panel);
+  --sjs-general-dim-forecolor-light: var(--divider);
+  --sjs-general-dim-forecolor: var(--text-primary);
+  --sjs-general-forecolor-light: var(--text-secondary);
+  --sjs-general-forecolor: var(--text-secondary, var(--disabled-color, var(--gray-3)));
+  --sjs-primary-backcolor: var(--secondary-darkest);
+  --sjs-primary-forecolor: var(--accent-contrast);
+  --sjs-question-background: var(--color-panel);
+  --sjs-questionpanel-backcolor: var(--color-panel);
+  --sjs-questionpanel-cornerRadius: var(--radius-card, 10px);
+  --sjs-questionpanel-hovercolor: var(--hover-bg);
+  --sjs-shadow-inner: var(--base-card-classic-box-shadow-inner);
+  --sjs-shadow-medium: var(--shadow-3);
+  --sjs-shadow-small: var(--shadow-2);
+  --sjs-special-green-light: var(--success-light);
+  --sjs-special-green: var(--success-main);
+  --sjs-special-red-light: var(--error-light);
+  --sjs-special-red: var(--error-main);
+  --sjs-special-yellow-light: var(--warning-light);
+  --sjs-special-yellow: var(--warning-main);
+  --sd-rating-bad-color: var(--error-main);
+  --sd-rating-normal-color: var(--warning-main);
+  --sd-rating-good-color: var(--success-main);
+  --sd-rating-bad-color-light: var(--error-light);
+  --sd-rating-normal-color-light: var(--warning-light);
+  --sd-rating-good-color-light: var(--success-light);
+  --sjs-postcss-fix-slider-thumb-width: 32px;
+  --sjs-postcss-fix-slider-thumb-height: 32px;
+  --lbr-slider-thumb-padding-top: var(--space-2);
+  --lbr-slider-thumb-padding-bottom: var(--space-2);
+  --lbr-slider-thumb-padding-left: var(--space-2);
+  --lbr-slider-thumb-padding-right: var(--space-2);
+  --lbr-slider-thumb-dot-width: var(--space-4);
+  --lbr-slider-thumb-dot-height: var(--space-4);
+
+
+}
+
+:where(.radix-themes, .radix-theme) :where(
+  .sd-root-modern,
+  .sv-root-modern,
+  .svc-creator,
+  .svc-creator__container,
+  .svc-creator__content
+) {
+  .sd-table__cell {
+    padding: var(--space-2) var(--space-3);
+    border-top-width: 0;
+    border-bottom-width: 0;
+  }
+
+  .sd-header__text {
+    gap: var(--space-1);
+  }
+
+  .sd-title.sd-container-modern__title {
+    box-shadow: none !important;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .sd-element--with-frame {
+    box-shadow: var(--base-card-classic-box-shadow-inner);
+    backdrop-filter: var(--backdrop-filter-panel);
+    inset: var(--base-card-border-width);
+  }
+
+  .sd-input {
+    box-shadow: inset 0 0 0 1px var(--gray-a5);
+    cursor: text;
+
+    &:hover {
+      box-shadow: inset 0 0 0 1px var(--accent-7);
+      background: var(--gray-a2);
+    }
+
+    &:focus {
+      box-shadow: inset 0 0 0 1px var(--accent-7);
+    }
+
+  }
+
+  .sd-boolean__thumb {
+    box-shadow: var(--shadow-2);
+    background: var(--secondary-darkest);
+    color: var(--secondary-contrast);
+  }
+
+  .sv-popup__body-content {
+    box-shadow: var(--base-card-classic-box-shadow-inner);
+    backdrop-filter: var(--backdrop-filter-panel);
+    inset: var(--base-card-border-width);
+  }
+
+  .sv-dropdown-popup .sd-list__item-body {
+    transition: all 0.2s ease-in-out;
+
+    &:hover {
+      background: var(--hover-bg);
+    }
+  }
+
+  .sd-editor-button-item:hover {
+    background: var(--hover-bg);
+  }
+
+  .sd-question.sd-question--table {
+    overflow: visible !important;
+    overflow: hidden auto;
+
+  }
+
+  .sv-popup__container {
+    z-index: 10000;
+  }
+
+  .sd-row {
+    &:hover {
+      z-index: 12321;
+    }
+  }
+
+  .sd-body__navigation.sd-action-bar {
+    justify-content: center;
+
+    .sd-btn {
+      transition: all 0.2s ease;
+      border-radius: var(--radius-3);
+      background: linear-gradient(180deg, var(--secondary-dark) 0%, var(--secondary-darkest) 100%);
+      color: var(--secondary-contrast);
+
+      &:hover {
+        background: linear-gradient(180deg, var(--secondary-darkest) 0%, var(--secondary-darkest) 100%);
+      }
+    }
+  }
+
+  .sd-item--checked .sd-item__decorator {
+    background: var(--secondary-darkest);
+  }
+}

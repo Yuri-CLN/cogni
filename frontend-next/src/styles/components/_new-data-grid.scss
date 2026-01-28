@@ -1,0 +1,462 @@
+// Component: NewDataGrid
+// Styles for NewDataGrid component
+// Based on example-app/src/styles/components/_data-table.scss
+
+// Data Table Container
+.data-table {
+  flex: 1;
+  height: 100%;
+  min-height: 0; // Critical for flex children to shrink properly
+  display: flex !important;
+  flex-direction: column; // Ensure column layout
+  //gap: var(--space-0);
+  gap: 1px;
+
+  // --table-bg: var(--color-background);
+
+  .rt-ScrollAreaScrollbar[data-orientation="vertical"] {
+    top: 48px !important
+  }
+
+
+  // Container scroll mode - old behavior, scroll in parent
+  &--container-scroll {
+    height: auto;
+    min-height: auto;
+    --table-bg: var(--color-panel-solid);
+
+    // Allow natural height, no flex constraints
+    // Table will grow naturally and scroll happens in parent container
+  }
+
+  // Table scroll mode - new behavior, scroll inside table with sticky header
+  &--table-scroll {
+    height: 100%;
+    min-height: 0;
+
+    // Current behavior with flex constraints for sticky header support
+  }
+
+
+  &__sticked-header {
+    position: sticky;
+    top: 1px;
+    z-index: 10;
+    background: var(--table-bg);
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
+
+  }
+
+  &__table-container {
+    > .data-table-empty {
+      align-content: stretch;
+      color: var(--gray-11);
+      flex-grow: 1;
+      justify-content: center;
+      display: flex;
+    }
+
+    // margin-bottom: var(--space-4);
+  }
+
+  &__sticked-footer {
+    position: sticky;
+    bottom: 1px;
+    z-index: 2;
+    background: var(--table-bg);
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
+    margin-bottom: 1px;
+    //border-top: 1px solid var(--gray-6);
+
+  }
+
+  // Divider styles for sticky header and footer
+  &__sticked-divider {
+    &--header {
+      border-bottom: 1px solid var(--gray-6);
+      margin-bottom: var(--space-2);
+    }
+
+    &--footer {
+      background: var(--table-bg, var(--color-panel));
+      border-top: 1px solid var(--gray-6);
+      margin-top: var(--space-2);
+    }
+  }
+}
+
+// Toolbar
+.data-table-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  &__main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+
+    @media (width <= 768px) {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex: 1;
+    max-width: 800px;
+
+    @media (width <= 768px) {
+      max-width: none;
+    }
+  }
+
+  &__center {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+  }
+
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  &__bottom {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0 var(--space-2);
+
+    // margin-top: var(--space-1);
+  }
+
+  &__search-input {
+    min-width: 200px;
+    max-width: 300px;
+    flex: 1;
+  }
+
+  &__reset {
+    white-space: nowrap;
+  }
+
+  // Legacy support for old structure
+  &__search {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex: 1;
+    max-width: 400px;
+
+    @media (width <= 768px) {
+      max-width: none;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  &__auto-load-button {
+    cursor: pointer;
+  }
+}
+
+// Column View Options (Dropdown Menu)
+.data-table-view-options {
+  // Drag and drop styles for column reordering
+  &-item {
+    cursor: grab;
+    transition: opacity 0.2s ease, background-color 0.15s ease;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &-dragging {
+      opacity: 0.5;
+      cursor: grabbing;
+    }
+
+    &-drag-over {
+      background-color: var(--blue-2);
+    }
+
+    &-drag-handle {
+      cursor: grab;
+      display: flex;
+      align-items: center;
+      color: var(--gray-9);
+      opacity: 0.6;
+      transition: opacity 0.15s ease;
+
+      &:hover {
+        opacity: 1;
+      }
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+  }
+}
+
+// Pagination
+.data-table-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  @media (width <= 768px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  &__info {
+    color: var(--gray-11);
+    font-size: var(--font-size-2);
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+
+    @media (width <= 768px) {
+      justify-content: space-between;
+    }
+  }
+
+  &__page-size {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    white-space: nowrap;
+  }
+
+  &__select {
+    min-width: 70px;
+
+    .button {
+      min-width: 60px;
+      justify-content: space-between;
+    }
+  }
+
+  &__select-content {
+    min-width: 80px;
+  }
+
+  &__page-info {
+    color: var(--gray-11);
+    font-size: var(--font-size-2);
+    min-width: 100px;
+    text-align: center;
+  }
+
+  &__buttons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  &__button {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+// Empty state
+.data-table-empty-cell {
+  grid-column: 1 / -1;
+  height: auto !important;
+}
+
+.data-table-empty-row {
+  grid-column: 1 / -1;
+  height: 100% !important;
+  justify-content: center !important;
+
+  &:hover {
+    background-color: unset !important;
+  }
+}
+
+.data-table-empty {
+  align-content: stretch;
+  color: var(--gray-11);
+  //flex-grow: 1;
+  //justify-content: center;
+  //display: flex;
+
+  .table__body {
+    align-content: stretch;
+  }
+}
+
+// Load More
+.data-table-load-more-row {
+  grid-column: 1 / -1;
+  height: auto !important;
+
+  &:hover {
+    background-color: unset !important;
+  }
+}
+
+.data-table-load-more-cell {
+  grid-column: 1 / -1;
+  padding: var(--space-4) !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+
+  // border-top: 1px solid var(--gray-6);
+}
+
+.data-table-load-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+  }
+
+  &__info {
+    color: var(--gray-11);
+    font-size: var(--font-size-2);
+    order: 2; // Show info after controls
+  }
+
+  &__button {
+    min-width: 200px;
+  }
+
+  &__auto-load-button {
+    min-width: 140px;
+
+    // Style for switch in endIcon - remove wrapper margins
+    .switch-wrapper {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    // Remove label from switch since button already has text
+    .switch-wrapper label {
+      display: none;
+    }
+  }
+}
+
+// Resizable columns
+.data-table-header-cell {
+  position: relative;
+
+  &.data-table-resizable {
+    overflow: visible;
+  }
+}
+
+.data-table-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: transparent;
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+  z-index: 5;
+
+  &:hover,
+  &.is-resizing {
+    background: var(--blue-9);
+  }
+
+  &:active {
+    background: var(--blue-10);
+  }
+}
+
+// Table resizing state
+.data-table.data-table-resizing {
+  user-select: none;
+
+  .data-table-resize-handle {
+    background: var(--blue-9);
+  }
+}
+
+// Cell alignment classes
+.data-table-header-cell,
+.data-table-cell {
+  justify-self: stretch;
+  background: inherit;
+
+  &.data-table-align-left {
+    justify-self: stretch;
+  }
+
+  &.data-table-align-center {
+    justify-self: stretch;
+
+    // justify-self: center;
+  }
+
+  &.data-table-align-right {
+    justify-self: stretch;
+    text-align: right;
+    display: flex;
+    justify-content: flex-end;
+
+    // justify-self: end;
+  }
+}
+
+// Pinned columns
+.data-table-pinned-left {
+  position: sticky;
+  left: var(--pinned-left, 0);
+  z-index: var(--pinned-z-index, 1);
+  background: inherit;
+  background: var(--table-bg, var(--color-background, var(--gray-1)));
+  border-right: 1px solid var(--gray-3) !important;
+}
+
+.data-table-pinned-right {
+  position: sticky;
+  right: var(--pinned-right, 0);
+  z-index: var(--pinned-z-index, 1);
+  background: inherit;
+  background: var(--table-bg, var(--color-background, var(--gray-1)));
+  border-left: 1px solid var(--gray-3);
+}

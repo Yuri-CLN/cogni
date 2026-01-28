@@ -1,0 +1,15 @@
+.sidebar-wrapper {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  padding-right: var(--space-4);
+  padding-left: var(--space-4);
+}
+
+.sidebar__content-scroll {
+  .rt-ScrollAreaViewport {
+    > * {
+      width: 100%;
+    }
+  }
+}

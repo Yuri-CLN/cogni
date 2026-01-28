@@ -1,0 +1,62 @@
+.checkbox {
+  display: inline-flex;
+  justify-self: center;
+  align-self: center;
+  //margin-right: 8px;
+  //margin-top: 2.5px;
+  cursor: pointer;
+
+  // Size modifiers
+  &_size--small {
+  }
+
+  &_size--medium {
+  }
+
+  &_size--large {
+  }
+
+  // Color modifiers
+  &_color--default {
+  }
+
+  &_color--primary {
+  }
+
+  &_color--secondary {
+  }
+
+  &_color--success {
+  }
+
+  &_color--warning {
+  }
+
+  &_color--error {
+  }
+
+  &_color--info {
+  }
+
+  &_color--destructive {
+  }
+
+  // Variant modifiers
+  &_variant--classic {
+  }
+
+  &_variant--surface {
+  }
+
+  &_variant--soft {
+  }
+
+  // Elements
+  &__label {
+    cursor: pointer;
+
+    &--disabled {
+      color: var(--gray-8);
+    }
+  }
+}

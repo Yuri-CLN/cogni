@@ -1,0 +1,16 @@
+export const ROUTES = {
+  HOME: '/',
+  PROJECTS: '/projects',
+  PROJECT_DETAIL: '/projects/[id]',
+  CREATE_PROJECT: '/projects/new',
+  TRANSLATE_NOW: '/translate-now',
+  FILES: '/files',
+  USERS: '/users',
+  CLIENT_PROJECTS: '/client-projects',
+  DATA_MANAGER: '/data-manager',
+  SUPPORT: '/support',
+  SETTINGS: '/settings',
+  LOGOUT: '/logout',
+  BID_REQUEST: '/bid-request',
+  REVIEW_BIDS: '/review-bids',
+};

@@ -1,0 +1,18 @@
+// Component: Text
+// Styles for Text component
+// TODO: Add component styles during refactoring
+
+.text {
+  &_size {
+    &--3small {
+      --line-height: 1.2;
+    }
+
+    &--default {
+      --line-height: 1.2;
+    }
+  }
+}
+
+
+

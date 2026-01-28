@@ -1,0 +1,110 @@
+// Kbd styles
+// You can extend or override Radix styles here in the future.
+
+.kbd {
+  // Base styles for kbd
+  // display: inline-flex;
+  // align-items: center;
+  // justify-content: center;
+  // font-family: var(--font-geist-sans, monospace);
+  // border-radius: var(--radius-2);
+  // background: var(--color-panel);
+  // padding: 0 var(--space-2);
+  // font-weight: 500;
+  // line-height: 1.2;
+  // border: 1px solid var(--divider);
+  // min-width: 1.8em;
+  // min-height: 1.8em;
+
+  // Color modifiers
+  &_color--default {
+    // color: var(--gray-darkest);
+    // background: var(--gray-lightest);
+    // border-color: var(--gray-light);
+  }
+
+  &_color--primary {
+    color: var(--accent-dark);
+    background: var(--accent-lightest);
+    border-color: var(--accent-light);
+  }
+
+  &_color--error {
+    color: var(--error-dark);
+    background: var(--error-lightest);
+    border-color: var(--error-light);
+  }
+
+  &_color--warning {
+    color: var(--warning-dark);
+    background: var(--warning-lightest);
+    border-color: var(--warning-light);
+  }
+
+  &_color--info {
+    color: var(--info-dark);
+    background: var(--info-lightest);
+    border-color: var(--info-light);
+  }
+
+  &_color--success {
+    color: var(--success-dark);
+    background: var(--success-lightest);
+    border-color: var(--success-light);
+  }
+
+  // Size modifiers
+  &_size--small {
+    border-radius: var(--radius-1);
+
+    // font-size: var(--font-size-2);
+    // padding: 0 var(--space-2);
+    // min-width: 1.5em;
+    // min-height: 1.5em;
+  }
+
+  &_size--medium {
+    border-radius: var(--radius-1);
+
+    // font-size: var(--font-size-4);
+    // padding: 0 var(--space-3);
+    // min-width: 1.8em;
+    // min-height: 1.8em;
+  }
+
+  &_size--large {
+    border-radius: var(--radius-2);
+
+    // font-size: var(--font-size-5);
+    // padding: 0 var(--space-4);
+    // min-width: 2.2em;
+    // min-height: 2.2em;
+  }
+
+  // Variant modifiers
+  &_variant--surface {
+    // background: var(--color-panel);
+    // box-shadow: none;
+    // border-width: 1px;
+  }
+
+  &_variant--outline {
+    background: transparent;
+    border-width: 2px;
+    border-style: solid;
+    box-shadow: none;
+  }
+
+  &_variant--classic {
+    // background: var(--color-background);
+    // border-width: 1.5px;
+    // box-shadow: 0 1px 4px 0 rgba(0, 0, 0, 0.08);
+  }
+
+  &_variant--ghost {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    color: var(--gray-darkest);
+  }
+}

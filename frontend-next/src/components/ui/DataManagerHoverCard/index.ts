@@ -1,0 +1,4 @@
+export { DataManagerHoverCard } from './DataManagerHoverCard';
+
+
+

@@ -1,0 +1,196 @@
+// ButtonGroup styles
+// Styles for grouping buttons together with connected borders
+
+.button-group {
+  gap: 0; // No gap between buttons
+
+  // Layout modifiers
+  &_layout--flex {
+    display: flex;
+  }
+
+  &_layout--grid {
+    display: grid;
+
+    // Grid layout ensures equal width buttons
+  }
+
+  // Dividers modifier
+  &--with-dividers {
+    // Additional styles when dividers are present
+  }
+
+  // Size modifiers
+  &_size--xsmall {
+    // Additional size-specific styles if needed
+  }
+
+  &_size--small {
+    // Additional size-specific styles if needed
+  }
+
+  &_size--medium {
+    // Additional size-specific styles if needed
+  }
+
+  &_size--large {
+    // Additional size-specific styles if needed
+  }
+
+  // Variant modifiers
+  &_variant--contained {
+    // Contained variant styles
+  }
+
+  &_variant--outlined {
+    // Outlined variant styles
+    .button-group__divider {
+      display: none;
+    }
+  }
+
+  &_variant--text {
+    // Text variant styles
+  }
+
+  &_variant--link {
+    // Link variant styles
+  }
+
+  &_variant--classic {
+    // Classic variant styles
+    .button-group__divider {
+      display: none;
+    }
+  }
+
+  &_variant--soft {
+    // Soft variant styles
+  }
+
+  &_variant--surface {
+    // Surface variant styles
+    .button-group__divider {
+      display: none;
+    }
+  }
+
+  &_variant--ghost {
+    display: flex;
+
+    .rt-BaseButton {
+      &:not(:first-child) {
+        --margin-left-override: 0;
+      }
+
+      &:not(:last-child) {
+        --margin-right-override: 0;
+      }
+
+    }
+
+    gap: calc(var(--button-padding-x) * 2);
+
+    // Ghost variant styles
+  }
+
+  // Elements
+  &__item {
+    // Add negative margin to collapse borders for all items except first
+    &:not(:first-child) {
+      margin-left: -1px;
+    }
+
+    // Grid layout item - ensure full width
+    &--grid {
+      width: 100%;
+    }
+
+    // Item with dividers
+    &--with-dividers {
+      // Additional styles when dividers are present
+    }
+
+    // First item - rounded left corners only
+    &--first {
+      // Override border-radius for BaseButton (used by both Button and IconButton)
+      &.rt-BaseButton {
+        border-top-right-radius: 0 !important;
+        border-bottom-right-radius: 0 !important;
+      }
+    }
+
+    // Last item - rounded right corners only
+    &--last {
+      &.rt-BaseButton {
+        border-top-left-radius: 0 !important;
+        border-bottom-left-radius: 0 !important;
+      }
+    }
+
+    // Middle items - no rounded corners
+    // Applied to items that are neither first nor last
+    &:not(&--first, &--last) {
+      &.rt-BaseButton {
+        border-radius: 0 !important;
+      }
+    }
+
+    // Remove border between connected buttons for all variants
+    &:not(:first-child) {
+      // For outlined variant - modify box-shadow to remove left border
+      &.rt-BaseButton:where(.rt-variant-outline) {
+        // Remove left border by creating box-shadow only for top, right, bottom
+        box-shadow: 0 1px 0 0 var(--gray-a5),
+        0 -1px 0 0 var(--gray-a5),
+        1px 0 0 0 var(--gray-a5) !important;
+      }
+
+      &.rt-BaseButton:where(.button_variant--text) {
+        // Remove left border by creating box-shadow only for top, right, bottom
+        box-shadow: none !important;
+      }
+
+      // For surface variant - modify inset box-shadow
+      .rt-BaseButton:where(.rt-variant-surface) {
+        // Remove left border from inset shadow if present
+        box-shadow: inset 0 1px 0 0 var(--gray-a5),
+        inset 0 -1px 0 0 var(--gray-a5),
+        inset 1px 0 0 0 var(--gray-a5) !important;
+      }
+
+      // For other variants that might use borders
+      &.rt-BaseButton {
+        border-left: none !important;
+      }
+    }
+
+    // Focus styles - ensure focus ring doesn't overlap
+    &:focus-within {
+      z-index: 1;
+      position: relative;
+    }
+
+    // Hover styles - ensure hover effect doesn't overlap incorrectly
+    &:hover {
+      z-index: 1;
+      position: relative;
+    }
+  }
+
+  // Divider element
+  &__divider {
+    // Vertical divider between buttons
+    align-self: center;
+    background: color-mix(in hsl, var(--foreground) 10%, transparent);
+
+    // transform: translateX(-0.7px);
+    margin: 0;
+    flex-shrink: 0;
+    user-select: none;
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+

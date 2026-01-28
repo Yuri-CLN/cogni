@@ -1,0 +1,131 @@
+@use 'palettes/gray' as *;
+@use 'palettes/blue' as *;
+@use 'palettes/accent' as *;
+@use 'palettes/primary' as *;
+@use 'palettes/secondary' as *;
+@use 'palettes/success' as *;
+@use 'palettes/error' as *;
+@use 'palettes/warning' as *;
+@use 'palettes/info' as *;
+@use 'palettes/white' as *;
+@use 'palettes/black' as *;
+@use 'palettes/light' as *;
+
+:root {
+  --sidebar-width: 280px;
+  --font-geist-sans: geistsans, geistsans fallback, 'Inter', sans-serif;
+  --palette-background-paper: #FFF;
+  --divider: var(--gray-6);
+  --palette-divider: var(--gray-6);
+  --foreground: var(--gray-12);
+  --border: var(--gray-6);
+  --cursor-menu-item: pointer;
+  --hover-bg: var(--gray-2);
+  --hover-bg-a: var(--gray-a2);
+  --card-header-height: var(--space-8);
+  --list-item-border-radius: var(--radius);
+  --text-primary: var(--gray-12);
+  --text-secondary: var(--gray-11);
+  --text-tetiary: var(--gray-6);
+  --text-disabled: var(--gray-3);
+  --white: #fff;
+  --black: #111;
+  --common-white: #fff;
+  --common-black: #000;
+  --accent-lightest: var(--accent-1);
+  --accent-light: var(--accent-3);
+  --accent-main: var(--accent-9);
+  --accent-dark: var(--accent-11);
+  --accent-darkest: var(--accent-12);
+  --primary-lightest: var(--accent-1);
+  --primary-light: var(--accent-3);
+  --primary-main: var(--accent-9);
+  --primary-dark: var(--accent-11);
+  --primary-darkest: var(--accent-12);
+  --secondary-lightest: var(--gray-1);
+  --secondary-light: var(--gray-3);
+  --secondary-main: var(--gray-9);
+  --secondary-dark: var(--gray-11);
+  --secondary-darkest: var(--gray-12);
+  --gray-lightest: var(--gray-1);
+  --gray-light: var(--gray-3);
+  --gray-main: var(--gray-9);
+  --gray-dark: var(--gray-11);
+  --gray-darkest: var(--gray-12);
+  --error-lightest: var(--error-1);
+  --error-light: var(--error-3);
+  --error-main: var(--error-9);
+  --error-dark: var(--error-11);
+  --error-darkest: var(--error-12);
+  --success-lightest: var(--success-1);
+  --success-light: var(--success-3);
+  --success-main: var(--success-9);
+  --success-dark: var(--success-11);
+  --success-darkest: var(--success-12);
+  --warning-lightest: var(--warning-1);
+  --warning-light: var(--warning-3);
+  --warning-main: var(--warning-9);
+  --warning-dark: var(--warning-11);
+  --warning-darkest: var(--warning-12);
+  --info-lightest: var(--info-1);
+  --info-light: var(--info-3);
+  --info-main: var(--info-9);
+  --info-dark: var(--info-11);
+  --info-darkest: var(--info-12);
+}
+
+.radix-themes {
+  // Theme-aware background colors - these update when grayColor changes via ThemePanel
+  --app-background: var(--gray-2);
+  --color-background: var(--gray-2);
+  --color-background: var(--gray-2);
+
+  // Layout spacing
+  --app-layout-padding: var(--space-2);
+  --app-layout-gap: var(--space-2);
+  --app-layout-section-gap: var(--space-6);
+  --segmented-control-indicator-background-color: var(--color-panel, var(--color-background)) !important;
+  --radius: var(--radius-3);
+
+
+  // Component specific spacing
+  --copyright-gap: var(--space-2);
+  --copyright-padding: var(--space-4);
+  --card-padding: var(--space-3);
+}
+
+.dark,
+.dark-theme, :is(.dark, .dark-theme),
+:is(.dark, .dark-theme) :where(.radix-themes:not(.light, .light-theme)) {
+  // Semantic colors
+  --app-background: var(--gray-2);
+  --color-background: var(--gray-2);
+
+  // --color-background: #111;
+  --color-panel: var(--gray-1);
+  --text-primary: var(--gray-12);
+  --text-secondary: var(--gray-11);
+  --text-tetiary: var(--gray-6);
+  --text-disabled: var(--gray-3);
+  --dashboard: var(--gray-1);
+  --palette-background-paper: var(--color-background);
+  --background: var(--color-background);
+
+  // UI Elements
+  --border-color: var(--gray-6);
+  --main-menu-shadow: 0 0 0 1px var(--gray-6);
+  --white: #000;
+  --black: #FFF;
+
+  *, ::before, ::after {
+    --tw-ring-offset-color: var(--white);
+  }
+}
+
+.dark,
+.dark-theme {
+  --color-background: var(--palette-background-paper);
+  --palette-background-paper: #111;
+}
+
+

@@ -1,0 +1,592 @@
+// Toast styles - Inherited from Callout component
+// Sonner toast structure uses data-attributes instead of classes
+
+.toast-viewport {
+  position: fixed;
+  top: 0;
+  z-index: 10002;
+  display: flex;
+  max-height: 100vh;
+  width: 100%;
+  flex-direction: column-reverse;
+  padding: 16px;
+  right: 0;
+  left: 0;
+  @media (min-width: 640px) {
+    bottom: 0;
+    top: auto;
+    flex-direction: column;
+    max-width: 420px;
+    left: auto;
+  }
+}
+
+// Legacy toast-root styles (kept for backward compatibility)
+.toast-root {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--gray-6);
+  background: var(--color-panel);
+  padding: 16px 24px 16px 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  transition: all 0.2s;
+}
+
+.toast-root--success {
+  border-color: var(--green-9);
+  color: var(--green-12);
+  background: var(--green-3);
+}
+
+.toast-root--error {
+  border-color: var(--red-9);
+  color: var(--red-12);
+  background: var(--red-3);
+}
+
+.toast-root--warning {
+  border-color: var(--yellow-9);
+  color: var(--yellow-12);
+  background: var(--yellow-3);
+}
+
+.toast-root--info {
+  border-color: var(--blue-9);
+  color: var(--blue-12);
+  background: var(--blue-3);
+}
+
+.toast-root--destructive {
+  border-color: var(--red-9);
+  color: var(--gray-1);
+  background: var(--red-12);
+}
+
+.toast-icon {
+  display: flex;
+  align-items: center;
+  margin-right: 8px;
+  width: 20px;
+  height: 20px;
+}
+
+.toast-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.toast-description {
+  font-size: 0.95em;
+  color: var(--gray-12);
+}
+
+.toast-close {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--gray-9);
+  transition: background 0.2s, color 0.2s;
+}
+
+.toast-close:hover {
+  background: var(--gray-4);
+  color: var(--gray-12);
+}
+
+// Sonner toast styles - Inherited from Callout
+// Base styles with CSS variables (similar to Alert component)
+.toaster {
+  // Base toast variables (inherited from Callout structure)
+  --toast-bg: var(--color-panel);
+  --toast-border: var(--gray-a3);
+  --toast-color: var(--text-primary);
+  --toast-title-color: var(--text-primary);
+  --toast-desc-color: var(--text-secondary);
+  --toast-icon-color: inherit;
+  --toast-icon-size: 1.25rem;
+  --toast-radius: var(--radius-4);
+  --toast-padding: var(--space-3);
+  --toast-title-font-size: calc(var(--space-3) * 1.25);
+  --toast-font-size: calc(var(--space-3) * 1);
+  --toast-gap: var(--space-2);
+  --toast-shadow: var(--default-shadow);
+
+  [data-rich-colors='true'] {
+    --width: 400px;
+
+    &[data-sonner-toast] {
+      color: var(--toast-color);
+      background: var(--color-panel) !important;
+      box-shadow: var(--shadow-3) !important;
+      border-color: transparent;
+      border: none;
+      background-image: none;
+
+      &[data-type='success'] {
+        --toast-icon-bg: var(--success-a3);
+        --toast-icon-color: var(--success-10);
+      }
+
+      &[data-type='error'] {
+        --toast-icon-bg: var(--error-a3);
+        --toast-icon-color: var(--error-10);
+      }
+
+      &[data-type='warning'] {
+        --toast-icon-bg: var(--warning-a3);
+        --toast-icon-color: var(--warning-11);
+      }
+
+      &[data-type='info'] {
+        --toast-icon-bg: var(--info-a3);
+        --toast-icon-color: var(--info-11);
+      }
+
+      &[data-type='loading'] {
+        --toast-icon-bg: var(--gray-a3);
+        --toast-icon-color: var(--gray-12);
+
+        .sonner-loading-wrapper {
+          position: relative;
+        }
+      }
+    }
+
+    &[data-styled='true'] {
+      [data-close-button] {
+        background: var(--color-panel);
+        border-radius: var(--radius-1);
+        box-shadow: var(--shadow-0) !important;
+        border: transparent;
+        transform: none;
+        right: var(--space-1);
+        top: var(--space-1);
+        left: auto;
+        color: var(--gray-9);
+
+        &:hover {
+          background: var(--hover-bg);
+          color: var(--gray-12);
+        }
+      }
+
+      [data-icon] {
+        padding: var(--space-3);
+        box-sizing: content-box;
+        background: var(--toast-icon-bg);
+        border-radius: var(--radius);
+        color: var(--toast-icon-color);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: var(--font-size-4);
+        border: 0.5px solid var(--white);
+        box-shadow: var(--toast-shadow) !important;
+        background-image: linear-gradient(
+                        to bottom,
+                        var(--toast-icon-bg) -25%,
+                        var(--color-panel-solid) 100%
+        );
+
+        svg {
+          max-width: none;
+          max-height: none;
+          font-size: inherit;
+          line-height: 1;
+          width: 1em;
+          height: 1em;
+          flex-shrink: 0;
+          display: inline-block;
+        }
+      }
+
+      [data-content] {
+        gap: 0;
+
+        [data-title] {
+          color: var(--toast-title-color);
+          font-size: var(--font-size-2);
+          font-weight: var(--font-weight-medium);
+        }
+
+        [data-description] {
+          color: var(--toast-desc-color);
+          font-size: var(--font-size-2);
+        }
+      }
+    }
+  }
+
+  &[data-sonner-toast][data-styled='true'] {
+    // Base layout (inherited from Callout)
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: var(--toast-gap) !important;
+    padding: var(--toast-padding) !important;
+    border-radius: var(--toast-radius) !important;
+    background: var(--color-panel) !important;
+    border: 1px solid var(--gray-a3) !important;
+    color: var(--toast-color) !important;
+    box-shadow: var(--toast-shadow) !important;
+    transition: all 0.2s ease-out !important;
+    background-image: none !important;
+    --toast-bg: var(--color-panel) !important;
+    --toast-border: var(--gray-a3) !important;
+
+    // Content wrapper
+    [data-content] {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--toast-color) !important;
+
+      [data-icon] {
+        background: red;
+      }
+
+      [data-title] {
+        font-weight: 600;
+        font-size: var(--toast-title-font-size);
+        color: var(--toast-title-color) !important;
+        line-height: 1.4;
+      }
+
+      [data-description] {
+        font-size: var(--toast-font-size);
+        color: var(--toast-desc-color) !important;
+        opacity: 0.8;
+        line-height: 1.4;
+      }
+    }
+
+    // Icon styling
+    [data-icon] {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--toast-icon-size);
+      color: var(--toast-icon-color);
+      width: var(--toast-icon-size);
+      height: var(--toast-icon-size);
+    }
+
+    // Close button styling
+    [data-close-button] {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 4px;
+      color: inherit;
+      opacity: 0.72;
+      transition: opacity 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        opacity: 1;
+        background: var(--gray-a3);
+      }
+
+      &:focus {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+      }
+    }
+
+    // Sizes (inherited from Callout sizes)
+    &[data-size='xsmall'] {
+      --toast-padding: var(--space-2);
+      --toast-icon-size: var(--space-4);
+      --toast-font-size: var(--space-3);
+      --toast-title-font-size: var(--space-3);
+      --toast-radius: var(--radius-4);
+    }
+
+    &[data-size='small'] {
+      --toast-padding: var(--space-3);
+      --toast-icon-size: calc(var(--space-4) * 1.25);
+      --toast-title-font-size: calc(var(--space-3) * 1.25);
+      --toast-font-size: calc(var(--space-3) * 1);
+      --toast-radius: var(--radius-4);
+    }
+
+    &[data-size='medium'] {
+      --toast-padding: var(--space-4);
+      --toast-icon-size: calc(var(--space-4) * 1.25);
+      --toast-title-font-size: calc(var(--space-3) * 1.25);
+      --toast-font-size: calc(var(--space-3) * 1.25);
+      --toast-radius: var(--radius-4);
+    }
+
+    &[data-size='large'] {
+      --toast-padding: var(--space-3);
+      --toast-icon-size: calc(var(--space-4) * 1.5);
+      --toast-title-font-size: calc(var(--space-4) * 1.1);
+      --toast-font-size: calc(var(--space-4) * 1);
+      --toast-radius: var(--radius-4);
+    }
+
+    // Default size is small (if no size attribute)
+    &:not([data-size]) {
+      --toast-padding: var(--space-3);
+      --toast-icon-size: calc(var(--space-4) * 1.25);
+      --toast-title-font-size: calc(var(--space-3) * 1.25);
+      --toast-font-size: calc(var(--space-3) * 1);
+      --toast-radius: var(--radius-4);
+    }
+
+    // Variants (inherited from Alert variants)
+    // Default variant is soft
+    &:not([data-variant]),
+    &[data-variant='soft'] {
+      // Soft variant styles are applied by default through color types
+    }
+
+    &[data-variant='solid'] {
+      &[data-type='success'],
+      &[data-type='error'],
+      &[data-type='warning'],
+      &[data-type='info'],
+      &[data-type='loading'] {
+        --toast-border: transparent;
+      }
+    }
+
+    &[data-variant='soft'] {
+      &[data-type='success'] {
+        --toast-border: var(--success-a3);
+        --toast-color: var(--success-9);
+        --toast-title-color: var(--success-darkest);
+        --toast-desc-color: var(--success-darkest);
+        --toast-icon-color: var(--success-9);
+      }
+
+      &[data-type='error'] {
+        --toast-border: var(--error-a3);
+        --toast-color: var(--error-9);
+        --toast-title-color: var(--error-darkest);
+        --toast-desc-color: var(--error-darkest);
+        --toast-icon-color: var(--error-9);
+      }
+
+      &[data-type='warning'] {
+        --toast-border: var(--warning-a3);
+        --toast-color: var(--warning-9);
+        --toast-title-color: var(--warning-darkest);
+        --toast-desc-color: var(--warning-darkest);
+        --toast-icon-color: var(--warning-9);
+      }
+
+      &[data-type='info'] {
+        --toast-border: var(--info-a3);
+        --toast-color: var(--info-9);
+        --toast-title-color: var(--info-darkest);
+        --toast-desc-color: var(--info-darkest);
+        --toast-icon-color: var(--info-9);
+      }
+
+      &[data-type='loading'] {
+        --toast-border: var(--gray-a3);
+        --toast-color: var(--text-primary);
+        --toast-title-color: var(--text-primary);
+        --toast-desc-color: var(--text-secondary);
+        --toast-icon-color: var(--text-primary);
+      }
+    }
+
+    &[data-variant='surface'] {
+      --toast-border: var(--gray-6);
+      --toast-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+
+      &[data-type='success'] {
+        --toast-color: var(--success-darkest);
+        --toast-title-color: var(--success-darkest);
+        --toast-desc-color: var(--success-darkest);
+        --toast-icon-color: var(--success-9);
+        --toast-border: var(--success-a5);
+      }
+
+      &[data-type='error'] {
+        --toast-color: var(--error-darkest);
+        --toast-title-color: var(--error-darkest);
+        --toast-desc-color: var(--error-darkest);
+        --toast-icon-color: var(--error-9);
+        --toast-border: var(--error-a5);
+      }
+
+      &[data-type='warning'] {
+        --toast-color: var(--warning-darkest);
+        --toast-title-color: var(--warning-darkest);
+        --toast-desc-color: var(--warning-darkest);
+        --toast-icon-color: var(--warning-9);
+        --toast-border: var(--warning-a5);
+      }
+
+      &[data-type='info'] {
+        --toast-color: var(--info-darkest);
+        --toast-title-color: var(--info-darkest);
+        --toast-desc-color: var(--info-darkest);
+        --toast-icon-color: var(--info-9);
+        --toast-border: var(--info-a5);
+      }
+
+      &[data-type='loading'] {
+        --toast-color: var(--text-primary);
+        --toast-title-color: var(--text-primary);
+        --toast-desc-color: var(--text-secondary);
+        --toast-icon-color: var(--text-primary);
+      }
+    }
+
+    &[data-variant='outlined'] {
+      --toast-shadow: none;
+
+      &[data-type='success'] {
+        --toast-border: var(--success-9);
+        --toast-color: var(--success-darkest);
+        --toast-title-color: var(--success-darkest);
+        --toast-desc-color: var(--success-darkest);
+        --toast-icon-color: var(--success-9);
+      }
+
+      &[data-type='error'] {
+        --toast-border: var(--error-9);
+        --toast-color: var(--error-darkest);
+        --toast-title-color: var(--error-darkest);
+        --toast-desc-color: var(--error-darkest);
+        --toast-icon-color: var(--error-9);
+      }
+
+      &[data-type='warning'] {
+        --toast-border: var(--warning-9);
+        --toast-color: var(--warning-darkest);
+        --toast-title-color: var(--warning-darkest);
+        --toast-desc-color: var(--warning-darkest);
+        --toast-icon-color: var(--warning-9);
+      }
+
+      &[data-type='info'] {
+        --toast-border: var(--info-9);
+        --toast-color: var(--info-darkest);
+        --toast-title-color: var(--info-darkest);
+        --toast-desc-color: var(--info-darkest);
+        --toast-icon-color: var(--info-9);
+      }
+
+      &[data-type='loading'] {
+        --toast-border: var(--gray-6);
+        --toast-color: var(--text-primary);
+        --toast-title-color: var(--text-primary);
+        --toast-desc-color: var(--text-secondary);
+        --toast-icon-color: var(--text-primary);
+      }
+    }
+
+    &[data-variant='ghost'] {
+      --toast-border: transparent;
+      --toast-shadow: var(--default-shadow);
+
+      &[data-type='success'] {
+        --toast-color: var(--success-darkest);
+        --toast-title-color: var(--success-darkest);
+        --toast-desc-color: var(--success-darkest);
+        --toast-icon-color: var(--success-9);
+      }
+
+      &[data-type='error'] {
+        --toast-color: var(--error-darkest);
+        --toast-title-color: var(--error-darkest);
+        --toast-desc-color: var(--error-darkest);
+        --toast-icon-color: var(--error-9);
+      }
+
+      &[data-type='warning'] {
+        --toast-color: var(--warning-darkest);
+        --toast-title-color: var(--warning-darkest);
+        --toast-desc-color: var(--warning-darkest);
+        --toast-icon-color: var(--warning-9);
+      }
+
+      &[data-type='info'] {
+        --toast-color: var(--info-darkest);
+        --toast-title-color: var(--info-darkest);
+        --toast-desc-color: var(--info-darkest);
+        --toast-icon-color: var(--info-9);
+      }
+
+      &[data-type='loading'] {
+        --toast-color: var(--text-primary);
+        --toast-title-color: var(--text-primary);
+        --toast-desc-color: var(--text-secondary);
+        --toast-icon-color: var(--text-primary);
+      }
+    }
+
+    // Default soft variant colors (applied when no variant specified)
+    &:not([data-variant]) {
+      &[data-type='success'] {
+        --toast-border: var(--success-a3);
+        --toast-color: var(--success-9);
+        --toast-title-color: var(--success-darkest);
+        --toast-desc-color: var(--success-darkest);
+        --toast-icon-color: var(--success-9);
+      }
+
+      &[data-type='error'] {
+        --toast-border: var(--error-a3);
+        --toast-color: var(--error-9);
+        --toast-title-color: var(--error-darkest);
+        --toast-desc-color: var(--error-darkest);
+        --toast-icon-color: var(--error-9);
+      }
+
+      &[data-type='warning'] {
+        --toast-border: var(--warning-a3);
+        --toast-color: var(--warning-9);
+        --toast-title-color: var(--warning-darkest);
+        --toast-desc-color: var(--warning-darkest);
+        --toast-icon-color: var(--warning-9);
+      }
+
+      &[data-type='info'] {
+        --toast-border: var(--info-a3);
+        --toast-color: var(--info-9);
+        --toast-title-color: var(--info-darkest);
+        --toast-desc-color: var(--info-darkest);
+        --toast-icon-color: var(--info-9);
+      }
+
+      &[data-type='loading'] {
+        --toast-border: var(--gray-a3);
+        --toast-color: var(--text-primary);
+        --toast-title-color: var(--text-primary);
+        --toast-desc-color: var(--text-secondary);
+        --toast-icon-color: var(--text-primary);
+      }
+
+      // Default toast (no type specified)
+      &:not([data-type]) {
+        --toast-border: var(--gray-a3);
+        --toast-color: var(--text-primary);
+        --toast-title-color: var(--text-primary);
+        --toast-desc-color: var(--text-secondary);
+        --toast-icon-color: var(--text-primary);
+      }
+    }
+  }
+}

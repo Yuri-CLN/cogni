@@ -1,0 +1,145 @@
+// Main SCSS entry point for all app styles
+@use './_normalize.scss' as *;
+@use './_radix-styles.scss' as *;
+@use './_variables' as *;
+@use './mixins' as *;
+@use './globals' as *;
+
+// Centralized design system component styles
+@use './components/_ui.scss' as *;
+@use './components/_empty-content.scss' as *;
+@use './components/_toast' as *;
+@use './components/_sidebar' as *;
+@use './components/_sidebar-header' as *;
+@use './components/_simplified-sidebar' as *;
+@use './components/_sidebar-user-menu' as *;
+@use './components/_region-indicator' as *;
+@use './components/_icon' as *;
+@use './components/_icon-box' as *;
+@use './components/_hint.scss' as *;
+@use './components/AppLayout.scss' as *;
+@use './components/SidebarNavMenu.scss' as *;
+@use './components/SidebarMenuItem.scss' as *;
+@use './components/_copyright' as *;
+@use './components/_label.scss' as *;
+@use './components/_card.scss' as *;
+@use './components/_avatar.scss' as *;
+@use './components/_checkbox.scss' as *;
+@use './components/_checkbox-cards.scss' as *;
+@use './components/_checkbox-group.scss' as *;
+@use './components/_radio-cards.scss' as *;
+@use './components/_divider';
+@use './components/_typography.scss' as *;
+@use './components/_tooltip.scss' as *;
+@use './components/_kbd.scss' as *;
+@use './components/_text-area.scss' as *;
+@use './components/_switch.scss' as *;
+@use './components/_segmented-control.scss' as *;
+@use './components/_progress.scss' as *;
+@use './components/_progress-circle.scss' as *;
+@use './components/_alert';
+@use './components/_button.scss' as *;
+@use './components/_button-group.scss' as *;
+@use './components/_page-header' as *;
+@use './components/_stack-cards' as *;
+@use './components/_container' as *;
+@use './components/_project-card' as *;
+@use './components/_data-cell.scss' as *;
+@use './components/_project-assignments-table.scss' as *;
+@use './components/_pagination.scss' as *;
+@use './components/_decorative-box' as *;
+@use './components/_copy-to-clipboard.scss' as *;
+@use './components/_section' as *;
+@use './components/_scroll-area' as *;
+@use './components/_table.scss' as *;
+@use './components/_organization-switcher.scss' as *;
+@use './components/_user-menu.scss' as *;
+@use './components/_list-item';
+@use './components/_breadcrumb.scss' as *;
+@use './components/_dialog.scss' as *;
+@use './components/_create-project-modal.scss' as *;
+@use './components/_create-assignment-modal.scss' as *;
+@use './components/_file-reattach-popup.scss' as *;
+@use './components/_select.scss' as *;
+@use './components/project-page' as *;
+@use './components/upload-modal' as *;
+@use './components/bid-request' as *;
+@use './components/review-bids' as *;
+@use './components/_pricing-tree-view' as *;
+@use './components/client-projects' as *;
+@use './components/json-overview-modal' as *;
+@use './components/_chat' as *;
+
+// @use './components/_file-icon' as *;
+@use './components/FileFormatIcon.scss' as *;
+@use './components/_mode-switcher' as *;
+@use './components/_file-upload';
+@use './components/_command-center.scss' as *;
+@use './components/_client-dashboards.scss' as *;
+@use './components/_project-breadcrumb.scss' as *;
+@use './components/_project-overview.scss' as *;
+@use './components/_pm-dashboard.scss' as *;
+@use './components/_tanstack-table.scss' as *;
+@use './components/_project-create' as *;
+@use './_survey-js-overrides.scss' as *;
+
+.flex-flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-flex-start {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+// Add other component imports here
+
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+
+  25% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.1;
+  }
+
+  75% {
+    opacity: 0.3;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}

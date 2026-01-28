@@ -1,0 +1,160 @@
+// Styles for EmptyContent component
+
+.empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  flex-shrink: 0;
+  align-self: center;
+
+  &.isDropping {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    color: var(--accent-main);
+    background: var(--accent-2);
+    border: 1px dashed var(--accent-dark);
+    border-radius: var(--radius-3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: all;
+    transition: background 0.2s;
+  }
+
+  &__inner {
+    width: 100%;
+    height: 100%;
+    flex: 1;
+  }
+
+  &__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &--small {
+      font-size: var(--font-size-4);
+    }
+
+    &--medium {
+      font-size: var(--font-size-6);
+    }
+
+    &--large {
+      font-size: var(--font-size-7);
+    }
+  }
+
+  &__icon-box {
+    &--large {
+      width: var(--space-10);
+      height: var(--space-10);
+    }
+  }
+
+  &__avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto;
+
+    &_size--large {
+      width: 96px;
+      height: 96px;
+    }
+
+    &_size--medium {
+      width: 64px;
+      height: 64px;
+    }
+
+    &_size--small {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  &__title {
+    font-weight: 500;
+
+    &_size--small {
+      font-size: var(--font-size-3);
+    }
+  }
+
+  &__description {
+    &_size--small {
+      font-size: var(--font-size-2);
+    }
+
+    &_size--large {
+      font-size: var(--font-size-3);
+      max-width: min(600px, 100%);
+      margin: 0 auto;
+      white-space: pre-line;
+    }
+  }
+
+  // State modifiers
+  &_state--default {
+    .empty-content__icon,
+    .empty-content__avatar {
+      // color: var(--gray-9);
+      // background: var(--gray-3);
+    }
+  }
+
+  &_state--error {
+    .empty-content__icon,
+    .empty-content__avatar {
+      // color: var(--red-9);
+      // background: var(--red-3);
+    }
+  }
+
+  &_state--warning {
+    .empty-content__icon,
+    .empty-content__avatar {
+      // color: var(--yellow-9);
+      // background: var(--yellow-3);
+    }
+  }
+
+  &_state--info {
+    .empty-content__icon,
+    .empty-content__avatar {
+      // color: var(--blue-9);
+      // background: var(--blue-3);
+    }
+  }
+
+  // Variant modifiers
+  &_variant--default {
+    // Default variant - no border, no background, standard padding
+  }
+
+  &_variant--outlined {
+    border: 1px solid var(--gray-6);
+    border-radius: var(--radius-3);
+  }
+
+  &_variant--surface {
+    border: 1px solid var(--gray-6);
+    border-radius: var(--radius-3);
+    background: var(--gray-2);
+  }
+
+  &_variant--ghost {
+    padding: var(--card-padding, var(--space-3));
+    min-height: auto;
+  }
+}

@@ -1,0 +1,103 @@
+// SegmentedControl styles
+// Styles for the SegmentedControl component wrapper
+
+.segmented-control {
+  // Base styles for the segmented control wrapper
+
+  // Modifiers
+  &_fullWidth {
+    width: 100%;
+
+    .rt-SegmentedControlRoot {
+      width: 100%;
+
+      // --segmented-control-border-radius: var(--radius)
+    }
+  }
+
+  &_state_disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  // Size modifiers
+  &_size--small {
+    // Additional size-specific styles if needed
+  }
+
+  &_size--medium {
+    // Additional size-specific styles if needed
+  }
+
+  &_size--large {
+    // Additional size-specific styles if needed
+  }
+
+  // Variant modifiers
+  &_variant--surface {
+    // Surface variant styles
+  }
+
+  &_variant--classic {
+    // Classic variant styles
+  }
+
+  // Color modifiers - these are handled via CSS variables in the component
+  &_color--default {
+    // Default color styles
+  }
+
+  &_color--primary {
+    // Primary color styles
+  }
+
+  &_color--secondary {
+    // Secondary color styles
+  }
+
+  &_color--success {
+    // Success color styles
+  }
+
+  &_color--warning {
+    // Warning color styles
+  }
+
+  &_color--error {
+    // Error color styles
+  }
+
+  // Radius modifiers
+  &_radius--none {
+    // No radius styles
+  }
+
+  &_radius--small {
+    // Small radius styles
+  }
+
+  &_radius--medium {
+    // Medium radius styles
+  }
+
+  &_radius--large {
+    // Large radius styles
+  }
+
+  &_radius--full {
+    // Full radius styles
+  }
+}
+
+// Radix UI SegmentedControl indicator customization
+.rt-SegmentedControlIndicator {
+  border-radius: var(--segmented-control-border-radius, var(--radius));
+
+  // --segmented-control-border-radius: var(--segmented-control-border-radius, var(--radius));
+
+  &::before {
+    border-radius: var(--segmented-control-border-radius, var(--radius));
+    box-shadow: var(--shadow-3);
+  }
+}

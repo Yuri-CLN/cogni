@@ -1,0 +1,69 @@
+// Component: Tabs
+// Styles for Tabs component
+
+.tabs {
+  // Base Tabs styles
+
+  // Elements
+  &__root {
+    // Root element styles
+  }
+
+  &__list {
+    // List element styles
+
+    // Size modifiers
+    &_size--small {
+    }
+
+    &_size--medium {
+    }
+
+    &_size--large {
+    }
+
+    // Color modifiers
+    &_color--default {
+    }
+
+    &_color--primary {
+    }
+
+    &_color--secondary {
+    }
+
+    &_color--success {
+    }
+
+    &_color--warning {
+    }
+
+    &_color--error {
+    }
+
+    // Header modifier - for tabs used in headers/cards
+    &_header {
+      margin-bottom: -1px;
+      align-self: flex-end;
+
+      --accent-indicator: var(--gray-12);
+
+      box-shadow: none;
+    }
+  }
+
+  &__trigger {
+    height: var(--card-header-height);
+
+    // Trigger element styles
+
+    // State modifiers
+    &_disabled {
+      // Disabled state
+    }
+  }
+
+  &__content {
+    // Content element styles
+  }
+}

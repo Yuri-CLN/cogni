@@ -1,0 +1,25 @@
+.json-overview-modal {
+  width: 100%;
+  max-width: 400px;
+  height: 100%;
+  max-height: 600px;
+  transform: translate(0) !important;
+  text-align: center;
+
+  pre {
+    overflow: scroll;
+    text-align: left;
+  }
+
+  &__button {
+    margin-right: 12px;
+
+    &:last-child {
+      margin-right: 0;
+    }
+
+    .button__label {
+      padding: 0;
+    }
+  }
+}

@@ -1,0 +1,96 @@
+.icon-box {
+  --box-radius: var(--radius-4);
+  --box-outline-width: 8px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border-radius: var(--box-radius);
+  background: var(--color-panel);
+  box-shadow: var(--main-menu-shadow);
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    background: linear-gradient(0deg, var(--gray-a1), var(--gray-a3));
+    border-radius: calc(var(--box-radius) + var(--box-outline-width));
+    pointer-events: none;
+    inset: calc(var(--box-outline-width) * -1);
+    z-index: -1;
+  }
+
+  // Size modifiers
+  &_size--small {
+    --box-radius: var(--radius-2);
+    --box-outline-width: 4px;
+
+    font-size: var(--font-size-2);
+    padding: var(--space-2);
+  }
+
+  &_size--medium {
+    --box-radius: var(--radius-3);
+    --box-outline-width: 6px;
+
+    font-size: var(--font-size-4);
+    padding: var(--space-4);
+  }
+
+  &_size--large {
+    --box-radius: var(--radius-5);
+
+    font-size: var(--font-size-5);
+    padding: calc(var(--space-4) + var(--space-1));
+  }
+
+  // Color modifiers
+  &_color--default {
+    color: var(--gray-12);
+
+    &::after {
+      background: linear-gradient(0deg, var(--gray-a1), var(--gray-a3));
+    }
+  }
+
+  &_color--primary {
+    color: var(--accent-11);
+
+    &::after {
+      background: linear-gradient(0deg, var(--accent-a1), var(--accent-a3));
+    }
+  }
+
+  &_color--error {
+    color: var(--error-11);
+
+    &::after {
+      background: linear-gradient(0deg, var(--error-a1), var(--error-a3));
+    }
+  }
+
+  &_color--warning {
+    color: var(--warning-11);
+
+    &::after {
+      background: linear-gradient(0deg, var(--warning-a1), var(--warning-a3));
+    }
+  }
+
+  &_color--info {
+    color: var(--info-11);
+
+    &::after {
+      background: linear-gradient(0deg, var(--info-a1), var(--info-a3));
+    }
+  }
+
+  &_color--success {
+    color: var(--success-11);
+
+    &::after {
+      background: linear-gradient(0deg, var(--success-a1), var(--success-a3));
+    }
+  }
+}

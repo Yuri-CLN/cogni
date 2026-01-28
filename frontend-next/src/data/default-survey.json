@@ -1,0 +1,38 @@
+{
+  "title": "Demographics Survey",
+  "description": "Basic data to evaluate interviewee background",
+  "logoHeight": "60px",
+  "completedHtml": "<h3>Thank you for your feedback</h3>",
+  "pages": [
+    {
+      "name": "page1",
+      "elements": [
+        {
+          "type": "radiogroup",
+          "name": "question1",
+          "title": "Gender",
+          "choices": [
+            "Male",
+            "Female",
+            "Other"
+          ],
+          "choicesOrder": "none",
+          "showOtherItem": false
+        },
+        {
+          "type": "text",
+          "name": "question2",
+          "title": "Age (years)",
+          "inputType": "number",
+          "min": 0,
+          "max": 120
+        },
+        {
+          "type": "text",
+          "name": "question3",
+          "title": "Profession"
+        }
+      ]
+    }
+  ]
+}

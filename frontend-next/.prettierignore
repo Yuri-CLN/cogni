@@ -1,0 +1,11 @@
+node_modules
+.next
+build
+dist
+coverage
+*.lock
+*.min.js
+package-lock.json
+pnpm-lock.yaml
+
+

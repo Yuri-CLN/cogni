@@ -1,0 +1,1 @@
+export { AssignmentChat } from './AssignmentChat';

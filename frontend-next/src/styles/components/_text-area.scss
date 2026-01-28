@@ -1,0 +1,166 @@
+// Component: TextArea
+// Styles for TextArea component
+
+.textarea-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+}
+
+.textarea {
+  --text-area-background-hover: var(--gray-a3);
+
+  // Base TextArea styles
+  --text-area-border-radius: max(var(--radius-2), var(--radius-full));
+  --text-area-border-width: 1px;
+
+  border-radius: calc(var(--text-area-border-radius) - var(--text-area-border-width));
+
+  &:hover:not(:disabled, [disabled], [data-disabled]) {
+    background: var(--text-area-background-hover);
+  }
+
+  // Size modifiers
+  &_size--small {
+    --text-area-height: var(--space-6);
+  }
+
+  &_size--medium {
+    --text-area-height: var(--space-7);
+  }
+
+  &_size--large {
+    --text-area-height: var(--space-8);
+  }
+
+  &_size--default {
+    --text-area-height: var(--space-8);
+  }
+
+  // Variant modifiers
+  &_variant--classic {
+    // Classic variant - uses Radix classic variant as base
+    background-color: var(--color-surface);
+
+    // Set Radix focus color variables for classic variant (using accent colors)
+    --text-area-selection-color: var(--accent-a5);
+    --text-area-focus-color: var(--accent-8);
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      --text-area-background-hover: var(--gray-a1);
+    }
+  }
+
+  &_variant--surface {
+    box-shadow: var(--default-shadow);
+    border: 1px solid var(--gray-5);
+
+    &:where(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--gray-5);
+    }
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      border: 1px solid var(--accent-7);
+      border-color: transparent;
+      background: var(--gray-a3);
+      box-shadow: none;
+
+      textarea::placeholder {
+        color: var(--text-primary);
+      }
+    }
+
+    &:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--accent-7);
+    }
+  }
+
+  &_variant--soft {
+    // Soft variant - gray background, accent colors for focus/active states when default color
+    background: var(--gray-3);
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      // background: var(--gray-4);
+    }
+
+    // Default color: use accent colors for focus
+    &:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-2);
+      border-color: var(--blue-7);
+    }
+
+    // Gray color: use gray colors for focus (can be added later if needed)
+    &[data-color='gray']:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-2);
+      border-color: var(--gray-7);
+    }
+  }
+
+  &_variant--ghost {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none !important;
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--gray-6);
+      box-shadow: none !important;
+    }
+
+    &:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-1);
+      border-color: var(--blue-8);
+    }
+  }
+
+  &_variant--outlined {
+    box-shadow: var(--default-shadow);
+    border: 1px solid var(--gray-5);
+    background: transparent;
+
+    &:where(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--gray-5);
+    }
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      border: 1px solid var(--accent-7);
+      border-color: transparent;
+      background: transparent;
+      background: var(--gray-a3) !important;
+
+      // Keep box-shadow on hover for outlined variant
+
+      textarea::placeholder {
+        color: var(--text-primary);
+      }
+    }
+
+    &:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--accent-7);
+      background: transparent;
+    }
+  }
+
+  // Error state
+  &.error,
+  &[data-error='true'] {
+    border-color: var(--red-7);
+
+    &:focus-within {
+      border-color: var(--red-8);
+    }
+  }
+}
+
+.textarea__required {
+  color: var(--red-11);
+  margin-left: 2px;
+}
+
+// Support for Radix focus outline using :has() selector
+@supports selector(:has(*)) {
+  .textarea:where(:has(textarea:focus)) {
+    outline: 2px solid var(--text-area-focus-color);
+    outline-offset: -2px;
+  }
+}

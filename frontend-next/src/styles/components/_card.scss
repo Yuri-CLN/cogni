@@ -1,0 +1,1018 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  flex-shrink: 1;
+  min-width: 0;
+
+  // Base card styles (can be extended later)
+  // Size modifiers
+  &_size--xsmall {
+    // XSmall card styles
+  }
+
+  &_size--small {
+    // Small card styles
+  }
+
+  &_size--medium {
+    // Medium card styles
+  }
+
+  &_size--large {
+    // Large card styles
+  }
+
+  &_size--none {
+    padding: 0 !important;
+
+    --card-padding: 0;
+  }
+
+  &_noPadding {
+    padding: 0 !important;
+  }
+
+  // When card has no padding or disableNegativeMargins is set, disable negative margins for children
+  &_noPadding,
+  &_disableNegativeMargins {
+    > .card__header,
+    > .card__content,
+    > .card__footer {
+      margin: 0 !important;
+    }
+  }
+
+  &_isPanel {
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border: none;
+
+    // Also remove border/shadow from pseudo-elements if needed
+    &::before,
+    &::after {
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+  }
+
+  // Divider styles for different sides
+  &_divider--top {
+    border-top: 1px solid var(--divider);
+  }
+
+  &_divider--right {
+    border-right: 1px solid var(--divider);
+  }
+
+  &_divider--bottom {
+    border-bottom: 1px solid var(--divider);
+  }
+
+  &_divider--left {
+    border-left: 1px solid var(--divider);
+  }
+
+  // Primary color CSS variables - set via Radix UI accent color variables
+  // These variables are used throughout all variants for primary color styling
+  &_color--primary {
+    --card-primary-color: var(--blue-11);
+    --card-primary-bg: var(--blue-a3);
+    --card-primary-border: var(--blue-a5);
+  }
+
+  // Variant styles to ensure visual distinction
+  // These styles override Radix UI defaults to make variants visually distinct
+  &_variant--surface {
+    // Surface variant - subtle background for visual distinction
+    // Use --card-background-color CSS variable which Radix UI applies via :before pseudo-element
+    --card-background-color: var(--color-panel) !important;
+  }
+
+  &_variant--classic {
+    // Classic variant - uses default Radix UI styling
+    // No custom styles needed, Radix UI handles it
+  }
+
+  &_variant--ghost {
+    // Ghost variant - transparent background, no border
+    // Use --card-background-color CSS variable which Radix UI applies via :before pseudo-element
+    --card-background-color: transparent !important;
+
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  &_variant--soft {
+    // Soft variant - soft colored background with subtle border
+  }
+
+  &_variant--outlined {
+    box-shadow: none !important;
+    position: relative;
+
+    // Outlined variant - transparent background with solid colored border
+    // Use --card-background-color CSS variable which Radix UI applies via :before pseudo-element
+    --card-background-color: transparent !important;
+
+    // Use :after pseudo-element for solid border (Radix UI uses :before for background)
+    // Note: Radix UI already has :before (z-index: -1) and :after for shadows
+    // Our :after will overlay Radix's :after, so we need to ensure it doesn't block content
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--outlined-border-color, var(--gray-a5));
+      border-radius: inherit;
+      pointer-events: none; // Allow clicks to pass through
+      box-shadow: var(--default-shadow);
+
+      // No z-index needed - positioned elements stack naturally, and pointer-events: none ensures no blocking
+    }
+  }
+
+  &_variant--contained {
+    // Contained variant - solid colored background with shadow
+    // Use --card-background-color CSS variable which Radix UI applies via :before pseudo-element
+    --base-card-surface-box-shadow: none !important;
+  }
+
+  &_variant--dashed {
+    box-shadow: none !important;
+    position: relative;
+
+    // Use --card-background-color CSS variable which Radix UI applies via :before pseudo-element
+    --card-background-color: transparent !important;
+
+    // Use :after pseudo-element for dashed border (Radix UI uses :before for background)
+    // Note: Radix UI already has :before (z-index: -1) and :after for shadows
+    // Our :after will overlay Radix's :after, so we need to ensure it doesn't block content
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px dashed var(--dashed-border-color, var(--gray-a5));
+      border-radius: inherit;
+      pointer-events: none; // Allow clicks to pass through
+      box-shadow: var(--default-shadow);
+
+      // No z-index needed - positioned elements stack naturally, and pointer-events: none ensures no blocking
+    }
+
+    &.card_color--default {
+      --dashed-border-color: var(--gray-a5) !important;
+    }
+
+    &.card_color--primary {
+      --dashed-border-color: var(--card-primary-border, var(--accent-a7)) !important;
+    }
+
+    &.card_color--secondary {
+      --dashed-border-color: var(--gray-a9) !important;
+    }
+
+    &.card_color--success {
+      --dashed-border-color: var(--success-a7) !important;
+    }
+
+    &.card_color--error {
+      --dashed-border-color: var(--error-a7) !important;
+    }
+
+    &.card_color--warning {
+      --dashed-border-color: var(--warning-a7) !important;
+    }
+
+    &.card_color--info {
+      --dashed-border-color: var(--info-a7) !important;
+    }
+
+    &.card_color--destructive {
+      --dashed-border-color: var(--destructive-a7, var(--ruby-a7)) !important;
+    }
+
+    // Radix UI colors support
+    &.card_color--gray {
+      --dashed-border-color: var(--gray-a7) !important;
+    }
+
+    &.card_color--blue {
+      --dashed-border-color: var(--blue-a7) !important;
+    }
+
+    &.card_color--red {
+      --dashed-border-color: var(--red-a7) !important;
+    }
+
+    &.card_color--green {
+      --dashed-border-color: var(--green-a7) !important;
+    }
+
+    &.card_color--teal {
+      --dashed-border-color: var(--teal-a7) !important;
+    }
+
+    &.card_color--ruby {
+      --dashed-border-color: var(--ruby-a7) !important;
+    }
+
+    &.card_color--amber {
+      --dashed-border-color: var(--amber-a7) !important;
+    }
+
+    &.card_color--orange {
+      --dashed-border-color: var(--orange-a7) !important;
+    }
+
+    &.card_color--crimson {
+      --dashed-border-color: var(--crimson-a7) !important;
+    }
+
+    &.card_color--jade {
+      --dashed-border-color: var(--jade-a7) !important;
+    }
+
+    &.card_color--pink {
+      --dashed-border-color: var(--pink-a7) !important;
+    }
+
+    &.card_color--plum {
+      --dashed-border-color: var(--plum-a7) !important;
+    }
+
+    &.card_color--purple {
+      --dashed-border-color: var(--purple-a7) !important;
+    }
+
+    &.card_color--violet {
+      --dashed-border-color: var(--violet-a7) !important;
+    }
+
+    &.card_color--indigo {
+      --dashed-border-color: var(--indigo-a7) !important;
+    }
+  }
+
+  // Color-specific styles for ghost variant
+  &_variant--ghost {
+    &.card_color--primary {
+      color: var(--card-primary-color, var(--accent-11)) !important;
+
+      &:hover {
+        background: var(--card-primary-bg, var(--accent-a3)) !important;
+      }
+    }
+
+    &.card_color--secondary {
+      color: var(--secondary-11) !important;
+
+      &:hover {
+        background: var(--secondary-a3) !important;
+      }
+    }
+
+    &.card_color--success {
+      color: var(--success-11) !important;
+
+      &:hover {
+        background: var(--success-a3) !important;
+      }
+    }
+
+    &.card_color--error {
+      color: var(--error-11) !important;
+
+      &:hover {
+        background: var(--error-a3) !important;
+      }
+    }
+
+    &.card_color--warning {
+      color: var(--warning-11) !important;
+
+      &:hover {
+        background: var(--warning-a3) !important;
+      }
+    }
+
+    &.card_color--info {
+      color: var(--info-11) !important;
+
+      &:hover {
+        background: var(--info-a3) !important;
+      }
+    }
+
+    &.card_color--destructive {
+      color: var(--destructive-11, var(--ruby-11)) !important;
+
+      &:hover {
+        background: var(--destructive-a3, var(--ruby-a3)) !important;
+      }
+    }
+
+    &.card_color--default {
+      color: var(--gray-12) !important;
+
+      &:hover {
+        background: var(--gray-a3) !important;
+      }
+    }
+  }
+
+  // Color-specific styles for surface variant
+  &_variant--surface {
+    &.card_color--primary {
+      border-color: var(--card-primary-border, var(--accent-a5)) !important;
+    }
+
+    &.card_color--primary {
+      border-color: var(--card-primary-border, var(--accent-a5)) !important;
+    }
+
+    &.card_color--secondary {
+      border-color: var(--secondary-a5) !important;
+    }
+
+    &.card_color--success {
+      border-color: var(--success-a5) !important;
+    }
+
+    &.card_color--error {
+      border-color: var(--error-a5) !important;
+    }
+
+    &.card_color--warning {
+      border-color: var(--warning-a5) !important;
+    }
+
+    &.card_color--info {
+      border-color: var(--info-a5) !important;
+    }
+
+    &.card_color--destructive {
+      border-color: var(--destructive-a5, var(--ruby-a5)) !important;
+    }
+  }
+
+  // Color-specific styles for classic variant
+  &_variant--classic {
+    &.card_color--primary {
+      border-color: var(--card-primary-border, var(--accent-7)) !important;
+    }
+
+    &.card_color--secondary {
+      border-color: var(--gray-7) !important;
+    }
+
+    &.card_color--success {
+      border-color: var(--success-7) !important;
+    }
+
+    &.card_color--error {
+      border-color: var(--error-7) !important;
+    }
+
+    &.card_color--warning {
+      border-color: var(--warning-7) !important;
+    }
+
+    &.card_color--info {
+      border-color: var(--info-7) !important;
+    }
+
+    &.card_color--destructive {
+      border-color: var(--destructive-7, var(--ruby-7)) !important;
+    }
+  }
+
+  // Color-specific styles for soft variant
+  // Use --card-background-color CSS variable which Radix UI applies via :before pseudo-element
+  &_variant--soft {
+    --base-card-surface-box-shadow: none;
+
+    &.card_color--primary {
+      --card-background-color: var(--card-primary-bg, var(--accent-a2)) !important;
+
+      // border-color: var(--card-primary-border, var(--accent-a5)) !important;
+    }
+
+    &.card_color--secondary {
+      --card-background-color: var(--gray-2) !important;
+
+      // border-color: var(--gray-a5) !important;
+    }
+
+    &.card_color--success {
+      --card-background-color: var(--success-a2) !important;
+
+      // border-color: var(--success-a5) !important;
+    }
+
+    &.card_color--error {
+      --card-background-color: var(--error-a2) !important;
+
+      // border-color: var(--error-a5) !important;
+    }
+
+    &.card_color--warning {
+      --card-background-color: var(--warning-a2) !important;
+
+      // border-color: var(--warning-a5) !important;
+    }
+
+    &.card_color--info {
+      --card-background-color: var(--info-a2) !important;
+
+      // border-color: var(--info-a5) !important;
+    }
+
+    &.card_color--destructive {
+      --card-background-color: var(--destructive-a2, var(--ruby-a2)) !important;
+
+      border-color: var(--destructive-a5, var(--ruby-a5)) !important;
+    }
+
+    &.card_color--default {
+      --card-background-color: var(--gray-a2) !important;
+
+      // border-color: var(--gray-a5) !important;
+    }
+
+    // Radix UI colors support
+    &.card_color--gray {
+      --card-background-color: var(--gray-a2) !important;
+
+      // border-color: var(--gray-a5) !important;
+    }
+
+    &.card_color--blue {
+      --card-background-color: var(--blue-a2) !important;
+
+      // border-color: var(--blue-a5) !important;
+    }
+
+    &.card_color--red {
+      --card-background-color: var(--red-a2) !important;
+
+      // border-color: var(--red-a5) !important;
+    }
+
+    &.card_color--green {
+      --card-background-color: var(--green-a2) !important;
+
+      // border-color: var(--green-a5) !important;
+    }
+
+    &.card_color--teal {
+      --card-background-color: var(--teal-a2) !important;
+
+      // border-color: var(--teal-a5) !important;
+    }
+
+    &.card_color--ruby {
+      --card-background-color: var(--ruby-a2) !important;
+
+      // border-color: var(--ruby-a5) !important;
+    }
+
+    &.card_color--amber {
+      --card-background-color: var(--amber-a2) !important;
+
+      // border-color: var(--amber-a5) !important;
+    }
+
+    &.card_color--orange {
+      --card-background-color: var(--orange-a2) !important;
+
+      border-color: var(--orange-a5) !important;
+    }
+
+    &.card_color--crimson {
+      --card-background-color: var(--crimson-a2) !important;
+
+      border-color: var(--crimson-a5) !important;
+    }
+
+    &.card_color--jade {
+      --card-background-color: var(--jade-a2) !important;
+
+      border-color: var(--jade-a5) !important;
+    }
+
+    &.card_color--pink {
+      --card-background-color: var(--pink-a2) !important;
+
+      border-color: var(--pink-a5) !important;
+    }
+
+    &.card_color--plum {
+      --card-background-color: var(--plum-a2) !important;
+
+      border-color: var(--plum-a5) !important;
+    }
+
+    &.card_color--purple {
+      --card-background-color: var(--purple-a2) !important;
+
+      border-color: var(--purple-a5) !important;
+    }
+
+    &.card_color--violet {
+      --card-background-color: var(--violet-a2) !important;
+
+      border-color: var(--violet-a5) !important;
+    }
+
+    &.card_color--indigo {
+      --card-background-color: var(--indigo-a2) !important;
+
+      border-color: var(--indigo-a5) !important;
+    }
+  }
+
+  // Color-specific styles for outlined variant
+  &_variant--outlined {
+    &.card_color--default {
+      --outlined-border-color: var(--gray-a7) !important;
+    }
+
+    &.card_color--primary {
+      --outlined-border-color: var(--card-primary-border, var(--accent-a7)) !important;
+    }
+
+    &.card_color--secondary {
+      --outlined-border-color: var(--gray-a9) !important;
+    }
+
+    &.card_color--success {
+      --outlined-border-color: var(--success-a7) !important;
+    }
+
+    &.card_color--error {
+      --outlined-border-color: var(--error-a7) !important;
+    }
+
+    &.card_color--warning {
+      --outlined-border-color: var(--warning-a7) !important;
+    }
+
+    &.card_color--info {
+      --outlined-border-color: var(--info-a7) !important;
+    }
+
+    &.card_color--destructive {
+      --outlined-border-color: var(--destructive-a7, var(--ruby-a7)) !important;
+    }
+
+    // Radix UI colors support
+    &.card_color--gray {
+      --outlined-border-color: var(--gray-a7) !important;
+    }
+
+    &.card_color--blue {
+      --outlined-border-color: var(--blue-a7) !important;
+    }
+
+    &.card_color--red {
+      --outlined-border-color: var(--red-a7) !important;
+    }
+
+    &.card_color--green {
+      --outlined-border-color: var(--green-a7) !important;
+    }
+
+    &.card_color--teal {
+      --outlined-border-color: var(--teal-a7) !important;
+    }
+
+    &.card_color--ruby {
+      --outlined-border-color: var(--ruby-a7) !important;
+    }
+
+    &.card_color--amber {
+      --outlined-border-color: var(--amber-a7) !important;
+    }
+
+    &.card_color--orange {
+      --outlined-border-color: var(--orange-a7) !important;
+    }
+
+    &.card_color--crimson {
+      --outlined-border-color: var(--crimson-a7) !important;
+    }
+
+    &.card_color--jade {
+      --outlined-border-color: var(--jade-a7) !important;
+    }
+
+    &.card_color--pink {
+      --outlined-border-color: var(--pink-a7) !important;
+    }
+
+    &.card_color--plum {
+      --outlined-border-color: var(--plum-a7) !important;
+    }
+
+    &.card_color--purple {
+      --outlined-border-color: var(--purple-a7) !important;
+    }
+
+    &.card_color--violet {
+      --outlined-border-color: var(--violet-a7) !important;
+    }
+
+    &.card_color--indigo {
+      --outlined-border-color: var(--indigo-a7) !important;
+    }
+  }
+
+  // Color-specific styles for contained variant
+  &_variant--contained {
+    &::after {
+      --base-card-surface-box-shadow: var(--shadow-2);
+
+      box-shadow: var(--shadow-3) !important;
+    }
+
+    &.card_color--default {
+      // For gradient, we need to apply it directly since --card-background-color doesn't support gradients
+      --card-background-color: var(--white) !important; // Fallback for Radix UI
+
+      // box-shadow: var(--shadow-3) !important;
+    }
+
+    &.card_color--primary {
+      --card-background-color: var(--card-primary-bg, var(--accent-a2)) !important;
+    }
+
+    &.card_color--secondary {
+      --card-background-color: var(--gray-a2) !important;
+    }
+
+    &.card_color--success {
+      --card-background-color: var(--success-a2) !important;
+    }
+
+    &.card_color--error {
+      --card-background-color: var(--error-a2) !important;
+    }
+
+    &.card_color--warning {
+      --card-background-color: var(--warning-a2) !important;
+    }
+
+    &.card_color--info {
+      --card-background-color: var(--info-a2) !important;
+    }
+
+    &.card_color--destructive {
+      --card-background-color: var(--destructive-a4, var(--ruby-a2)) !important;
+    }
+
+    // Radix UI colors support
+    &.card_color--gray {
+      --card-background-color: var(--gray-a2) !important;
+    }
+
+    &.card_color--blue {
+      --card-background-color: var(--blue-a2) !important;
+    }
+
+    &.card_color--red {
+      --card-background-color: var(--red-a2) !important;
+    }
+
+    &.card_color--green {
+      --card-background-color: var(--green-a2) !important;
+    }
+
+    &.card_color--teal {
+      --card-background-color: var(--teal-a2) !important;
+    }
+
+    &.card_color--ruby {
+      --card-background-color: var(--ruby-a2) !important;
+    }
+
+    &.card_color--amber {
+      --card-background-color: var(--amber-a2) !important;
+    }
+
+    &.card_color--orange {
+      --card-background-color: var(--orange-a2) !important;
+    }
+
+    &.card_color--crimson {
+      --card-background-color: var(--crimson-a2) !important;
+    }
+
+    &.card_color--jade {
+      --card-background-color: var(--jade-a2) !important;
+    }
+
+    &.card_color--pink {
+      --card-background-color: var(--pink-a2) !important;
+    }
+
+    &.card_color--plum {
+      --card-background-color: var(--plum-a2) !important;
+    }
+
+    &.card_color--purple {
+      --card-background-color: var(--purple-a2) !important;
+    }
+
+    &.card_color--violet {
+      --card-background-color: var(--violet-a2) !important;
+    }
+
+    &.card_color--indigo {
+      --card-background-color: var(--indigo-a2) !important;
+    }
+  }
+
+  // Custom background color support via CSS variable
+  // The background color is applied via inline style when background prop is set
+  // Note: Hover states for cards used as links are handled by Radix UI
+  &_hasCustomBackground {
+    // Override all variant and color-specific background colors when custom background is set
+    // This ensures the custom background color takes priority over default variant/color styles
+    // The variable is set via inline style, which has higher specificity than CSS rules
+    --card-background-color: var(--card-background-color) !important;
+
+    // Override variant-specific background colors
+    &.card_variant--surface {
+      --card-background-color: var(--card-background-color) !important;
+    }
+
+    &.card_variant--ghost {
+      --card-background-color: var(--card-background-color) !important;
+    }
+
+    &.card_variant--outlined {
+      --card-background-color: var(--card-background-color) !important;
+    }
+
+    &.card_variant--dashed {
+      --card-background-color: var(--card-background-color) !important;
+    }
+
+    // Override color-specific background colors for soft variant
+    &.card_variant--soft {
+      --card-background-color: var(--card-background-color) !important;
+    }
+
+    // Override color-specific background colors for contained variant
+    &.card_variant--contained {
+      --card-background-color: var(--card-background-color) !important;
+
+      // Remove gradient for contained variant when custom background is set
+      background-image: none !important;
+    }
+  }
+
+  // Guarantee pseudo-elements structure for nth-child(2) and nth-last-child(2) to work correctly
+  // This ensures that first real child is always :nth-child(2) and last real child is :nth-last-child(2)
+  &::before,
+  &::after {
+    content: '';
+    display: block;
+  }
+
+  // CardHeader styles with negative margins for edge-to-edge dividers
+  > .card__header {
+    margin-left: calc(-1 * var(--card-padding));
+    margin-right: calc(-1 * var(--card-padding));
+    padding: var(--card-padding);
+
+    // Manual disable negative margins
+    &_noNegativeMargins {
+      margin: 0 !important;
+    }
+
+    // If first real child (second child after ::before) - negative margin top
+    &:nth-child(1) {
+      margin-top: calc(-1 * var(--card-padding));
+    }
+
+    // If last real child (second to last before ::after) - negative margin bottom
+    &:nth-last-child(1) {
+      margin-bottom: calc(-1 * var(--card-padding));
+    }
+
+    // If followed by content or footer - remove bottom margin from header and top margin from following element
+    & + .card__content,
+    & + .card__footer {
+      margin-top: 0;
+    }
+
+    // Remove bottom margin if followed by another component (override :nth-last-child(2))
+    &:not(:nth-last-child(1)) {
+      margin-bottom: 0;
+    }
+
+    // Divider styles - will be edge-to-edge thanks to negative margins
+    &_withDivider {
+      border-bottom: 1px solid var(--divider);
+      margin-bottom: 0;
+
+      & + .card__content {
+        padding-top: var(--card-padding) !important;
+      }
+    }
+
+    &__end-slot {
+      margin-left: auto;
+    }
+
+    &:not(.card__header_withDivider) + .card__content {
+      margin-top: calc(-1 * var(--card-padding)) !important;
+    }
+
+    // Fixed height variant - uses height instead of min-height
+    &_fixedHeight {
+      height: var(--card-header-height, var(--space-9));
+      min-height: var(--card-header-height, var(--space-9));
+      flex: 0 0 auto;
+      padding: 0 var(--card-padding);
+    }
+  }
+
+  // CardContent styles with negative margins for edge-to-edge layout
+  > .card__content {
+    margin-left: calc(-1 * var(--card-padding));
+    margin-right: calc(-1 * var(--card-padding));
+
+    // Use padding from CSS variable, but allow inline styles to override
+    padding: var(--card-padding);
+
+    // Manual disable negative margins
+    &_noNegativeMargins {
+      margin: 0 !important;
+    }
+
+    // Disable padding via prop
+    &_noPadding {
+      padding: 0 !important;
+    }
+
+    // If first real child (second child after ::before, no header above) - negative margin top
+    &:nth-child(1) {
+      margin-top: calc(-1 * var(--card-padding));
+    }
+
+    // If last real child (second to last before ::after, no footer below) - negative margin bottom
+    &:nth-last-child(1) {
+      margin-bottom: calc(-1 * var(--card-padding));
+    }
+
+    // If header is above - remove top margin
+    .card__header + & {
+      margin-top: 0;
+    }
+
+    // If header without divider is above - remove top padding to avoid double spacing
+
+    // Remove bottom margin if followed by another component (override :nth-last-child(2))
+    &:not(:nth-last-child(1)) {
+      margin-bottom: 0;
+    }
+  }
+
+  // CardFooter styles with negative margins for edge-to-edge dividers
+  > .card__footer {
+    margin-left: calc(-1 * var(--card-padding));
+    margin-right: calc(-1 * var(--card-padding));
+    padding: var(--card-padding);
+    border-top: 1px solid var(--divider);
+
+    // Manual disable negative margins
+    &_noNegativeMargins {
+      margin: 0 !important;
+    }
+
+    // If first real child (second child after ::before, no header/content above) - negative margin top
+    &:nth-child(1) {
+      margin-top: calc(-1 * var(--card-padding));
+    }
+
+    // If last real child (second to last before ::after) - negative margin bottom
+    &:nth-last-child(1) {
+      margin-bottom: calc(-1 * var(--card-padding));
+    }
+
+    // If content or header is above - remove top margin
+    .card__content + &,
+    .card__header + & {
+      margin-top: 0;
+    }
+  }
+}
+
+// CardHeader styles when used outside of Card (standalone)
+.card__header {
+  padding: var(--card-padding) 0;
+
+  // min-height: var(--card-header-height, var(--space-9));
+  // max-height: var(--card-header-height, var(--space-9));
+  // margin-bottom: var(--space-4);
+
+  &_withDivider {
+    border-bottom: 1px solid var(--divider);
+    margin-bottom: var(--space-4);
+  }
+
+  &__content {
+
+    display: flex;
+    justify-content: center;
+  }
+
+  &__start-slot {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__end-slot {
+    margin-left: auto;
+  }
+}
+
+// CardHeader styles when used outside of Card (standalone)
+.card__content {
+  display: flex;
+  flex-direction: column;
+  padding: var(--card-padding);
+}
+
+.card__footer {
+  padding: var(--card-padding);
+  //border-top: 1px solid var(--divider);
+}
+
+.card__header {
+  &_size--xsmall {
+    --card-padding: var(--space-2);
+  }
+
+  &_size--small {
+    --card-padding: var(--space-3);
+  }
+
+  &_size--medium {
+    --card-padding: var(--space-4);
+  }
+
+  &_size--large {
+    --card-padding: var(--space-5);
+  }
+
+  &_size--none {
+    --card-padding: var(--space-0);
+  }
+
+  &_size--inherit {
+    --card-padding: inherit;
+  }
+
+  &__title {
+    font-size: var(--font-size-4);
+    font-weight: var(--font-weight-medium);
+
+    &_size--xsmall {
+      font-size: var(--font-size-2);
+    }
+
+    &_size--small {
+      font-size: var(--font-size-3);
+    }
+
+    &_size--medium {
+      font-size: var(--font-size-4);
+    }
+
+    &_size--large {
+      font-size: var(--font-size-5);
+    }
+  }
+
+  &__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0; // Critical for truncate to work in flex containers
+  }
+
+  &__title {
+    min-width: 0; // Critical for truncate to work in flex containers
+    overflow: hidden; // Ensure truncate works
+  }
+}
+
+.card__header__description {
+  font-size: var(--font-size-2);
+  min-width: 0; // Critical for truncate to work in flex containers
+  overflow: hidden; // Ensure truncate works
+}

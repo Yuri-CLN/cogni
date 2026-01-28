@@ -1,0 +1,133 @@
+:root {
+  --container-max-width-3xsmall: 240px;
+  --container-max-width-2xsmall: 320px;
+  --container-max-width-xsmall: 400px;
+  --container-max-width-small: 600px;
+  --container-max-width-medium: 800px;
+  --container-max-width-default: 1024px;
+  --container-max-width-large: 1200px;
+  --container-max-width-xlarge: 1536px;
+  --container-max-width-2xlarge: 1800px;
+  --container-max-width-3xlarge: 2200px;
+}
+
+.container {
+  width: 100%;
+
+  --container-padding: var(--space-8);
+
+  > .rt-ContainerInner {
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
+  }
+
+  &:where(.container_size--none) {
+    --container-padding: 0;
+  }
+
+  // margin-left: auto;
+  // margin-right: auto;
+
+  // max-width modifiers
+  &_size--none > .rt-ContainerInner {
+    max-width: none !important;
+    width: 100%;
+
+    --container-padding: 0;
+  }
+
+  &_size--expand > .rt-ContainerInner {
+    --container-padding: var(--space-5);
+
+    max-width: none !important;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+  }
+
+  &_size--3xsmall > .rt-ContainerInner {
+    max-width: var(--container-max-width-3xsmall) !important;
+  }
+
+  &_size--2xsmall > .rt-ContainerInner {
+    max-width: var(--container-max-width-2xsmall) !important;
+  }
+
+  &_size--xsmall > .rt-ContainerInner {
+    max-width: var(--container-max-width-xsmall) !important;
+  }
+
+  &_size--small > .rt-ContainerInner {
+    max-width: var(--container-max-width-small) !important;
+  }
+
+  &_size--medium > .rt-ContainerInner {
+    max-width: var(--container-max-width-medium) !important;
+  }
+
+  &_size--default > .rt-ContainerInner {
+    max-width: var(--container-max-width-default) !important;
+  }
+
+  &_size--large > .rt-ContainerInner {
+    max-width: var(--container-max-width-large) !important;
+  }
+
+  &_size--xlarge > .rt-ContainerInner {
+    max-width: var(--container-max-width-xlarge) !important;
+  }
+
+  &_size--2xlarge > .rt-ContainerInner {
+    max-width: var(--container-max-width-2xlarge) !important;
+  }
+
+  &_size--3xlarge > .rt-ContainerInner {
+    max-width: var(--container-max-width-3xlarge) !important;
+  }
+
+  // padding modifiers (horizontal)
+  &_padding--none {
+    --container-padding: 0;
+  }
+
+  &_padding--3xsmall {
+    --container-padding: var(--space-1);
+  }
+
+  &_padding--2xsmall {
+    --container-padding: var(--space-2);
+  }
+
+  &_padding--xsmall {
+    --container-padding: var(--space-3);
+  }
+
+  &_padding--small {
+    --container-padding: var(--space-4);
+  }
+
+  &_padding--medium {
+    --container-padding: var(--space-5);
+  }
+
+  &_padding--default {
+    --container-padding: var(--space-5);
+  }
+
+  &_padding--large {
+    --container-padding: var(--space-7);
+  }
+
+  &_padding--xlarge {
+    --container-padding: var(--space-7);
+  }
+
+  &_padding--2xlarge {
+    --container-padding: var(--space-8);
+  }
+
+  &_padding--3xlarge {
+    --container-padding: var(--space-9);
+  }
+}

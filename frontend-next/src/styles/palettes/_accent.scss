@@ -1,0 +1,164 @@
+:root, .light, .light-theme {
+  --accent-25: #f5f8ff;
+  --accent-50: #eff4ff;
+  --accent-100: #d1e0ff;
+  --accent-200: #b2ccff;
+  --accent-300: #84adff;
+  --accent-400: #528bff;
+  --accent-500: #2970ff;
+  --accent-600: #155eef;
+  --accent-700: #004eeb;
+  --accent-800: #0040c1;
+  --accent-900: #00359e;
+  --accent-950: #026;
+}
+
+
+.dark, .dark-theme {
+  --accent-950: #f5f8ff;
+  --accent-900: #eff4ff;
+  --accent-800: #d1e0ff;
+  --accent-700: #b2ccff;
+  --accent-600: #84adff;
+  --accent-500: #528bff;
+  --accent-400: #2970ff;
+  --accent-300: #155eef;
+  --accent-200: #004eeb;
+  --accent-100: #0040c1;
+  --accent-50: #00359e;
+  --accent-25: #026;
+}
+
+
+:root, .light, .light-theme {
+  --accent-1: #fcfdff;
+  --accent-2: #f5f9ff;
+  --accent-3: #eaf2ff;
+  --accent-4: #dcebff;
+  --accent-5: #cae0ff;
+  --accent-6: #b6d3ff;
+  --accent-7: #9dc1ff;
+  --accent-8: #79a7fd;
+  --accent-9: #2970ff;
+  --accent-10: #2164e9;
+  --accent-11: #1f61e6;
+  --accent-12: #112e68;
+  --accent-a1: #0055ff03;
+  --accent-a2: #0066ff0a;
+  --accent-a3: #0062ff15;
+  --accent-a4: #006eff23;
+  --accent-a5: #006aff35;
+  --accent-a6: #0066ff49;
+  --accent-a7: #005eff62;
+  --accent-a8: #0058fc86;
+  --accent-a9: #0055ffd6;
+  --accent-a10: #004de6de;
+  --accent-a11: #004be3e0;
+  --accent-a12: #001f5dee;
+  --accent-contrast: #fff;
+  --accent-surface: #f3f8ffcc;
+  --accent-indicator: #2970ff;
+  --accent-track: #2970ff;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    :root, .light, .light-theme {
+      --accent-1: oklch(99.4% 0.0028 262.2deg);
+      --accent-2: oklch(98.2% 0.0102 262.2deg);
+      --accent-3: oklch(96% 0.0212 262.2deg);
+      --accent-4: oklch(93.6% 0.0406 262.2deg);
+      --accent-5: oklch(90.5% 0.0601 262.2deg);
+      --accent-6: oklch(86.3% 0.0798 262.2deg);
+      --accent-7: oklch(80.8% 0.1003 262.2deg);
+      --accent-8: oklch(73.3% 0.1347 262.2deg);
+      --accent-9: oklch(58.8% 0.2244 262.2deg);
+      --accent-10: oklch(54.5% 0.2125 262.2deg);
+      --accent-11: oklch(53.6% 0.2125 262.2deg);
+      --accent-12: oklch(31.9% 0.1076 262.2deg);
+      --accent-a1: color(display-p3 0.0235 0.349 1 / 1.2%);
+      --accent-a2: color(display-p3 0.0235 0.349 0.8941 / 3.6%);
+      --accent-a3: color(display-p3 0.0078 0.3569 0.9529 / 7.9%);
+      --accent-a4: color(display-p3 0.0078 0.3804 0.9412 / 12.6%);
+      --accent-a5: color(display-p3 0.0078 0.3529 0.9412 / 19.3%);
+      --accent-a6: color(display-p3 0.0039 0.3294 0.9412 / 26.3%);
+      --accent-a7: color(display-p3 0.0039 0.3098 0.9451 / 35.7%);
+      --accent-a8: color(display-p3 0.0039 0.2824 0.9294 / 48.7%);
+      --accent-a9: color(display-p3 0 0.2549 0.9529 / 76.1%);
+      --accent-a10: color(display-p3 0 0.2275 0.851 / 79.3%);
+      --accent-a11: color(display-p3 0 0.2235 0.8392 / 80.4%);
+      --accent-a12: color(display-p3 0 0.0863 0.3255 / 90.2%);
+      --accent-contrast: #fff;
+      --accent-surface: color(display-p3 0.9569 0.9725 1 / 80%);
+      --accent-indicator: oklch(58.8% 0.2244 262.2deg);
+      --accent-track: oklch(58.8% 0.2244 262.2deg);
+    }
+  }
+}
+
+
+.dark, .dark-theme {
+  --accent-1: #0a111e;
+  --accent-2: #0e1728;
+  --accent-3: #0f244f;
+  --accent-4: #102e6a;
+  --accent-5: #15387e;
+  --accent-6: #1e448f;
+  --accent-7: #2650a4;
+  --accent-8: #2c5dc0;
+  --accent-9: #155eef;
+  --accent-10: #014ede;
+  --accent-11: #87b6ff;
+  --accent-12: #cfe2ff;
+  --accent-a1: #0012fe0e;
+  --accent-a2: #004ffc19;
+  --accent-a3: #0a59fd43;
+  --accent-a4: #0f5efd60;
+  --accent-a5: #1a66ff75;
+  --accent-a6: #2a72ff87;
+  --accent-a7: #3377ff9e;
+  --accent-a8: #3679ffbc;
+  --accent-a9: #1564ffee;
+  --accent-a10: #0058ffdc;
+  --accent-a11: #87b6ff;
+  --accent-a12: #cfe2ff;
+  --accent-contrast: #fff;
+  --accent-surface: #0c1d3f80;
+  --accent-indicator: #155eef;
+  --accent-track: #155eef;
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  @media (color-gamut: p3) {
+    .dark, .dark-theme {
+      --accent-1: oklch(17.8% 0.0296 262.2deg);
+      --accent-2: oklch(20.7% 0.0361 262.2deg);
+      --accent-3: oklch(27.1% 0.0829 262.2deg);
+      --accent-4: oklch(31.8% 0.1115 262.2deg);
+      --accent-5: oklch(36.1% 0.125 262.2deg);
+      --accent-6: oklch(40.4% 0.1322 262.2deg);
+      --accent-7: oklch(45% 0.1438 262.2deg);
+      --accent-8: oklch(50.3% 0.1641 262.2deg);
+      --accent-9: oklch(53.7% 0.2286 262.2deg);
+      --accent-10: oklch(49% 0.2286 262.2deg);
+      --accent-11: oklch(77.7% 0.1474 262.2deg);
+      --accent-12: oklch(91.1% 0.0512 262.2deg);
+      --accent-a1: color(display-p3 0 0.0706 0.9922 / 5.1%);
+      --accent-a2: color(display-p3 0.0275 0.3216 0.9961 / 9.3%);
+      --accent-a3: color(display-p3 0.1176 0.3529 1 / 24.8%);
+      --accent-a4: color(display-p3 0.1451 0.3765 1 / 35.8%);
+      --accent-a5: color(display-p3 0.1843 0.4039 1 / 44.2%);
+      --accent-a6: color(display-p3 0.2471 0.4549 1 / 50.9%);
+      --accent-a7: color(display-p3 0.2784 0.4784 1 / 59.3%);
+      --accent-a8: color(display-p3 0.2824 0.4824 1 / 71.1%);
+      --accent-a9: color(display-p3 0.1882 0.4 1 / 89.5%);
+      --accent-a10: color(display-p3 0.1333 0.349 1 / 82.8%);
+      --accent-a11: color(display-p3 0.5843 0.7294 1 / 97.5%);
+      --accent-a12: color(display-p3 0.8392 0.8941 1 / 98.8%);
+      --accent-contrast: #fff;
+      --accent-surface: color(display-p3 0.0588 0.1098 0.2353 / 50%);
+      --accent-indicator: oklch(53.7% 0.2286 262.2deg);
+      --accent-track: oklch(53.7% 0.2286 262.2deg);
+    }
+  }
+}

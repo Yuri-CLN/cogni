@@ -1,0 +1,25 @@
+{
+  "id": 3245,
+  "title": "Assignment: Translation | Disaster Reccovery Report Template (1).docx | Bengali (বাংলা)",
+  "status": "new",
+  "priority": "normal",
+  "created_at": "2025-07-20T22:48:36Z",
+  "updated_at": "2025-07-20T22:48:36Z",
+  "assignee_id": null,
+  "organization_id": 23275512784157,
+  "parent_project_id": 3228,
+  "assignment_type": "assignment_translation",
+  "assignment_instructions": null,
+  "target_locale": "01JDMM6F6FZC6H6VW2256S3S2P",
+  "resource": 23275441843997,
+  "communication_ticket": 3241,
+  "target_date": "2025-07-25",
+  "custom_status_id": 23275491394589,
+  "assignee": null,
+  "resource_user": {
+    "id": 23275441843997,
+    "name": "Yuri Kartashov",
+    "email": "yuri@cliniphai.com",
+    "photo_url": null
+  }
+}

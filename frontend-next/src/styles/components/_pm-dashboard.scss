@@ -1,0 +1,432 @@
+.pm-dashboard {
+  &__wrapper {
+    // margin-bottom: 1.5rem;
+    // padding-bottom: var(--space-6);
+    width: 100%;
+    display: flex;
+    flex: 1;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(clamp(300px, 33.333%, 400px), 1fr));
+    gap: 1.5rem;
+    flex: 1;
+  }
+
+  &__card-header {
+    // transition: color 0.2s ease;
+    //
+    // &:hover {
+    //  color: var(--accent-9);
+    // }
+  }
+
+  // Recent Projects Card
+  &__recent-projects-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+  }
+
+  &__recent-projects-scroll {
+    flex: 1;
+    min-height: 0;
+  }
+
+  &__recent-projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: var(--card-padding);
+  }
+
+  &__recent-projects-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  &__recent-project-item {
+    // display: flex;
+    // flex-direction: column;
+    // padding: 8px;
+    // background: var(--gray-2);
+    // border-radius: 6px;
+    // border: 1px solid var(--gray-6);
+    // cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      // background: var(--gray-3);
+      // border-color: var(--gray-7);
+    }
+  }
+
+  &__card-content {
+    &--loading {
+      flex: 1;
+      max-height: 70vh;
+    }
+  }
+
+  &__recent-project-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+
+  &__recent-project-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-12);
+    flex: 1;
+  }
+
+  &__recent-project-locales {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 6px;
+  }
+
+  &__recent-project-footer {
+    font-size: 11px;
+    color: var(--gray-9);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__recent-project-id {
+    font-size: 11px;
+    color: var(--gray-9);
+  }
+
+  &__recent-project-date {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: var(--gray-9);
+  }
+
+  // Team Overview Card
+  &__team-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  &__metric-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid;
+
+    &--accent {
+      background: var(--accent-2);
+      border-color: var(--accent-6);
+    }
+
+    &--green {
+      background: var(--green-2);
+      border-color: var(--green-6);
+    }
+  }
+
+  &__metric-content {
+    flex: 1;
+  }
+
+  &__metric-value {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 4px;
+
+    .pm-dashboard__metric-card--accent & {
+      color: var(--accent-11);
+    }
+
+    .pm-dashboard__metric-card--green & {
+      color: var(--green-11);
+    }
+  }
+
+  &__metric-label {
+    font-size: 14px;
+
+    .pm-dashboard__metric-card--accent & {
+      color: var(--accent-10);
+    }
+
+    .pm-dashboard__metric-card--green & {
+      color: var(--green-10);
+    }
+  }
+
+  &__metric-icon {
+    .pm-dashboard__metric-card--accent & {
+      color: var(--accent-9);
+    }
+
+    .pm-dashboard__metric-card--green & {
+      color: var(--green-9);
+    }
+  }
+
+  &__languages-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__language-group {
+    flex-grow: 0;
+    // margin-bottom: 16px;
+  }
+
+  &__language-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-12);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__language-breakdown {
+    position: relative;
+
+    // margin-bottom: 16px;
+  }
+
+  &__language-tags {
+    height: 18px;
+    position: relative;
+
+    // margin-bottom: 4px;
+  }
+
+  &__language-tag {
+    position: absolute;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+
+    &--visible {
+      opacity: 1;
+    }
+  }
+
+  &__language-bar {
+    height: 32px;
+    background: var(--gray-2);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid var(--gray-5);
+  }
+
+  &__language-segment {
+    position: absolute;
+    height: 100%;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    min-width: 4px;
+
+    &--hovered {
+      filter: brightness(1.1);
+      z-index: 10;
+    }
+  }
+
+  &__language-labels {
+    height: 32px;
+    position: relative;
+    margin-top: 4px;
+  }
+
+  &__language-label {
+    position: absolute;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  &__language-count {
+    font-size: 10px;
+    color: var(--gray-12);
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  &__language-percentage {
+    font-size: 8px;
+    color: var(--gray-10);
+    font-weight: 500;
+    white-space: nowrap;
+    text-align: center;
+  }
+
+  // Project Status Card
+  &__project-status-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  &__status-distribution {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__status-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+  }
+
+  &__status-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+
+    &:hover,
+    &--hovered {
+      transform: translateX(4px);
+    }
+  }
+
+  &__status-item-content {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+  }
+
+  &__status-item-count {
+    font-size: 12px;
+    color: var(--gray-12);
+    font-weight: 600;
+    margin-left: 4px;
+  }
+
+  &__donut-chart {
+    width: 180px;
+    height: 180px;
+    position: relative;
+    flex-shrink: 0;
+    margin-right: var(--space-6);
+  }
+
+  &__donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    transition: opacity 0.2s ease;
+    pointer-events: none;
+
+    &_default {
+      opacity: 1;
+    }
+
+    &_hover {
+      opacity: 0;
+    }
+
+    &--hidden {
+      opacity: 0;
+    }
+  }
+
+  &__donut-center-number {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gray-12);
+  }
+
+  &__donut-center-label {
+    font-size: 10px;
+    color: var(--gray-10);
+    font-weight: 400;
+  }
+
+  &__donut-center-hover-number {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-12);
+    margin-bottom: 2px;
+  }
+
+  &__donut-center-hover-label {
+    font-size: 10px;
+    color: var(--gray-10);
+  }
+
+  &__line-chart-section {
+    margin-top: 16px;
+  }
+
+  &__line-chart-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-12);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  &__line-chart-container {
+    height: 120px;
+  }
+
+  &__tooltip {
+    background: var(--gray-1);
+    border: 1px solid var(--gray-6);
+    border-radius: 6px;
+    padding: 8px 12px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+    font-size: 12px;
+  }
+
+  &__tooltip-title {
+    font-weight: 600;
+    color: var(--gray-12);
+    margin-bottom: 4px;
+  }
+
+  &__tooltip-value {
+    color: var(--gray-10);
+  }
+}
+
+
+

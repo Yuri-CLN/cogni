@@ -1,0 +1,250 @@
+.project-overview {
+  &__status-button {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  &__status-dropdown-trigger {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: var(--radius);
+    padding: 6px 12px;
+    border: none;
+
+    &_locked {
+      cursor: default;
+    }
+
+    &_unlocked {
+      cursor: pointer;
+    }
+  }
+
+  &__status-dropdown-trigger-content {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__status-icon {
+    // color is set dynamically via inline style
+  }
+
+  &__status-dropdown-content {
+    min-width: 200px;
+  }
+
+  &__status-dropdown-menu-item {
+    padding: 0;
+  }
+
+  &__status-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    width: 100%;
+    border-radius: 4px;
+    transition: all 0.15s ease;
+
+    &:hover {
+      background-color: var(--accent-9) !important;
+      color: white !important;
+
+      svg {
+        color: white !important;
+      }
+    }
+  }
+
+  &__status-dropdown-item-text {
+    font-size: 0.875rem;
+  }
+
+  &__status-dropdown-item-icon {
+    flex-shrink: 0;
+
+    // color is set dynamically via inline style
+  }
+
+  &__no-assignments {
+    font-size: 0.75rem;
+    color: var(--gray-9);
+    font-style: italic;
+  }
+
+  &__status-progress-bar {
+    width: 100%;
+    height: 8px;
+    background-color: var(--gray-6);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  &__status-progress-segment {
+    height: 100%;
+    transition: width 0.3s ease;
+
+    // width and background-color are set dynamically via inline style
+  }
+
+  &__status-breakdown {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__status-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+
+  &__status-item-icon {
+    // color is set dynamically via inline style
+  }
+
+  &__status-item-percentage {
+    font-weight: 600;
+    color: var(--gray-12);
+  }
+
+  &__section-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--gray-12);
+    margin-bottom: 12px;
+  }
+
+  &__timeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  &__timeline-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__timeline-label {
+    font-size: 0.75rem;
+    color: var(--gray-10);
+  }
+
+  &__timeline-value {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gray-11);
+  }
+
+  &__languages-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  &__languages-count {
+    font-size: 0.75rem;
+    color: var(--gray-10);
+  }
+
+  &__languages-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  &__no-files {
+    font-size: 0.75rem;
+    color: var(--gray-9);
+    font-style: italic;
+  }
+
+  &__files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  &__file-row {
+    display: grid;
+    grid-template-columns: 32px 1fr auto auto;
+    gap: 8px;
+    align-items: center;
+    padding: 4px 0;
+  }
+
+  &__file-name {
+    font-size: 0.75rem;
+    color: var(--gray-11);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__file-word-count {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.65rem;
+    color: var(--gray-9);
+  }
+
+  &__overview-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    flex: 1;
+  }
+
+  &__left-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__card {
+    max-width: 600px;
+    min-width: 500px;
+  }
+
+  &__card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  &__status-section {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  &__status-dropdown-wrapper {
+    flex: 1;
+    pointer-events: auto;
+    opacity: 1;
+
+    &_locked {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+  }
+
+  &__customer-section {
+    margin-bottom: 24px;
+  }
+
+  &__customer-name {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--gray-11);
+  }
+}

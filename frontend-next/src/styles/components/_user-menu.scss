@@ -1,0 +1,75 @@
+// UserMenu styles
+.user-menu__trigger {
+  gap: var(--space-2);
+  max-height: 60px;
+  height: auto;
+  margin-top: calc(var(--space-2) * -1);
+  margin-bottom: calc(var(--space-2) * -1);
+  background: transparent;
+  padding: var(--space-1) var(--space-3);
+  padding-left: var(--space-2);
+  position: relative;
+  display: flex;
+  justify-content: flex-start;
+
+  --list-item-border-radius: var(--radius-3);
+
+  border-radius: var(--list-item-border-radius, var(--card-border-radius, var(--radius-3)));
+
+  &--sidebar {
+    margin-bottom: var(--space-0);
+    box-shadow: var(--shadow-2);
+    background-color: var(--accent-surface);
+  }
+
+  &:hover {
+  }
+
+  &--open {
+    // background: var(--gray-a2);
+    box-shadow: var(--shadow-1);
+  }
+}
+
+.user-menu__avatar {
+  flex-shrink: 0;
+}
+
+.user-menu__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 1 1 auto;
+  gap: var(--space-0);
+}
+
+.user-menu__name {
+  margin-bottom: calc(var(--space-1) * -1);
+}
+
+.user-menu__email {
+}
+
+.user-menu__chevron {
+}
+
+.user-menu__dropdown {
+  min-width: 320px;
+}
+
+.user-menu__dropdown-header {
+  // padding: var(--space-2) var(--space-4);
+  // display: flex;
+  // flex-direction: column;
+  // gap: 0.1rem;
+}
+
+.user-menu__icon {
+}
+
+.user-menu__logout {
+}
+
+.user-menu__avatar-fallback {
+}

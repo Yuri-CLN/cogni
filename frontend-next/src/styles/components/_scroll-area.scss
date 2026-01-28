@@ -1,0 +1,16 @@
+// ScrollArea component styles
+// Wrapper for backward compatibility (when wrapContent={true})
+.scroll-area {
+  &__content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+// ScrollArea scrollbar z-index (from example-app)
+.rt-ScrollAreaRoot {
+  .rt-ScrollAreaScrollbar {
+    z-index: 999;
+  }
+}

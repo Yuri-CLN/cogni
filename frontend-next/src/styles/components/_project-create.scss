@@ -1,0 +1,81 @@
+.project-create {
+  &__header {
+    --card-padding: var(--space-4);
+    padding-left: var(--card-padding);
+    padding-right: var(--card-padding);
+
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-4);
+  }
+
+  &__steps {
+    --card-padding: var(--space-1);
+    --card-border-radius: calc(var(--radius-2) + var(--space-1));
+
+    display: flex;
+    flex-wrap: nowrap;
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  &__card {
+    width: 100%;
+  }
+
+  &__step {
+    --card-border-radius: var(--radius-2);
+    --list-item-padding-y: var(--space-4);
+
+    padding: var(--space-2) var(--space-2);
+    display: inline-flex;
+    flex-shrink: 0;
+    min-width: calc(40px - 2 * var(--space-1));
+    height: calc(40px - 2 * var(--space-1));
+    min-height: auto;
+    border-radius: var(--card-border-radius) !important;
+    width: auto;
+  }
+
+  &__step-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__step-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--accent-9);
+  }
+
+  &__scale-error {
+    margin: 0;
+    white-space: pre-wrap;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  &__scale-preview {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--gray-6);
+  }
+
+  &__scale-preview-more {
+    font-style: italic;
+  }
+
+  &__skip {
+    align-self: center;
+  }
+
+  &__step-change-buttons-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+}
+

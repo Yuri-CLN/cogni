@@ -1,0 +1,549 @@
+.select-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+
+}
+
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+
+  // transition: all 0.15s ease;
+  --text-field-border-radius: var(--radius, var(--radius-2));
+  --text-field-border-width: 1px;
+
+  border-radius: calc(var(--text-field-border-radius) - var(--text-field-border-width));
+
+  --text-field-selection-color: var(--accent-a5);
+  --text-field-focus-color: var(--accent-8);
+  --text-field-backgound-hover: var(--gray-a3);
+
+  &:hover:not(:disabled, [disabled], [data-disabled]) {
+    background: var(--text-field-backgound-hover);
+
+    // Keep box-shadow on hover for outlined variant
+    box-shadow: var(--default-shadow);
+  }
+
+  // Focus styles for keyboard navigation (Tab key)
+  &:focus,
+  &:focus-visible {
+    outline: none;
+  }
+
+
+  // Override Radix gradients for classic variant
+  &.rt-variant-classic,
+  &[class*='rt-variant-classic'] {
+    background-image: none !important;
+    background-clip: content-box;
+    box-shadow: var(--shadow-1) !important;
+
+    // Set Radix focus color variables for classic variant (using accent colors)
+    --text-field-selection-color: var(--accent-a5);
+    --text-field-focus-color: var(--primary-8) !important;
+    --text-field-backgound-hover: var(--gray-a1);
+
+    &::before,
+    &::after {
+      background-image: none !important;
+      display: none !important;
+    }
+  }
+
+  .rt-SelectTriggerInner, .rt-SelectTriggerInner > span {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  // Size modifiers
+  &_size--xsmall {
+    --select-trigger-height: var(--space-6);
+  }
+
+  &_size--small {
+    --select-trigger-height: var(--space-6);
+  }
+
+  &_size--medium {
+    --select-trigger-height: var(--space-7);
+  }
+
+  &_size--large {
+    --select-trigger-height: var(--space-8);
+  }
+
+  &_size--default {
+    --select-trigger-height: var(--space-8);
+  }
+
+  // Color modifiers - универсальные цвета для всех вариантов
+  &_color--default {
+    --text-field-selection-color: var(--accent-a5);
+    --text-field-focus-color: var(--primary-8) !important;
+  }
+
+  &_color--error,
+  &.error,
+  &[data-error='true'] {
+    --text-field-selection-color: var(--error-a5);
+    --text-field-focus-color: var(--error-8);
+  }
+
+  &_color--primary {
+    --text-field-selection-color: var(--accent-a5);
+    --text-field-focus-color: var(--accent-8);
+  }
+
+  &_color--secondary {
+    --text-field-selection-color: var(--secondary-a5);
+    --text-field-focus-color: var(--secondary-8);
+  }
+
+  // Универсальные фокус стили для всех вариантов
+  &:focus:not(:disabled, [disabled], [data-disabled]),
+  &:focus-visible:not(:disabled, [disabled], [data-disabled]),
+  &:focus-within:not(:disabled, [disabled], [data-disabled]) {
+    outline: 2px solid var(--text-field-focus-color);
+    outline-offset: -2px;
+  }
+
+  &[data-state='open']:not(:disabled, [disabled], [data-disabled]) {
+    outline: 2px solid var(--text-field-focus-color);
+    outline-offset: -2px;
+  }
+
+  // Variant modifiers
+  &_variant--classic {
+    background: var(--color-surface) !important;
+    box-shadow: var(--shadow-1);
+    color: var(--gray-12);
+
+    // Remove all gradients from Radix
+    background-image: none !important;
+
+    // Remove gradients from pseudo-elements
+    &::before,
+    &::after {
+      background-image: none !important;
+      display: none !important;
+    }
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--gray-9);
+
+      --text-field-backgound-hover: var(--gray-a1);
+
+      background: var(--text-field-backgound-hover) !important;
+      background-image: none !important;
+      box-shadow: var(--shadow-1);
+
+      &::before,
+      &::after {
+        background-image: none !important;
+        display: none !important;
+      }
+    }
+
+    // Focus styles используют универсальные стили из базового класса
+    // Active state when popover is open использует универсальные стили
+  }
+
+  &_variant--surface {
+    box-shadow: var(--default-shadow);
+    border: 1px solid var(--gray-5);
+
+    &:where(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--gray-5);
+    }
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      border-color: transparent;
+      background: var(--gray-a3);
+      box-shadow: none;
+    }
+
+    // Focus styles используют универсальные стили из базового класса
+    // Active state when popover is open использует универсальные стили
+  }
+
+  &_variant--soft {
+    // Soft variant - gray background
+    background: var(--gray-3);
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-4);
+    }
+
+    // Change background on focus/active (specific to soft variant)
+    &:focus:not(:disabled, [disabled], [data-disabled]),
+    &:focus-visible:not(:disabled, [disabled], [data-disabled]),
+    &:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-2);
+    }
+
+    &[data-state='open']:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-2);
+    }
+
+    // Chevron should use focus color when focused/open
+    &:focus:not(:disabled, [disabled], [data-disabled]) .select-chevron,
+    &:focus-visible:not(:disabled, [disabled], [data-disabled]) .select-chevron,
+    &:focus-within:not(:disabled, [disabled], [data-disabled]) .select-chevron,
+    &[data-state='open']:not(:disabled, [disabled], [data-disabled]) .select-chevron {
+      color: var(--text-field-focus-color);
+    }
+
+    // Gray color: change background on focus/active
+    &[data-color='gray']:focus:not(:disabled, [disabled], [data-disabled]),
+    &[data-color='gray']:focus-visible:not(:disabled, [disabled], [data-disabled]),
+    &[data-color='gray']:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-2);
+    }
+
+    &[data-color='gray'][data-state='open']:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-2);
+    }
+
+    // Focus styles используют универсальные стили из базового класса
+    // Active state when popover is open использует универсальные стили
+  }
+
+  &_variant--ghost {
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none !important;
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--gray-6);
+      box-shadow: none !important;
+    }
+
+    // Change background on focus/active (specific to ghost variant)
+    &:focus:not(:disabled, [disabled], [data-disabled]),
+    &:focus-visible:not(:disabled, [disabled], [data-disabled]),
+    &:focus-within:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-1);
+    }
+
+    &[data-state='open']:not(:disabled, [disabled], [data-disabled]) {
+      background: var(--gray-1);
+    }
+
+    // Focus styles используют универсальные стили из базового класса
+    // Active state when popover is open использует универсальные стили
+  }
+
+  &_variant--outlined {
+    box-shadow: var(--default-shadow);
+    border: 1px solid var(--gray-5);
+    background: transparent;
+
+    &:where(:disabled, [disabled], [data-disabled]) {
+      border-color: var(--gray-5);
+    }
+
+    &:hover:not(:disabled, [disabled], [data-disabled]) {
+      border: 1px solid var(--accent-7);
+      border-color: transparent;
+      background: var(--gray-a3) !important;
+
+      // Keep box-shadow on hover for outlined variant
+      box-shadow: var(--default-shadow);
+    }
+
+    // Focus styles используют универсальные стили из базового класса
+    // Active state when popover is open использует универсальные стили
+  }
+
+  // Error state
+  &.error,
+  &[data-error='true'] {
+    border-color: var(--red-7);
+
+    // Focus styles используют универсальные стили из базового класса с error цветами
+  }
+
+  // Chevron icon styles
+  .select-chevron {
+    color: var(--gray-9);
+    transition: transform 0.15s ease, color 0.15s ease;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  &:hover:not(:disabled, [disabled], [data-disabled]) .select-chevron {
+    color: var(--gray-11);
+  }
+
+  &[data-state='open'] .select-chevron {
+    transform: rotate(180deg);
+    color: var(--blue-9);
+  }
+
+  &:focus-within:not(:disabled, [disabled], [data-disabled]) .select-chevron {
+    color: var(--blue-9);
+  }
+
+  &[data-placeholder] {
+    color: var(--gray-10);
+  }
+}
+
+.select-content {
+  // background: var(--gray-1);
+  // border: 1px solid var(--gray-7);
+  // border-radius: 8px;
+  // box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  // padding: 4px;
+  min-width: var(--radix-select-trigger-width);
+
+  // max-height: 300px;
+  // overflow: hidden;
+  z-index: 50;
+
+  &[data-state='open'] {
+    animation: slideDownAndFade 0.15s ease;
+  }
+
+  &[data-state='closed'] {
+    animation: slideUpAndFade 0.15s ease;
+  }
+}
+
+.select-viewport {
+  padding: 0;
+  overflow-y: auto;
+  max-height: inherit;
+}
+
+.select-item__wrapper {
+  height: auto;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+
+  // padding: 8px 16px;
+  position: relative;
+  margin-bottom: var(--space-1);
+  margin-top: var(--space-1);
+  cursor: pointer;
+  padding-left: var(--space-2);
+  padding-right: var(--space-2);
+
+  &:first-child {
+    margin-top: 0;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  &.list-item {
+    padding-right: var(--space-6);
+
+  }
+
+
+  > span, radix-_r_ml_ {
+    display: flex;
+    flex: 1;
+  }
+
+  // Indicator styles (Radix creates .rt-SelectItemIndicator, we also support BEM class)
+  .select-item__indicator,
+  .rt-SelectItemIndicator {
+    position: absolute;
+    left: auto;
+    right: 5px;
+  }
+
+  &.active {
+    box-shadow: none;
+    background: var(--gray-a3);
+    border-radius: var(--radius-3);
+
+    &::before {
+      content: none;
+    }
+
+    &:hover {
+      background: var(--gray-a4);
+    }
+  }
+
+  // Styles for list-item__* classes used in manual markup
+  .list-item__icon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    &--start {
+      margin-right: var(--space-2, 8px);
+    }
+
+    &--end {
+      margin-left: var(--space-2, 8px);
+    }
+  }
+
+  .list-item__content {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .list-item__primary {
+    font-weight: 500;
+    //font-size: 1rem;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .list-item__secondary {
+    //font-size: 0.875rem;
+    color: var(--gray-11);
+    line-height: 1.2;
+    //opacity: 0.7;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // Disabled state
+  &[data-disabled] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  // Highlighted state (hover/focus)
+  &[data-highlighted] {
+    background: var(--gray-3);
+  }
+
+  // Checked state (selected)
+  &[data-state='checked'] {
+    color: var(--blue-11);
+  }
+
+  // Highlighted and checked
+  &[data-highlighted][data-state='checked'] {
+    background: var(--blue-4);
+  }
+}
+
+// Required styles are now in Label component
+
+// Multi-select styles
+.multi-select-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  text-align: left;
+}
+
+.multi-select__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.multi-select__tag {
+  .multi-select__tag-remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 2px;
+    transition: opacity 0.15s ease;
+    margin-left: 4px;
+
+    &:hover {
+      opacity: 0.7;
+    }
+  }
+}
+
+.multi-select__tag-overflow {
+  // Badge styles are already applied automatically
+}
+
+// Animations
+@keyframes slideDownAndFade {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpAndFade {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+
+// Hover effect for select items
+.hover-effect {
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--gray-3);
+  }
+}
+
+.rt-SelectIcon {
+
+}
+
+
+.rt-SelectTrigger {
+  &:where(.rt-r-size-3) :where(.rt-SelectIcon) {
+    width: 11px;
+    height: 11px;
+  }
+
+  &:where(.rt-r-size-2) :where(.rt-SelectIcon) {
+    width: 11px;
+    height: 11px;
+  }
+
+  &:where(.rt-r-size-1) :where(.rt-SelectIcon) {
+    width: 9px;
+    height: 9px;
+  }
+}
+
+.rt-SelectItem {
+  .list-item {
+    padding: 0;
+    min-height: 0;
+    background: transparent;
+    color: inherit;
+  }
+}

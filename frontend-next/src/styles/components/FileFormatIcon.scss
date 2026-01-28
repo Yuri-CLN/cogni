@@ -1,0 +1,562 @@
+.file-format-icon {
+  position: relative;
+
+  // display: inline-block;
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  display: inline-flex;
+
+  // Sizes
+  &--2xsmall {
+    font-size: var(--font-size-4);
+
+  }
+
+  &--xsmall {
+    font-size: var(--space-5);
+
+    // width: 24px;
+    // height: 24px;
+  }
+
+  &--small {
+    font-size: var(--space-6);
+  }
+
+  &--medium {
+    font-size: var(--space-7);
+  }
+
+  &--large {
+    font-size: var(--space-8);
+  }
+
+  // SVG styles - explicit overrides to prevent global SVG styles from affecting this component
+  &__svg {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    font-size: inherit !important;
+  }
+
+  &__document-body {
+    fill: var(--white);
+    stroke: var(--border);
+  }
+
+  &__document-fold {
+    stroke: var(--border);
+  }
+
+  // Format label
+  &__format-label {
+    position: absolute;
+    bottom: 6px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 16px;
+    padding: 2px 3px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--white);
+    background-color: var(--gray-main);
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  // Icon inside label
+  &__icon {
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    flex-shrink: 0;
+  }
+
+  // Color variants
+  &--red &__format-label {
+    background-color: var(--error-main);
+  }
+
+  &--orange &__format-label {
+    background-color: #ff8c00;
+  }
+
+  &--yellow &__format-label {
+    background-color: var(--warning-main);
+  }
+
+  &--green &__format-label {
+    background-color: var(--success-main);
+  }
+
+  &--sky &__format-label {
+    background-color: #87ceeb;
+  }
+
+  &--blue &__format-label {
+    background-color: var(--info-main);
+  }
+
+  &--purple &__format-label {
+    background-color: var(--accent-main);
+  }
+
+  &--pink &__format-label {
+    background-color: #ff69b4;
+  }
+
+  &--gray &__format-label {
+    background-color: var(--gray-main);
+  }
+
+  &--error &__format-label {
+    background-color: var(--error-main);
+  }
+
+  &--success &__format-label {
+    background-color: var(--success-main);
+  }
+
+  &--warning &__format-label {
+    background-color: var(--warning-main);
+  }
+
+  &--info &__format-label {
+    background-color: var(--info-main);
+  }
+
+  &--primary &__format-label {
+    background-color: var(--accent-main);
+  }
+
+  &--secondary &__format-label {
+    background-color: var(--secondary-main);
+  }
+
+  // 2xsmall size adjustments
+  &--2xsmall &__format-label {
+    bottom: 2px;
+    height: 8px;
+    font-size: 6px;
+    padding: 0 1px;
+    border-radius: 1px;
+    min-width: 10px;
+  }
+
+  &--2xsmall &__icon {
+    width: 6px;
+    height: 6px;
+  }
+
+  // xsmall size adjustments
+  &--xsmall &__format-label {
+    bottom: 3px;
+    height: 10px;
+    font-size: 7px;
+    padding: 1px 2px;
+    border-radius: 1px;
+  }
+
+  &--xsmall &__icon {
+    width: 8px;
+    height: 8px;
+  }
+
+  // Small size adjustments
+  &--small &__format-label {
+    bottom: 4px;
+    height: 12px;
+    font-size: 9px;
+    padding: 1px 2px;
+  }
+
+  &--small &__icon {
+    width: 10px;
+    height: 10px;
+  }
+
+  // Medium size (default) - icon adjustments
+  &--medium &__icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  // Large size adjustments
+  &--large &__format-label {
+    bottom: 8px;
+    height: 20px;
+    font-size: 12px;
+    padding: 3px 4px;
+  }
+
+  &--large &__icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  // Custom icon container
+  &__custom-icon-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 0;
+  }
+
+  &__custom-icon {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+
+  // Folder mode styles
+  &--folder {
+    .file-format-icon__svg {
+      position: relative;
+    }
+
+    .file-format-icon__folder-body {
+      fill: var(--gray-4);
+      stroke: var(--border);
+      stroke-width: 1.5;
+    }
+
+    .file-format-icon__folder-tab {
+      fill: var(--gray-5);
+      stroke: var(--border);
+      stroke-width: 1.5;
+    }
+
+    .file-format-icon__folder-icon-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .file-format-icon__folder-icon {
+      width: 40%;
+      height: 40%;
+      color: var(--gray-9);
+    }
+
+    .file-format-icon__folder-label {
+      position: absolute;
+      bottom: 6px;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 16px;
+      padding: 2px 3px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--white);
+      background-color: var(--gray-main);
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    // Folder states
+    &--folder-empty {
+      .file-format-icon__folder-body {
+        fill: var(--gray-3);
+        opacity: 0.6;
+      }
+
+      .file-format-icon__folder-tab {
+        fill: var(--gray-4);
+        opacity: 0.6;
+      }
+
+      .file-format-icon__folder-icon {
+        opacity: 0.5;
+      }
+    }
+
+    &--folder-filled {
+      .file-format-icon__folder-body {
+        fill: var(--gray-5);
+        opacity: 1;
+      }
+
+      .file-format-icon__folder-tab {
+        fill: var(--gray-6);
+        opacity: 1;
+      }
+
+      .file-format-icon__folder-icon {
+        opacity: 1;
+      }
+    }
+
+    // Folder color variants
+    &--red {
+      .file-format-icon__folder-body {
+        fill: var(--red-4);
+      }
+
+      .file-format-icon__folder-tab {
+        fill: var(--red-5);
+      }
+
+      .file-format-icon__folder-label {
+        background-color: var(--error-main);
+      }
+    }
+
+    &--orange {
+      .file-format-icon__folder-body {
+        fill: #ffd4a3;
+      }
+
+      .file-format-icon__folder-tab {
+        fill: #ffb84d;
+      }
+
+      .file-format-icon__folder-label {
+        background-color: #ff8c00;
+      }
+    }
+
+    &--yellow {
+      .file-format-icon__folder-body {
+        fill: var(--yellow-4);
+      }
+
+      .file-format-icon__folder-tab {
+        fill: var(--yellow-5);
+      }
+
+      .file-format-icon__folder-label {
+        background-color: var(--warning-main);
+      }
+    }
+
+    &--green {
+      .file-format-icon__folder-body {
+        fill: var(--green-4);
+      }
+
+      .file-format-icon__folder-tab {
+        fill: var(--green-5);
+      }
+
+      .file-format-icon__folder-label {
+        background-color: var(--success-main);
+      }
+    }
+
+    &--sky {
+      .file-format-icon__folder-body {
+        fill: #c5e8f7;
+      }
+
+      .file-format-icon__folder-tab {
+        fill: #a3d9f0;
+      }
+
+      .file-format-icon__folder-label {
+        background-color: #87ceeb;
+      }
+    }
+
+    &--blue {
+      .file-format-icon__folder-body {
+        fill: var(--blue-4);
+      }
+
+      .file-format-icon__folder-tab {
+        fill: var(--blue-5);
+      }
+
+      .file-format-icon__folder-label {
+        background-color: var(--info-main);
+      }
+    }
+
+    &--purple {
+      .file-format-icon__folder-body {
+        fill: var(--purple-4);
+      }
+
+      .file-format-icon__folder-tab {
+        fill: var(--purple-5);
+      }
+
+      .file-format-icon__folder-label {
+        background-color: var(--accent-main);
+      }
+    }
+
+    &--pink {
+      .file-format-icon__folder-body {
+        fill: #ffc0e8;
+      }
+
+      .file-format-icon__folder-tab {
+        fill: #ff9dd1;
+      }
+
+      .file-format-icon__folder-label {
+        background-color: #ff69b4;
+      }
+    }
+
+    &--gray {
+      .file-format-icon__folder-body {
+        fill: var(--gray-4);
+      }
+
+      .file-format-icon__folder-tab {
+        fill: var(--gray-5);
+      }
+
+      .file-format-icon__folder-label {
+        background-color: var(--gray-main);
+      }
+    }
+
+    // Folder size adjustments
+    &--2xsmall {
+      .file-format-icon__folder-icon {
+        width: 30%;
+        height: 30%;
+      }
+
+      .file-format-icon__folder-label {
+        bottom: 2px;
+        height: 8px;
+        font-size: 6px;
+        padding: 0 1px;
+        border-radius: 1px;
+        min-width: 10px;
+      }
+    }
+
+    &--xsmall {
+      .file-format-icon__folder-icon {
+        width: 35%;
+        height: 35%;
+      }
+
+      .file-format-icon__folder-label {
+        bottom: 3px;
+        height: 10px;
+        font-size: 7px;
+        padding: 1px 2px;
+        border-radius: 1px;
+      }
+    }
+
+    &--small {
+      .file-format-icon__folder-icon {
+        width: 38%;
+        height: 38%;
+      }
+
+      .file-format-icon__folder-label {
+        bottom: 4px;
+        height: 12px;
+        font-size: 9px;
+        padding: 1px 2px;
+      }
+    }
+
+    &--large {
+      .file-format-icon__folder-icon {
+        width: 45%;
+        height: 45%;
+      }
+
+      .file-format-icon__folder-label {
+        bottom: 8px;
+        height: 20px;
+        font-size: 12px;
+        padding: 3px 4px;
+      }
+    }
+  }
+}
+
+// Dark theme adjustments
+.dark,
+.dark-theme {
+  .file-format-icon {
+    &__document-body {
+      fill: var(--color-background);
+      stroke: var(--border-color);
+    }
+
+    &__document-fold {
+      stroke: var(--border-color);
+    }
+
+    &__format-label {
+      color: var(--common-white);
+    }
+
+    &--folder {
+      &__folder-body {
+        fill: var(--gray-6);
+        stroke: var(--border-color);
+      }
+
+      &__folder-tab {
+        fill: var(--gray-7);
+        stroke: var(--border-color);
+      }
+
+      &__folder-icon {
+        color: var(--gray-11);
+      }
+
+      &__folder-label {
+        color: var(--common-white);
+      }
+
+      &--folder-empty {
+        .file-format-icon__folder-body {
+          fill: var(--gray-5);
+          opacity: 0.6;
+        }
+
+        .file-format-icon__folder-tab {
+          fill: var(--gray-6);
+          opacity: 0.6;
+        }
+      }
+
+      &--folder-filled {
+        .file-format-icon__folder-body {
+          fill: var(--gray-7);
+          opacity: 1;
+        }
+
+        .file-format-icon__folder-tab {
+          fill: var(--gray-8);
+          opacity: 1;
+        }
+      }
+    }
+  }
+}

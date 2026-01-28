@@ -1,0 +1,22 @@
+.copyright {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--copyright-gap);
+  font-size: 12px;
+  color: var(--text-secondary);
+
+  // margin-top: var(--app-layout-padding);
+  padding: var(--space-3);
+  padding-bottom: 0;
+
+  .copyright-text {
+    display: flex;
+    flex-direction: row;
+    gap: var(--copyright-gap);
+    place-content: center flex-start;
+    align-items: center;
+  }
+}

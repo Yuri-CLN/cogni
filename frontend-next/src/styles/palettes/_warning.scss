@@ -1,0 +1,62 @@
+:root, .light, .light-theme {
+  --warning-25: #fffcf5;
+  --warning-50: #fffaeb;
+  --warning-100: #fef0c7;
+  --warning-200: #fedf89;
+  --warning-300: #fec84b;
+  --warning-400: #fdb022;
+  --warning-500: #f79009;
+  --warning-600: #dc6803;
+  --warning-700: #b54708;
+  --warning-800: #93370d;
+  --warning-900: #7a2e0e;
+  --warning-950: #4e1d09;
+}
+
+
+.dark, .dark-theme {
+  --warning-950: #fffcf5;
+  --warning-900: #fffaeb;
+  --warning-800: #fef0c7;
+  --warning-700: #fedf89;
+  --warning-600: #fec84b;
+  --warning-500: #fdb022;
+  --warning-400: #f79009;
+  --warning-300: #dc6803;
+  --warning-200: #b54708;
+  --warning-100: #93370d;
+  --warning-50: #7a2e0e;
+  --warning-25: #4e1d09;
+}
+
+
+:root {
+  --warning-1: var(--amber-1);
+  --warning-2: var(--amber-2);
+  --warning-3: var(--amber-3);
+  --warning-4: var(--amber-4);
+  --warning-5: var(--amber-5);
+  --warning-6: var(--amber-6);
+  --warning-7: var(--amber-7);
+  --warning-8: var(--amber-8);
+  --warning-9: var(--amber-9);
+  --warning-10: var(--amber-10);
+  --warning-11: var(--amber-11);
+  --warning-12: var(--amber-12);
+  --warning-a1: var(--amber-a1);
+  --warning-a2: var(--amber-a2);
+  --warning-a3: var(--amber-a3);
+  --warning-a4: var(--amber-a4);
+  --warning-a5: var(--amber-a5);
+  --warning-a6: var(--amber-a6);
+  --warning-a7: var(--amber-a7);
+  --warning-a8: var(--amber-a8);
+  --warning-a9: var(--amber-a9);
+  --warning-a10: var(--amber-a10);
+  --warning-a11: var(--amber-a11);
+  --warning-a12: var(--amber-a12);
+  --warning-contrast: var(--amber-contrast);
+  --warning-surface: var(--amber-surface);
+  --warning-indicator: var(--amber-indicator);
+  --warning-track: var(--amber-track);
+}

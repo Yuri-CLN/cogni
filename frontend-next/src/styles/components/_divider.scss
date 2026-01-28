@@ -1,0 +1,52 @@
+.divider {
+  &.rt-Separator[data-orientation='horizontal'] {
+    height: 2px;
+    min-height: 2px;
+  }
+
+  &.rt-Separator[data-orientation='vertical'] {
+    width: 2px;
+    min-width: 2px;
+  }
+
+  // Size modifiers
+  &_size--full {
+    &.rt-Separator[data-orientation='horizontal'] {
+      width: 100% !important;
+    }
+
+    &.rt-Separator[data-orientation='vertical'] {
+      height: 100% !important;
+    }
+  }
+
+  &_size--large {
+    &.rt-Separator[data-orientation='horizontal'] {
+      width: 75% !important;
+    }
+
+    &.rt-Separator[data-orientation='vertical'] {
+      height: 75% !important;
+    }
+  }
+
+  &_size--medium {
+    &.rt-Separator[data-orientation='horizontal'] {
+      width: 50% !important;
+    }
+
+    &.rt-Separator[data-orientation='vertical'] {
+      height: 50% !important;
+    }
+  }
+
+  &_size--small {
+    &.rt-Separator[data-orientation='horizontal'] {
+      width: 25% !important;
+    }
+
+    &.rt-Separator[data-orientation='vertical'] {
+      height: 25% !important;
+    }
+  }
+}

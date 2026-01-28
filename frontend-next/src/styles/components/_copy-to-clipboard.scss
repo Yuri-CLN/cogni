@@ -1,0 +1,40 @@
+.copy-to-clipboard {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  width: 100%;
+
+  &__content {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+
+    // flex: 1;
+
+    // Truncate long text
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__button {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    flex-shrink: 0;
+
+    &:hover {
+      opacity: 1;
+    }
+
+    // Show button when it's in copied state
+    &[data-copied='true'] {
+      opacity: 1;
+    }
+  }
+
+  // Show button on hover of the container
+  &:hover &__button {
+    opacity: 0.7;
+  }
+}

@@ -1,0 +1,25 @@
+.dark,
+.dark-theme, :is(.dark, .dark-theme),
+:is(.dark, .dark-theme) :where(.radix-themes:not(.light, .light-theme)) {
+  // Semantic colors
+  --color-background: #111;
+  --color-panel: var(--gray-1);
+  --text-primary: var(--gray-12);
+  --text-secondary: var(--gray-11);
+  --dashboard: var(--gray-1);
+  --palette-background-paper: var(--color-background);
+  --background: var(--color-background);
+
+
+  // UI Elements
+  --border-color: var(--gray-6);
+  --main-menu-shadow: 0 0 0 1px var(--gray-6);
+  --white: #000;
+  --black: #FFF;
+}
+
+.dark,
+.dark-theme {
+  --color-background: var(--palette-background-paper);
+  --palette-background-paper: #111;
+}

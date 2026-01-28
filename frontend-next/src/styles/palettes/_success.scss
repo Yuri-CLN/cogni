@@ -1,0 +1,61 @@
+:root, .light, .light-theme  {
+  --success-25: #f6fef9;
+  --success-50: #ecfdf3;
+  --success-100: #dcfae6;
+  --success-200: #abefc6;
+  --success-300: #75e0a7;
+  --success-400: #47cd89;
+  --success-500: #17b26a;
+  --success-600: #079455;
+  --success-700: #067647;
+  --success-800: #085d3a;
+  --success-900: #074d31;
+  --success-950: #053321;
+}
+
+
+.dark, .dark-theme {
+  --success-950: #f6fef9;
+  --success-900: #ecfdf3;
+  --success-800: #dcfae6;
+  --success-700: #abefc6;
+  --success-600: #75e0a7;
+  --success-500: #47cd89;
+  --success-400: #17b26a;
+  --success-300: #079455;
+  --success-200: #067647;
+  --success-100: #085d3a;
+  --success-50: #074d31;
+  --success-25: #053321;
+}
+
+:root {
+  --success-1: var(--jade-1);
+  --success-2: var(--jade-2);
+  --success-3: var(--jade-3);
+  --success-4: var(--jade-4);
+  --success-5: var(--jade-5);
+  --success-6: var(--jade-6);
+  --success-7: var(--jade-7);
+  --success-8: var(--jade-8);
+  --success-9: var(--jade-9);
+  --success-10: var(--jade-10);
+  --success-11: var(--jade-11);
+  --success-12: var(--jade-12);
+  --success-a1: var(--jade-a1);
+  --success-a2: var(--jade-a2);
+  --success-a3: var(--jade-a3);
+  --success-a4: var(--jade-a4);
+  --success-a5: var(--jade-a5);
+  --success-a6: var(--jade-a6);
+  --success-a7: var(--jade-a7);
+  --success-a8: var(--jade-a8);
+  --success-a9: var(--jade-a9);
+  --success-a10: var(--jade-a10);
+  --success-a11: var(--jade-a11);
+  --success-a12: var(--jade-a12);
+  --success-contrast: var(--jade-contrast);
+  --success-surface: var(--jade-surface);
+  --success-indicator: var(--jade-indicator);
+  --success-track: var(--jade-track);
+}

@@ -1,0 +1,631 @@
+.project-page {
+  &__header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+    padding: 16px;
+    background: var(--gray-2);
+    border-radius: 8px;
+    border: 1px solid var(--gray-6);
+    transition: all 0.15s ease;
+
+    &:hover {
+      border-color: var(--gray-7);
+      background: var(--gray-3);
+    }
+  }
+
+  &__info-item {
+    &-label {
+      font-size: 12px;
+      color: var(--gray-11);
+      margin-bottom: 4px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    &-value {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--gray-12);
+    }
+  }
+
+  &__languages {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+
+    &-tag {
+      padding: 2px 6px;
+      background-color: var(--blue-3);
+      color: var(--blue-11);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--blue-6);
+      transition: all 0.15s ease;
+
+      &:hover {
+        background-color: var(--blue-4);
+        border-color: var(--blue-7);
+      }
+    }
+  }
+
+  &__files-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    gap: 16px;
+
+    h3 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gray-12);
+      flex-shrink: 0;
+    }
+  }
+
+  &__search-input {
+    position: relative;
+
+    input {
+      padding: 8px 12px 8px 32px !important;
+      border: 1px solid var(--gray-6) !important;
+      border-radius: var(--radius) !important;
+      font-size: 14px !important;
+      background: var(--gray-1) !important;
+      color: var(--gray-12) !important;
+      min-width: 200px;
+      transition: all 0.15s ease;
+
+      &:focus {
+        outline: none;
+        border-color: var(--blue-8) !important;
+        box-shadow: 0 0 0 3px var(--blue-3);
+      }
+
+      &::placeholder {
+        color: var(--gray-11);
+      }
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray-11);
+      pointer-events: none;
+    }
+  }
+
+  &__status-filter {
+    padding: 8px 12px !important;
+    border: 1px solid var(--gray-6) !important;
+    border-radius: var(--radius) !important;
+    font-size: 14px !important;
+    background: var(--gray-1) !important;
+    color: var(--gray-12) !important;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:focus {
+      outline: none;
+      border-color: var(--blue-8) !important;
+      box-shadow: 0 0 0 3px var(--blue-3);
+    }
+
+    &:hover {
+      border-color: var(--gray-8) !important;
+    }
+  }
+
+  &__files-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  &__file-card {
+    padding: 16px;
+    border: 1px solid var(--gray-6);
+    border-radius: 8px;
+    background: var(--gray-1);
+    transition: all 0.15s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+      border-color: var(--gray-8);
+      background: var(--gray-2);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--blue-9), var(--green-9));
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+
+  &__file-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  &__file-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  &__file-details {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__file-name {
+    font-weight: 500;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--gray-12);
+    font-size: 14px;
+  }
+
+  &__file-meta {
+    font-size: 12px;
+    color: var(--gray-11);
+    margin-bottom: 8px;
+  }
+
+  &__file-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  &__file-tag {
+    padding: 1px 4px;
+    background-color: var(--gray-4);
+    color: var(--gray-11);
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 500;
+    border: 1px solid var(--gray-6);
+    transition: all 0.15s ease;
+
+    &:hover {
+      background-color: var(--gray-5);
+      border-color: var(--gray-7);
+    }
+  }
+
+  &__header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  &__status-badge {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+// ============================================================================
+// Project Team tab
+// ============================================================================
+.project-team {
+  width: 100%;
+
+  &__layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  &__section-card {
+    width: 100%;
+  }
+
+  &__section-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  &__grid {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+
+    &--members {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+  }
+
+  // Team member card (similar structure to /users cards)
+  &__member-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__member-card-inner {
+    flex-shrink: 0;
+  }
+
+  &__member-card-title {
+    min-width: 0;
+  }
+
+  &__member-card-name-link {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  &__member-card-content {
+    margin-top: auto;
+  }
+
+  &__member-card-data {
+    width: 100%;
+    --label-min-width: auto;
+  }
+
+  // Missing resource card
+  &__missing-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__missing-card-inner {
+    flex-shrink: 0;
+  }
+
+  &__missing-card-content {
+    margin-top: auto;
+  }
+
+  &__missing-card-title {
+    min-width: 0;
+  }
+
+  &__missing-file-badge {
+    display: inline-flex;
+    max-width: 100%;
+  }
+
+  &__missing-dates {
+    width: 100%;
+  }
+
+  &__missing-no-deadline {
+    color: var(--gray-10);
+  }
+
+  &__missing-card-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: var(--red-3);
+    color: var(--red-11);
+    border: 1px solid var(--red-6);
+  }
+
+  &__missing-card-subtitle {
+    min-width: 0;
+  }
+}
+
+// ============================================================================
+// Project Workflow cards view
+// ============================================================================
+.project-workflow-cards {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-4);
+  }
+
+  &__card {
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__card-inner {
+    flex-shrink: 0;
+  }
+
+  &__card-content {
+    margin-top: auto;
+  }
+
+  &__title-file {
+    margin-top: var(--space-2);
+  }
+
+  &__header-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  &__assignee {
+    display: inline-flex;
+    min-width: 0;
+  }
+
+  &__footer {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  &__dates {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  &__file-badge {
+    display: inline-flex;
+  }
+
+  &__no-due {
+    font-size: var(--font-size-1);
+    color: var(--gray-10);
+  }
+}
+
+// ============================================================================
+// Project Workflow diagram node (React Flow nodes)
+// ============================================================================
+.project-workflow-diagram-node {
+  --card-padding: var(--space-2);
+  background: var(--gray-2);
+  //border: 1px solid var(--gray-6);
+  border-radius: var(--radius-3);
+  //padding: var(--space-3);
+  width: 280px;
+  min-height: 120px;
+  box-shadow: var(--shadow-3);
+  font-family: system-ui, -apple-system, sans-serif;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  //gap: var(--space-2);
+
+  .data-cell__type-and-language, .data-cell__type-and-language-left, data-cell__type-and-language-right {
+    gap: 0;
+
+    .badge {
+      //--badge-padding: var(--badge-padding) !important;
+      padding-left: var(--space-1) !important;
+      padding-right: var(--space-1) !important;
+
+      .badge__label {
+        max-width: 90px;
+      }
+    }
+  }
+
+  &:hover {
+    border-color: var(--gray-8);
+    box-shadow: var(--shadow-5);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &__handle {
+    // Handle styles are applied inline for ReactFlow compatibility
+    // Additional styles can be added here if needed
+    border-radius: 50%;
+  }
+
+  &__header {
+    padding: var(--card-padding);
+    //padding: var(--space-1-5) var(--space-2);
+    //background-color: var(--gray-1);
+    //border-radius: 6px 6px 0 0;
+    //border-bottom: 1px solid var(--gray-4);
+    //min-height: 28px;
+  }
+
+  &__file {
+    //padding: var(--space-1) var(--space-2);
+    //background-color: var(--gray-2);
+    //border-bottom: 1px solid var(--gray-4);
+    //min-height: 24px;
+
+    margin-top: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  &__innerCard {
+    padding: var(--card-padding);
+    display: flex;
+    gap: var(--space-2);
+    flex-direction: column;
+    background: var(--color-panel);
+    border-radius: var(--radius-3);
+    box-shadow: var(--shadow-2);
+  }
+
+  &__meta {
+    padding: var(--space-1-5) var(--space-2);
+    min-height: 28px;
+  }
+}
+
+// Responsive design
+@media (width <= 768px) {
+  .project-page {
+    &__info-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 12px;
+    }
+
+    &__files-grid {
+      grid-template-columns: 1fr;
+    }
+
+    &__files-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+
+      h3 {
+        font-size: 16px;
+      }
+    }
+
+    &__header-actions {
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+  }
+
+  .project-team {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .project-workflow-cards {
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// Animations
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.project-page {
+  animation: fadeIn 0.3s ease-out;
+
+  &__info-grid {
+    animation: slideIn 0.4s ease-out 0.1s both;
+  }
+
+  &__files-grid {
+    animation: slideIn 0.4s ease-out 0.2s both;
+  }
+
+  &__file-card {
+    animation: fadeIn 0.3s ease-out;
+    animation-fill-mode: both;
+
+    @for $i from 1 through 20 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{0.05 * $i}s;
+      }
+    }
+  }
+
+  .tabs-wrapper {
+    width: 100%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+
+    .tabs__content[data-state="active"] {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+  }
+}
+
+// Dark theme adjustments
+@media (prefers-color-scheme: dark) {
+  .project-page {
+    &__file-card {
+      &:hover {
+        box-shadow: 0 4px 12px rgb(0 0 0 / 30%);
+      }
+    }
+  }
+}

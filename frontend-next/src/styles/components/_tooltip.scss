@@ -1,0 +1,126 @@
+// Tooltip base styles
+.tooltip {
+  // Local CSS variables
+  --tooltip-bg-dark: #1c1c1e;
+  --tooltip-bg-light: #fff;
+  --tooltip-text-dark: #fff;
+  --tooltip-text-light: #1c1c1e;
+  --tooltip-border-light: #e0e0e0;
+  --tooltip-border-dark: #1c1c1e;
+  --tooltip-shadow: 0px 4px 12px rgb(0 0 0 / 10%);
+
+  &__content {
+    z-index: 9999;
+    box-shadow: var(--tooltip-shadow);
+    animation:
+      fade-in 150ms ease,
+      zoom-in 150ms ease;
+    position: relative;
+
+    &[data-state='closed'] {
+      animation:
+        fade-out 150ms ease,
+        zoom-out 150ms ease;
+    }
+
+    &[data-side='bottom'] {
+      animation: slide-in-from-top 150ms ease;
+    }
+
+    &[data-side='left'] {
+      animation: slide-in-from-right 150ms ease;
+    }
+
+    &[data-side='right'] {
+      animation: slide-in-from-left 150ms ease;
+    }
+
+    &[data-side='top'] {
+      animation: slide-in-from-bottom 150ms ease;
+    }
+  }
+
+  // Theme modifiers
+  &_theme--dark {
+    background-color: var(--tooltip-bg-dark);
+    color: var(--tooltip-text-dark);
+  }
+
+  &_theme--light {
+    background-color: var(--tooltip-bg-light);
+    color: var(--tooltip-text-light);
+    border: 1px solid var(--tooltip-border-light);
+  }
+
+  // Size modifiers
+  &_size--xsmall {
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-size: 12px;
+  }
+
+  &_size--small {
+    border-radius: var(--radius);
+    padding: 4px 10px;
+    font-size: 14px;
+  }
+
+  &_size--medium {
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  // Arrow element
+  &__arrow {
+    transform: translateY(-50%) rotate(-45deg);
+    clip-path: polygon(0 100%, 0 0, 100% 100%);
+    position: absolute;
+
+    &_theme--dark {
+      background-color: var(--tooltip-bg-dark);
+      border: 1px solid var(--tooltip-border-dark);
+    }
+
+    &_theme--light {
+      background-color: var(--tooltip-bg-light);
+      border: 1px solid var(--tooltip-border-light);
+    }
+
+    // Arrow size modifiers
+    &_size--xsmall {
+      &.tooltip__arrow_theme--dark {
+        width: 6px;
+        height: 6px;
+      }
+
+      &.tooltip__arrow_theme--light {
+        width: 8px;
+        height: 8px;
+      }
+    }
+
+    &_size--small,
+    &_size--medium {
+      &.tooltip__arrow_theme--dark {
+        width: 8px;
+        height: 8px;
+      }
+
+      &.tooltip__arrow_theme--light {
+        width: 10px;
+        height: 10px;
+      }
+    }
+  }
+}
+
+@keyframes enter {
+  0% {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(var(--tw-enter-translate-x, 0), var(--tw-enter-translate-y, 0), 0)
+      scale3d(var(--tw-enter-scale, 1), var(--tw-enter-scale, 1), var(--tw-enter-scale, 1))
+      rotate(var(--tw-enter-rotate, 0));
+  }
+}
