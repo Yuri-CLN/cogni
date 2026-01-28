@@ -26,7 +26,10 @@ import type { ProjectStatus, Project, Document } from '@/types/projects';
 import { StatusSelector } from '@/components/ui';
 import { getCustomStatusesFn } from '@/services/queriesFn/customStatusesFn';
 import { useApiQuery, useApiMutation } from '@/utils/reactQueryUtils';
-import { updateProjectStatusFn, type UpdateProjectStatusParams } from '@/services/mutationsFn/projectsMutationsFn';
+import {
+  updateProjectStatusFn,
+  type UpdateProjectStatusParams,
+} from '@/services/mutationsFn/projectsMutationsFn';
 import type { CustomStatus } from '@/types/AppData';
 import { useQueryClient } from '@tanstack/react-query';
 import { FileUploadDropzone } from '@/components/Shared';
@@ -55,11 +58,9 @@ const TAB_MAP: Record<string, Tab> = {
 function useProjectSection(): ProjectSection {
   const pathname = usePathname();
   const sections: ProjectSection[] = ['overview', 'setup', 'participants'];
-  
-  const currentSection = sections.find(section => 
-    pathname.includes(`/${section}`)
-  ) || 'overview';
-  
+
+  const currentSection = sections.find((section) => pathname.includes(`/${section}`)) || 'overview';
+
   return currentSection;
 }
 
@@ -149,20 +150,33 @@ export default function ProjectSetupPage() {
       className='project-setup__page'
     >
       <Card isPanel size='small' disablePadding className='project-setup__card' style={{ flex: 1 }}>
-        <ProjectHeader 
-          project={project} 
+        <ProjectHeader
+          project={project}
           onBack={handleBack}
           currentSection={currentSection}
           onSectionChange={handleSectionChange}
         />
         <Tabs.Root value={activeTab} onValueChange={handleTabChange}>
-          <CardHeader divider fixedHeight className='project-setup__tabs-header' style={{ '--card-header-height': 'var(--space-8)' } as React.CSSProperties}>
-            <Tabs.List className='project-setup__tabs-list'>
-            <Tabs.Trigger value='edit'>Edit</Tabs.Trigger>
-            <Tabs.Trigger value='scale'>Scale</Tabs.Trigger>
-            <Tabs.Trigger value='documents'>Documents</Tabs.Trigger>
-            <Tabs.Trigger value='demographics'>Demographics</Tabs.Trigger>
-            <Tabs.Trigger value='guide'>Interview Guide</Tabs.Trigger>
+          <CardHeader
+            divider
+            fixedHeight
+            className='project-setup__tabs-header'
+            style={
+              {
+                paddingBottom: 0,
+                paddingTop: 0,
+                margin: '0 !important',
+                '--card-header-height': 'var(--space-8)',
+                // marginBottom: 0,
+              } as React.CSSProperties
+            }
+          >
+            <Tabs.List className='project-setup__tabs-list tabs__list_header' style={{margin: '0 auto'}} >
+              <Tabs.Trigger value='edit'>Edit</Tabs.Trigger>
+              <Tabs.Trigger value='scale'>Scale</Tabs.Trigger>
+              <Tabs.Trigger value='documents'>Documents</Tabs.Trigger>
+              <Tabs.Trigger value='demographics'>Demographics</Tabs.Trigger>
+              <Tabs.Trigger value='guide'>Interview Guide</Tabs.Trigger>
             </Tabs.List>
           </CardHeader>
 
@@ -170,22 +184,22 @@ export default function ProjectSetupPage() {
             <EditTab project={project} onUpdate={updateProjectMutation} />
           </Tabs.Content>
 
-            <Tabs.Content value='scale' className='project-setup__tab-content'>
-              <ScaleTab project={project} onUpdate={updateProjectMutation} />
-            </Tabs.Content>
+          <Tabs.Content value='scale' className='project-setup__tab-content'>
+            <ScaleTab project={project} onUpdate={updateProjectMutation} />
+          </Tabs.Content>
 
-            <Tabs.Content value='documents' className='project-setup__tab-content'>
-              <DocumentsTab projectId={projectId} />
-            </Tabs.Content>
+          <Tabs.Content value='documents' className='project-setup__tab-content'>
+            <DocumentsTab projectId={projectId} />
+          </Tabs.Content>
 
-            <Tabs.Content value='demographics' className='project-setup__tab-content'>
-              <DemographicsTab project={project} onUpdate={updateProjectMutation} />
-            </Tabs.Content>
+          <Tabs.Content value='demographics' className='project-setup__tab-content'>
+            <DemographicsTab project={project} onUpdate={updateProjectMutation} />
+          </Tabs.Content>
 
-            <Tabs.Content value='guide' className='project-setup__tab-content'>
-              <GuideTab projectId={projectId} />
-            </Tabs.Content>
-          </Tabs.Root>
+          <Tabs.Content value='guide' className='project-setup__tab-content'>
+            <GuideTab projectId={projectId} />
+          </Tabs.Content>
+        </Tabs.Root>
       </Card>
     </Flex>
   );
@@ -200,7 +214,7 @@ function EditTab({
   onUpdate: ReturnType<typeof useUpdateProject>;
 }) {
   const queryClient = useQueryClient();
-  
+
   // Initial form values - updated when project changes
   const [initialFormData, setInitialFormData] = useState({
     name: project.name,
@@ -286,20 +300,23 @@ function EditTab({
     );
 
     if (matchingStatus) {
-      const statusLabel = matchingStatus.agent_label || matchingStatus.name || matchingStatus.value || '';
+      const statusLabel =
+        matchingStatus.agent_label || matchingStatus.name || matchingStatus.value || '';
       setSelectedCustomStatus(statusLabel);
       setInitialStatus(statusLabel);
     } else if (customStatuses.length > 0) {
       // Fallback to default or first status
       const defaultStatus = customStatuses.find((s) => s.default === true);
       if (defaultStatus) {
-        const statusLabel = defaultStatus.agent_label || defaultStatus.name || defaultStatus.value || '';
+        const statusLabel =
+          defaultStatus.agent_label || defaultStatus.name || defaultStatus.value || '';
         setSelectedCustomStatus(statusLabel);
         setInitialStatus(statusLabel);
       } else {
         const firstStatus = customStatuses[0];
         if (firstStatus) {
-          const statusLabel = firstStatus.agent_label || firstStatus.name || firstStatus.value || '';
+          const statusLabel =
+            firstStatus.agent_label || firstStatus.name || firstStatus.value || '';
           setSelectedCustomStatus(statusLabel);
           setInitialStatus(statusLabel);
         }
@@ -373,86 +390,84 @@ function EditTab({
   };
 
   return (
-    <CardContent>
-      <Flex direction='column' gap='4' style={{ maxWidth: '600px' }}>
-        <TextField
-          label='Project Name'
-          required
-          value={formData.name}
-          onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
-        />
+    <Container size='medium' my='4'>
+      <Card variant='surface' color='secondary'>
+        <CardHeader cardTitle='Project Details' />
+        <CardContent>
+          <Flex direction='column' gap='4'>
+            <TextField
+              label='Project Name'
+              required
+              value={formData.name}
+              onChange={(e) => setFormData((prev) => ({ ...prev, name: e.target.value }))}
+            />
 
-        <TextField
-          label='Target Language'
-          value={`${project.targetLanguageLabel} (${project.targetLanguage})`}
-          disabled
-          helpText='Cannot change'
-        />
+            <TextField
+              label='Target Language'
+              value={`${project.targetLanguageLabel} (${project.targetLanguage})`}
+              disabled
+              helpText='Cannot change'
+            />
 
-        <TextField
-          label='Sponsor'
-          value={formData.sponsor}
-          onChange={(e) => setFormData((prev) => ({ ...prev, sponsor: e.target.value }))}
-        />
+            <TextField
+              label='Sponsor'
+              value={formData.sponsor}
+              onChange={(e) => setFormData((prev) => ({ ...prev, sponsor: e.target.value }))}
+            />
 
-        <DatePickerIso
-          label='Target Completion Date'
-          value={formData.targetDate || undefined}
-          onChange={(value) => setFormData((prev) => ({ ...prev, targetDate: value || '' }))}
-        />
+            <DatePickerIso
+              label='Target Completion Date'
+              value={formData.targetDate || undefined}
+              onChange={(value) => setFormData((prev) => ({ ...prev, targetDate: value || '' }))}
+            />
 
-        {customStatuses.length > 0 ? (
-          <StatusSelector
-            customStatuses={customStatuses}
-            selectedStatus={selectedCustomStatus}
-            onStatusChange={setSelectedCustomStatus}
-            disabled={updateStatusMutation.isPending}
-            placeholder='Select status'
-            showSaveButton={isStatusChanged}
-            isStatusChanged={isStatusChanged}
-            isUpdating={updateStatusMutation.isPending}
-            onSave={handleUpdateStatus}
-            entityType='project'
-            mode='dropdown'
-            label='Status'
-          />
-        ) : (
-          <Select
-            label='Status'
-            value={formData.status}
-            onValueChange={(value) =>
-              setFormData((prev) => ({ ...prev, status: value as ProjectStatus }))
-            }
-            options={[
-              { value: 'draft', label: 'Draft' },
-              { value: 'active', label: 'Active' },
-              { value: 'completed', label: 'Completed' },
-              { value: 'archived', label: 'Archived' },
-            ]}
-          />
-        )}
-
-        <Box pt='2'>
-          <Flex gap='2' justify='start'>
-            <Button 
-              onClick={handleSave} 
-              disabled={onUpdate.isPending || !hasChanges}
-            >
-              Save Changes
-            </Button>
-            {hasChanges && (
-              <Button 
-                variant='outlined' 
-                onClick={handleReset}
-                disabled={onUpdate.isPending}
-              >
-                Reset
-              </Button>
+            {customStatuses.length > 0 ? (
+              <StatusSelector
+                customStatuses={customStatuses}
+                selectedStatus={selectedCustomStatus}
+                onStatusChange={setSelectedCustomStatus}
+                disabled={updateStatusMutation.isPending}
+                placeholder='Select status'
+                showSaveButton={isStatusChanged}
+                isStatusChanged={isStatusChanged}
+                isUpdating={updateStatusMutation.isPending}
+                onSave={handleUpdateStatus}
+                entityType='project'
+                mode='dropdown'
+                label='Status'
+              />
+            ) : (
+              <Select
+                label='Status'
+                value={formData.status}
+                onValueChange={(value) =>
+                  setFormData((prev) => ({ ...prev, status: value as ProjectStatus }))
+                }
+                options={[
+                  { value: 'draft', label: 'Draft' },
+                  { value: 'active', label: 'Active' },
+                  { value: 'completed', label: 'Completed' },
+                  { value: 'archived', label: 'Archived' },
+                ]}
+              />
             )}
+
+            <Box pt='2'>
+              <Flex gap='2' justify='start'>
+                <Button onClick={handleSave} disabled={onUpdate.isPending || !hasChanges}>
+                  Save Changes
+                </Button>
+                {hasChanges && (
+                  <Button variant='outlined' onClick={handleReset} disabled={onUpdate.isPending}>
+                    Reset
+                  </Button>
+                )}
+              </Flex>
+            </Box>
           </Flex>
-        </Box>
-      </Flex>
-    </CardContent>
+        </CardContent>
+      </Card>
+    </Container>
   );
 }
 
@@ -535,183 +550,188 @@ function ScaleTab({
   };
 
   return (
-    <CardContent>
-      <Flex direction='column' gap='6'>
-        <CardHeader
-          cardTitle='Scale'
-          description='Upload ePRO Scale Definition (JSON)'
-          endSlot={
-            <Button
-              variant='outlined'
-              size='small'
-              onClick={handleDownloadSample}
-              startIcon={<IconDownload size={16} />}
-            >
-              Download sample
-            </Button>
-          }
-        />
-
-        <Flex direction='column' gap='4'>
-          <input
-            ref={scaleFileInputRef}
-            type='file'
-            accept='.json,application/json'
-            style={{ display: 'none' }}
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-              if (!file) return;
-              handleScaleUpload([file]);
-            }}
-          />
-
-          {!scaleFile && !project.scale && (
-            <FileUploadDropzone
-              size='medium'
-              acceptedTypes={['.json']}
-              headingText='Drop file here or click to browse'
-              descriptionText='Accepted: json (max 5 MB)'
-              onFilesUpload={handleScaleUpload}
+    <Card isPanel>
+      <CardHeader
+        cardTitle='Scale'
+        description='Upload ePRO Scale Definition (JSON)'
+        endSlot={
+          <Button
+            variant='outlined'
+            size='small'
+            onClick={handleDownloadSample}
+            startIcon={<IconDownload size={16} />}
+          >
+            Download sample
+          </Button>
+        }
+      />
+      <CardContent>
+        <>
+          <Flex direction='column' gap='4'>
+            <input
+              ref={scaleFileInputRef}
+              type='file'
+              accept='.json,application/json'
+              style={{ display: 'none' }}
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                handleScaleUpload([file]);
+              }}
             />
-          )}
 
-          {(scaleFile || project.scale) && (
-            <Card
-              className='project-setup__scale-preview-card'
-              variant='contained'
-              color='secondary'
-              disablePadding
-            >
-              <CardHeader
-                cardTitle='Selected scale file'
-                description={
-                  scaleFile ? (
-                    <Flex gap='2' py='1' align='center'>
-                      <DataCell noWrapper type='fileName' value={scaleFile.name} compact />
-                      {' • '}
-                      <DataCell
-                        noWrapper
-                        size='2xsmall'
-                        type='fileSize'
-                        value={scaleFile.size}
-                      />
-                    </Flex>
-                  ) : (
-                    'Scale loaded'
-                  )
-                }
-                endSlot={
-                  <Flex gap='2'>
-                    <Button
-                      variant='soft'
-                      size='small'
-                      startIcon={<IconRefresh size={16} />}
-                      onClick={() => scaleFileInputRef.current?.click()}
-                    >
-                      Replace
-                    </Button>
-                    <Button
-                      variant='soft'
-                      color='error'
-                      size='small'
-                      startIcon={<IconTrash size={16} />}
-                      onClick={handleRemoveScale}
-                    >
-                      Remove
-                    </Button>
-                  </Flex>
-                }
+            {!scaleFile && !project.scale && (
+              <FileUploadDropzone
+                size='medium'
+                acceptedTypes={['.json']}
+                headingText='Drop file here or click to browse'
+                descriptionText='Accepted: json (max 5 MB)'
+                onFilesUpload={handleScaleUpload}
               />
-              <Card variant='contained'>
-                <CardContent>
-                  {scaleError ? (
-                    <EmptyContent
-                      state='error'
-                      title='Scale file validation failed'
-                      description={
-                        <pre style={{ whiteSpace: 'pre-wrap', fontSize: 'var(--font-size-1)' }}>
-                          {scaleError}
-                        </pre>
-                      }
-                      withIconBox
-                    />
-                  ) : project.scale ? (
-                    <Flex direction='column' gap='4'>
-                      <Flex direction='column' gap='1'>
-                        <Text weight='medium' size='large'>
-                          {project.scale.scaleName}
-                        </Text>
-                        <Text size='2' color='gray'>
-                          Language: {project.scale.language} • Version: {project.scale.version || 'N/A'} •{' '}
-                          {project.scale.items.length} question{project.scale.items.length !== 1 ? 's' : ''}
-                        </Text>
-                      </Flex>
+            )}
 
-                      {project.scale.items.length > 0 ? (
-                        <>
-                          <Card className='project-setup__scale-table'>
-                            <Table.Root columns='120px 1fr 150px' size='medium' variant='ghost' noScrollArea>
-                              <Table.Header>
-                                <Table.Row>
-                                  <Table.HeaderCell>ID</Table.HeaderCell>
-                                  <Table.HeaderCell>Item Text</Table.HeaderCell>
-                                  <Table.HeaderCell>Concept</Table.HeaderCell>
-                                </Table.Row>
-                              </Table.Header>
-                              <Table.Body>
-                                {project.scale.items.slice(0, 10).map((item) => (
-                                  <Table.Row key={item.itemId}>
-                                    <Table.Cell>
-                                      <Text size='2' weight='medium'>
-                                        {item.itemId}
-                                      </Text>
-                                    </Table.Cell>
-                                    <Table.Cell>
-                                      <Text size='2'>{item.itemText}</Text>
-                                    </Table.Cell>
-                                    <Table.Cell>
-                                      <Text size='2' color='gray'>
-                                        {item.concept || '-'}
-                                      </Text>
-                                    </Table.Cell>
-                                  </Table.Row>
-                                ))}
-                              </Table.Body>
-                            </Table.Root>
-                            {project.scale.items.length > 10 && (
-                              <Box p='3' style={{ backgroundColor: 'var(--gray-2)', textAlign: 'center' }}>
-                                <Text size='2' color='gray'>
-                                  Showing 10 of {project.scale.items.length} items
-                                </Text>
-                              </Box>
-                            )}
-                          </Card>
-                        </>
-                      ) : (
-                        <EmptyContent
-                          title='No questions found'
-                          description='The uploaded scale has no items.'
-                          variant='ghost'
-                          size='small'
-                        />
-                      )}
+            {(scaleFile || project.scale) && (
+              <Card
+                className='project-setup__scale-preview-card'
+                variant='contained'
+                color='secondary'
+                disablePadding
+              >
+                <CardHeader
+                  cardTitle='Selected scale file'
+                  description={
+                    scaleFile ? (
+                      <Flex gap='2' py='1' align='center'>
+                        <DataCell noWrapper type='fileName' value={scaleFile.name} compact />
+                        {' • '}
+                        <DataCell noWrapper size='2xsmall' type='fileSize' value={scaleFile.size} />
+                      </Flex>
+                    ) : (
+                      'Scale loaded'
+                    )
+                  }
+                  endSlot={
+                    <Flex gap='2'>
+                      <Button
+                        variant='soft'
+                        size='small'
+                        startIcon={<IconRefresh size={16} />}
+                        onClick={() => scaleFileInputRef.current?.click()}
+                      >
+                        Replace
+                      </Button>
+                      <Button
+                        variant='soft'
+                        color='error'
+                        size='small'
+                        startIcon={<IconTrash size={16} />}
+                        onClick={handleRemoveScale}
+                      >
+                        Remove
+                      </Button>
                     </Flex>
-                  ) : (
-                    <EmptyContent
-                      state='warning'
-                      title='No preview available'
-                      description='Upload a valid JSON to see the preview.'
-                      variant='ghost'
-                      size='small'
-                    />
-                  )}
-                </CardContent>
+                  }
+                />
+                <Card variant='contained'>
+                  <CardContent>
+                    {scaleError ? (
+                      <EmptyContent
+                        state='error'
+                        title='Scale file validation failed'
+                        description={
+                          <pre style={{ whiteSpace: 'pre-wrap', fontSize: 'var(--font-size-1)' }}>
+                            {scaleError}
+                          </pre>
+                        }
+                        withIconBox
+                      />
+                    ) : project.scale ? (
+                      <Flex direction='column' gap='4'>
+                        <Flex direction='column' gap='1'>
+                          <Text weight='medium' size='large'>
+                            {project.scale.scaleName}
+                          </Text>
+                          <Text size='2' color='gray'>
+                            Language: {project.scale.language} • Version:{' '}
+                            {project.scale.version || 'N/A'} • {project.scale.items.length} question
+                            {project.scale.items.length !== 1 ? 's' : ''}
+                          </Text>
+                        </Flex>
+
+                        {project.scale.items.length > 0 ? (
+                          <>
+                            <Card className='project-setup__scale-table'>
+                              <Table.Root
+                                columns='120px 1fr 150px'
+                                size='medium'
+                                variant='ghost'
+                                noScrollArea
+                              >
+                                <Table.Header>
+                                  <Table.Row>
+                                    <Table.HeaderCell>ID</Table.HeaderCell>
+                                    <Table.HeaderCell>Item Text</Table.HeaderCell>
+                                    <Table.HeaderCell>Concept</Table.HeaderCell>
+                                  </Table.Row>
+                                </Table.Header>
+                                <Table.Body>
+                                  {project.scale.items.slice(0, 10).map((item) => (
+                                    <Table.Row key={item.itemId}>
+                                      <Table.Cell>
+                                        <Text size='2' weight='medium'>
+                                          {item.itemId}
+                                        </Text>
+                                      </Table.Cell>
+                                      <Table.Cell>
+                                        <Text size='2'>{item.itemText}</Text>
+                                      </Table.Cell>
+                                      <Table.Cell>
+                                        <Text size='2' color='gray'>
+                                          {item.concept || '-'}
+                                        </Text>
+                                      </Table.Cell>
+                                    </Table.Row>
+                                  ))}
+                                </Table.Body>
+                              </Table.Root>
+                              {project.scale.items.length > 10 && (
+                                <Box
+                                  p='3'
+                                  style={{ backgroundColor: 'var(--gray-2)', textAlign: 'center' }}
+                                >
+                                  <Text size='2' color='gray'>
+                                    Showing 10 of {project.scale.items.length} items
+                                  </Text>
+                                </Box>
+                              )}
+                            </Card>
+                          </>
+                        ) : (
+                          <EmptyContent
+                            title='No questions found'
+                            description='The uploaded scale has no items.'
+                            variant='ghost'
+                            size='small'
+                          />
+                        )}
+                      </Flex>
+                    ) : (
+                      <EmptyContent
+                        state='warning'
+                        title='No preview available'
+                        description='Upload a valid JSON to see the preview.'
+                        variant='ghost'
+                        size='small'
+                      />
+                    )}
+                  </CardContent>
+                </Card>
               </Card>
-            </Card>
-          )}
-        </Flex>
-      </Flex>
-    </CardContent>
+            )}
+          </Flex>
+        </>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -910,49 +930,46 @@ function DemographicsTab({
   };
 
   return (
-    <CardContent>
-      <Flex direction='column' gap='4'>
-        <Flex direction='column' gap='2'>
-          <Text size='4' weight='bold'>
-            Participant Demographics Configuration
-          </Text>
-          <Text size='2' color='gray'>
-            Use the form builder below to create and edit demographic fields for participants. Changes
-            are saved automatically.
-          </Text>
+    <Card isPanel>
+      <CardHeader
+        cardTitle='Participant Demographics Configuration'
+        description=' Use the form builder below to create and edit demographic fields for participants. Changes
+            are saved automatically.'
+      />
+      <CardContent>
+        <Flex direction='column' gap='4'>
+          <DemographicsBuilder
+            value={project.customDemographicFields || []}
+            onChange={handleDemographicsChange}
+            height='600px'
+          />
+
+          {project.customDemographicFields && project.customDemographicFields.length > 0 && (
+            <Box
+              p='3'
+              style={{
+                backgroundColor: 'var(--green-2)',
+                border: '1px solid var(--green-6)',
+                borderRadius: '8px',
+              }}
+            >
+              <Text size='2' style={{ color: 'var(--green-11)' }}>
+                <strong>{project.customDemographicFields.length}</strong> demographic field(s)
+                configured
+              </Text>
+            </Box>
+          )}
         </Flex>
-
-        <DemographicsBuilder
-          value={project.customDemographicFields || []}
-          onChange={handleDemographicsChange}
-          height='600px'
-        />
-
-        {project.customDemographicFields && project.customDemographicFields.length > 0 && (
-          <Box
-            p='3'
-            style={{
-              backgroundColor: 'var(--green-2)',
-              border: '1px solid var(--green-6)',
-              borderRadius: '8px',
-            }}
-          >
-            <Text size='2' style={{ color: 'var(--green-11)' }}>
-              <strong>{project.customDemographicFields.length}</strong> demographic field(s)
-              configured
-            </Text>
-          </Box>
-        )}
-      </Flex>
-    </CardContent>
+      </CardContent>
+    </Card>
   );
 }
 
 // Guide Tab Component
 function GuideTab({ projectId }: { projectId: string }) {
   return (
-    <CardContent>
+    <>
       <InterviewGuideDesigner projectId={projectId} height='600px' />
-    </CardContent>
+    </>
   );
 }

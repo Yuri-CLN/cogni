@@ -6,7 +6,7 @@ import defaultSurvey from '@/data/default-survey.json';
 import defaultTheme from '@/data/default-survey-theme.json';
 import { useProjectGuides, useCreateGuide } from '@/services/queriesFn/cogdebriefGuidesFn';
 import { toast } from '@/hooks/use-toast';
-import { Button, Flex, Text } from '@/components/ui';
+import { Button, Card, CardContent, CardHeader, EmptyContent, Flex, Text } from '@/components/ui';
 
 // Keep SurveyJS CSS local to this feature (project-specific)
 import 'survey-core/survey-core.min.css';
@@ -108,82 +108,71 @@ export default function InterviewGuideDesigner({
 
   if (error) {
     return (
-      <div
-        style={{
-          border: '1px solid var(--error-6)',
-          borderRadius: '8px',
-          padding: '2rem',
-          backgroundColor: 'var(--error-2)',
-          height,
-        }}
-      >
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            height: '100%',
-          }}
-        >
-          <p style={{ color: 'var(--error-11)', fontWeight: 500, marginBottom: '0.5rem' }}>
-            Error loading SurveyJS Creator
-          </p>
-          <p style={{ fontSize: '0.875rem', color: 'var(--error-11)' }}>{error}</p>
-        </div>
-      </div>
+      <Card isPanel>
+        <CardContent style={{ height, minHeight: height }}>
+          <EmptyContent
+            state="error"
+            title="Error loading SurveyJS Creator"
+            description={error}
+          />
+        </CardContent>
+      </Card>
     );
   }
 
   if (!isInitialized || !creatorRef.current) {
     return (
-      <div
-        style={{
-          border: '1px solid var(--gray-6)',
-          borderRadius: '8px',
-          padding: '2rem',
-          backgroundColor: 'var(--gray-2)',
-          height,
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
-          <div style={{ textAlign: 'center' }}>
-            <p style={{ color: 'var(--gray-11)', marginBottom: '0.5rem' }}>Loading SurveyJS Creator...</p>
-            <div style={{ fontSize: '0.75rem', color: 'var(--gray-9)' }}>Please wait</div>
-          </div>
-        </div>
-      </div>
+      <Card isPanel>
+        <CardContent style={{ height, minHeight: height }}>
+          <EmptyContent
+            state="default"
+            title="Loading SurveyJS Creator..."
+            description="Please wait"
+          />
+        </CardContent>
+      </Card>
     );
   }
 
   return (
-    <Flex direction='column' gap='3'>
-      <Flex justify='between' align='center'>
-        <Text size='4' weight='bold'>
-          Interview Guide Designer
-        </Text>
-        <Flex gap='2'>
-          <Button variant='outlined' onClick={() => {}}>
-            Preview
-          </Button>
-          <Button onClick={handleSave} disabled={createGuideMutation.isPending}>
-            Save
-          </Button>
-        </Flex>
-      </Flex>
+    <Card isPanel disablePadding variant='contained' color='secondary'>
+      <CardHeader
+        divider
+        size='small'
+        cardTitle='Interview Guide Designer'
+        endSlot={
+          <Flex gap='2'>
+            <Button variant='outlined' onClick={() => {}}>
+              Preview
+            </Button>
+            <Button
+              variant='contained'
+              color='secondary'
+              onClick={handleSave}
+              disabled={createGuideMutation.isPending}
+            >
+              Save
+            </Button>
+          </Flex>
+        }
+      />
 
-      <div
+      <CardContent
         style={{
-          border: '1px solid var(--gray-6)',
-          borderRadius: '8px',
-          overflow: 'hidden',
-          backgroundColor: 'var(--color-panel)',
+          '--card-padding': '0',
+          padding: 0,
+          paddingTop: '0 !important',
+
+          // border: '1px solid var(--gray-6)',
+          // borderRadius: '8px',
+          // overflow: 'hidden',
+          // backgroundColor: 'var(--color-panel)',
           height,
           minHeight: height,
         }}
       >
         <SurveyCreatorComponent creator={creatorRef.current} />
-      </div>
-    </Flex>
+      </CardContent>
+    </Card>
   );
 }

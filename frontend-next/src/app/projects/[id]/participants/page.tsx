@@ -20,6 +20,8 @@ import {
   AlertDialogDescription,
   AlertDialogCancel,
   AlertDialogAction,
+  Loader,
+  CardHeader,
 } from '@/components/ui';
 import { NewDataGrid } from '@/components/ui/NewDataGrid';
 import { useProject } from '@/services/queriesFn/cogdebriefProjectsFn';
@@ -35,17 +37,16 @@ import { ParticipantModal } from './_components/ParticipantModal';
 import { ParticipantCard } from './_components/ParticipantCard';
 import { ParticipantsDataGrid } from './_components/ParticipantsDataGrid';
 import { useViewMode } from '@/utils/useViewMode';
+import Loading from '@/app/loading';
 
 type ProjectSection = 'overview' | 'setup' | 'participants';
 
 function useProjectSection(): ProjectSection {
   const pathname = usePathname();
   const sections: ProjectSection[] = ['overview', 'setup', 'participants'];
-  
-  const currentSection = sections.find(section => 
-    pathname.includes(`/${section}`)
-  ) || 'overview';
-  
+
+  const currentSection = sections.find((section) => pathname.includes(`/${section}`)) || 'overview';
+
   return currentSection;
 }
 
@@ -122,34 +123,43 @@ export default function ParticipantsPage() {
     }
   }, [deleteParticipantMutation, projectId, deletingParticipant]);
 
-  const handleStatusChange = useCallback(async (participantId: string, newStatus: string) => {
-    try {
+  const handleStatusChange = useCallback(
+    async (participantId: string, newStatus: string) => {
+      try {
+        await updateParticipantMutation.mutateAsync({
+          projectId,
+          participantId,
+          data: { status: newStatus as Participant['status'] },
+        });
+        toast.success('Status updated');
+      } catch (error) {
+        toast.error('Failed to update status');
+        console.error('Status update error:', error);
+      }
+    },
+    [updateParticipantMutation, projectId],
+  );
+
+  const handleCreate = useCallback(
+    async (data: { demographics: Record<string, unknown>; status: string }) => {
+      await createParticipantMutation.mutateAsync({
+        projectId,
+        data,
+      });
+    },
+    [createParticipantMutation, projectId],
+  );
+
+  const handleUpdate = useCallback(
+    async (participantId: string, data: { demographics: Record<string, unknown> }) => {
       await updateParticipantMutation.mutateAsync({
         projectId,
         participantId,
-        data: { status: newStatus as Participant['status'] },
+        data,
       });
-      toast.success('Status updated');
-    } catch (error) {
-      toast.error('Failed to update status');
-      console.error('Status update error:', error);
-    }
-  }, [updateParticipantMutation, projectId]);
-
-  const handleCreate = useCallback(async (data: { demographics: Record<string, unknown>; status: string }) => {
-    await createParticipantMutation.mutateAsync({
-      projectId,
-      data,
-    });
-  }, [createParticipantMutation, projectId]);
-
-  const handleUpdate = useCallback(async (participantId: string, data: { demographics: Record<string, unknown> }) => {
-    await updateParticipantMutation.mutateAsync({
-      projectId,
-      participantId,
-      data,
-    });
-  }, [updateParticipantMutation, projectId]);
+    },
+    [updateParticipantMutation, projectId],
+  );
 
   const buildSurveyJson = () => {
     // Use the demographics survey from the project's customDemographicFields
@@ -186,67 +196,86 @@ export default function ParticipantsPage() {
       style={{ overflowX: 'hidden', width: '100%', maxWidth: '100vw', flex: 1 }}
       className='project-participants__page'
     >
-      <Card isPanel size='small' disablePadding className='project-participants__card' style={{ flex: 1 }}>
-        <ProjectHeader 
-          project={project} 
+      <Card
+        isPanel
+        size='small'
+        disablePadding
+        className='project-participants__card'
+        style={{ flex: 1 }}
+      >
+        <ProjectHeader
+          project={project}
           onBack={handleBack}
           currentSection={currentSection}
           onSectionChange={handleSectionChange}
         />
-        <Flex direction='column' gap='4' p='4'>
-          <Flex justify='between' align='center' className='project-participants__header'>
-            <Text size='large' weight='bold'>
-              Participants
-            </Text>
-            <Flex align='center' gap='3'>
-              <SegmentedControl
-                items={[
-                  { value: 'table', label: 'Table', icon: <IconTable size={16} /> },
-                  { value: 'cards', label: 'Cards', icon: <IconLayoutGrid size={16} /> },
-                ]}
-                value={viewMode}
-                onValueChange={(value) => handleViewModeChange(value as 'table' | 'cards')}
-                size='medium'
-              />
-              <Button onClick={handleCreateClick} startIcon={<IconPlus size={16} />}>
-                Add Participant
-              </Button>
-            </Flex>
-          </Flex>
-
-          {/* Participants List */}
-          {participantsLoading ? (
-            <Card>
-              <CardContent>
-                <Text color='gray'>Loading participants...</Text>
-              </CardContent>
-            </Card>
-          ) : participants.length === 0 ? (
-            <Card>
-              <CardContent>
+        <>
+          <CardHeader
+            cardTitle='Participants'
+            endSlot={
+              <Flex align='center' gap='3'>
+                <SegmentedControl
+                  items={[
+                    { value: 'table', label: 'Table', icon: <IconTable /> },
+                    { value: 'cards', label: 'Cards', icon: <IconLayoutGrid /> },
+                  ]}
+                  value={viewMode}
+                  onValueChange={(value) => handleViewModeChange(value as 'table' | 'cards')}
+                  size='medium'
+                />
+                <Button
+                  size='small'
+                  onClick={handleCreateClick}
+                  startIcon={<IconPlus />}
+                  variant='contained'
+                  color='secondary'
+                >
+                  Add Participant
+                </Button>
+              </Flex>
+            }
+          />
+          <CardContent>
+            {/* Participants List */}
+            {participantsLoading ? (
+              <Card style={{ flex: 1 }}>
+                <EmptyContent
+                  icon={<Loader />}
+                  withIconBox
+                  size='medium'
+                  title='Loading participants...'
+                />
+              </Card>
+            ) : participants.length === 0 ? (
+              <Card>
                 <EmptyContent
                   title='No participants yet'
                   description='Add your first participant to get started.'
                   icon={<IconPlus />}
                   actions={
-                    <Button onClick={handleCreateClick} startIcon={<IconPlus size={16} />}>
+                    <Button
+                      onClick={handleCreateClick}
+                      startIcon={<IconPlus />}
+                      variant='contained'
+                      color='secondary'
+                    >
                       Add First Participant
                     </Button>
                   }
                 />
-              </CardContent>
-            </Card>
-          ) : (
-            <ParticipantsDataGrid
-              participants={participants}
-              loading={participantsLoading}
-              onStatusChange={handleStatusChange}
-              onEdit={handleEdit}
-              onDelete={handleDeleteClick}
-              viewMode={viewMode}
-            />
-          )}
-        </Flex>
+              </Card>
+            ) : (
+              <ParticipantsDataGrid
+                participants={participants}
+                loading={participantsLoading}
+                onStatusChange={handleStatusChange}
+                onEdit={handleEdit}
+                onDelete={handleDeleteClick}
+                viewMode={viewMode}
+              />
+            )}
+          </CardContent>
+        </>
       </Card>
 
       {/* Participant Modal */}
@@ -264,11 +293,15 @@ export default function ParticipantsPage() {
       />
 
       {/* Delete Confirmation Dialog */}
-      <AlertDialogRoot open={!!deletingParticipant} onOpenChange={(open) => !open && setDeletingParticipant(null)}>
+      <AlertDialogRoot
+        open={!!deletingParticipant}
+        onOpenChange={(open) => !open && setDeletingParticipant(null)}
+      >
         <AlertDialogContent>
           <AlertDialogTitle>Delete participant</AlertDialogTitle>
           <AlertDialogDescription>
-            This action cannot be undone. Participant <strong>{deletingParticipant?.codedId}</strong> will be permanently removed.
+            This action cannot be undone. Participant{' '}
+            <strong>{deletingParticipant?.codedId}</strong> will be permanently removed.
           </AlertDialogDescription>
           <Flex justify='end' gap='3' mt='4'>
             <AlertDialogCancel asChild>

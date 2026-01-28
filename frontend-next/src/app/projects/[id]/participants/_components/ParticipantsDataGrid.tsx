@@ -144,13 +144,13 @@ export function ParticipantsDataGrid({
         accessorKey: 'createdAt',
         header: 'Created',
         enableSorting: true,
-        accessorFn: (row) => new Date(row.createdAt).toISOString(),
+        accessorFn: (row) => new Date(row.createdAt),
         meta: {
           cell: {
-            variant: 'date',
-            size: 'small',
+            variant: 'datetime',
+            size: '2xsmall',
           },
-          size: 150,
+          size: 'auto',
         },
       },
       {
@@ -166,7 +166,7 @@ export function ParticipantsDataGrid({
             render: (row: Participant) => (
               <Flex justify='center'>
                 <IconButton variant='ghost' size='small' onClick={() => onEdit(row.id)} aria-label='Edit participant'>
-                  <IconEdit size={16} />
+                  <IconEdit />
                 </IconButton>
               </Flex>
             ),
@@ -179,15 +179,15 @@ export function ParticipantsDataGrid({
         header: '',
         enableSorting: false,
         meta: {
-          systemColumn: true,
+          // systemColumn: true,
           header: {
             hideHeader: true,
           },
           cell: {
             render: (row: Participant) => (
               <Flex justify='center'>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
+                <DropdownMenu >
+                  <DropdownMenuTrigger>
                     <IconButton variant='ghost' size='small' aria-label='Open participant actions'>
                       <IconDots size={16} />
                     </IconButton>
@@ -205,7 +205,7 @@ export function ParticipantsDataGrid({
               </Flex>
             ),
           },
-          size: 70,
+          size:'auto',
         },
       },
     ];

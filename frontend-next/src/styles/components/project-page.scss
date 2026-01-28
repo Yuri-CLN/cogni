@@ -629,3 +629,42 @@
     }
   }
 }
+
+// ============================================================================
+// Project Setup page
+// ============================================================================
+.project-setup {
+  &__page {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  &__tabs-header {
+    flex-shrink: 0;
+    margin-bottom: 0;
+  }
+
+  &__tabs-list {
+    // Additional styles if needed
+  }
+
+  &__tab-content {
+    flex: 1;
+  }
+
+  &__scale-preview-card {
+    margin-top: var(--space-4);
+  }
+
+  &__scale-table {
+    margin-top: var(--space-4);
+  }
+}
