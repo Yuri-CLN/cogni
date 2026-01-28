@@ -1,0 +1,183 @@
+---
+description: Principles for migrating MVP functionality to production-ready project
+alwaysApply: true
+---
+
+# Migration Principles
+
+## Project Structure
+
+- **MVP**: Located in `/frontend` (Vite-based)
+- **Production Project**: Located in `/frontend-next` (Next.js-based, copied from reference project)
+- **Reference Project**: Contains blocked routes but code remains as examples
+
+## Core Migration Rules
+
+### 1. Preserve MVP Functionality
+
+- **CRITICAL**: Never lose any functionality from the MVP during migration
+- When migrating features, ensure all MVP capabilities are preserved
+- If unsure about feature parity, check MVP implementation first
+
+### 2. Design System Components
+
+- **Always use components from `@/components/ui`** - these are wrappers around Radix UI with proper types and custom props
+- **NEVER import directly from `@radix-ui/themes`** or any Radix package
+- All UI components must be imported from `@/components/ui` barrel export
+- Components have proper TypeScript types, so type checking should work correctly
+
+### 3. Styling Approach
+
+- **Use BEM classes** for all components - add semantic class names following BEM methodology
+- **Do NOT write custom styles** - only add styles when absolutely necessary
+- Styles are managed in SCSS files (`/frontend-next/src/styles/`)
+- BEM classes serve as fallback hooks for styling from SCSS files
+- Design system is based on Radix UI theme
+- Keep component styles minimal - rely on design system defaults
+
+### 4. No Tailwind CSS
+
+- **Remove all Tailwind references** - we do not use and will not use Tailwind
+- If you find Tailwind classes or imports, remove them
+- Use design system components and SCSS for styling instead
+
+### 5. Empty States and Errors
+
+- **Always use `EmptyContent` component** for empty states and error states
+- Import from `@/components/ui`: `import { EmptyContent } from '@/components/ui'`
+- Do not create custom empty state components
+- `EmptyContent` supports different states: `'default' | 'error' | 'warning' | 'info' | 'success'`
+
+### 6. Component-Specific Patterns
+
+#### Buttons
+- Use `startIcon` and `endIcon` props for icons in buttons (not children)
+- Example:
+  ```tsx
+  <Button startIcon={<IconPlus />} endIcon={<IconArrowRight />}>
+    Action
+  </Button>
+  ```
+
+#### Form Inputs
+- Use `required` prop for required inputs (not HTML `required` attribute directly)
+- Labels also support `required` prop
+- Example:
+  ```tsx
+  <TextField label="Name" required />
+  <Label required>Email</Label>
+  ```
+
+#### Text Component Sizes
+- **CRITICAL**: Text component uses semantic size names, NOT numeric values
+- Valid sizes: `'3xsmall' | '2xsmall' | 'xsmall' | 'small' | 'medium' | 'default' | 'large' | 'xlarge' | '2xlarge' | '3xlarge' | 'lead' | 'tagline' | 'subtitle' | 'caption' | 'label' | 'inherit'`
+- Default size is `'default'`
+- **NEVER use numeric values** like `size='1'`, `size='2'`, `size='3'` - these are invalid
+- Examples:
+  ```tsx
+  // ❌ BAD
+  <Text size='1'>Small text</Text>
+  <Text size='2'>Medium text</Text>
+  <Text size='3'>Large text</Text>
+
+  // ✅ GOOD
+  <Text size='xsmall'>Small text</Text>
+  <Text size='small'>Medium text</Text>
+  <Text size='medium'>Large text</Text>
+  <Text size='large'>Large text</Text>
+  ```
+
+#### Language Selection
+- **Use `LanguageSelect`** for single language selection
+- **Use `LanguageMultiSelect`** for multiple language selection
+- Import from `@/components/ui`: `import { LanguageSelect, LanguageMultiSelect } from '@/components/ui'`
+- These components automatically handle locale data from AppDataContext
+
+### 7. Reference Project Usage
+
+- Reference project (`/frontend-next/src/_reference/`) contains examples of similar functionality
+- When migrating, check reference project for patterns and similar implementations
+- User will indicate what can be reused or adapted from reference project
+- Reference project routes are blocked but code remains for learning
+
+## Migration Checklist
+
+When migrating a feature from MVP:
+
+- [ ] All MVP functionality preserved
+- [ ] Using components from `@/components/ui` only
+- [ ] No direct Radix imports
+- [ ] BEM classes added to components
+- [ ] No custom styles (unless absolutely necessary)
+- [ ] No Tailwind references
+- [ ] Empty states use `EmptyContent`
+- [ ] Icons in buttons use `startIcon`/`endIcon` props
+- [ ] Required inputs use `required` prop
+- [ ] Text component uses semantic sizes (not numeric values)
+- [ ] Language selection uses `LanguageSelect`/`LanguageMultiSelect`
+- [ ] Checked reference project for similar patterns
+
+## Examples
+
+### ❌ BAD
+```tsx
+import { Button } from '@radix-ui/themes';
+import { EmptyState } from './EmptyState';
+
+<Button>
+  <IconPlus />
+  Add Item
+</Button>
+
+<EmptyState message="No items" />
+```
+
+### ✅ GOOD
+```tsx
+import { Button, EmptyContent } from '@/components/ui';
+import { IconPlus } from '@tabler/icons-react';
+
+<Button startIcon={<IconPlus />}>
+  Add Item
+</Button>
+
+<EmptyContent
+  title="No items"
+  description="Create your first item to get started"
+  state="default"
+/>
+```
+
+### ❌ BAD
+```tsx
+import { TextField } from '@radix-ui/themes';
+
+<TextField label="Name" required />
+```
+
+### ✅ GOOD
+```tsx
+import { TextField } from '@/components/ui';
+
+<TextField label="Name" required />
+```
+
+### ❌ BAD - Text Component Sizes
+```tsx
+import { Text } from '@/components/ui';
+
+<Text size='1'>Small text</Text>
+<Text size='2'>Medium text</Text>
+<Text size='3'>Large text</Text>
+```
+
+### ✅ GOOD - Text Component Sizes
+```tsx
+import { Text } from '@/components/ui';
+
+<Text size='xsmall'>Small text</Text>
+<Text size='small'>Medium text</Text>
+<Text size='medium'>Default text</Text>
+<Text size='large'>Large text</Text>
+<Text size='xlarge'>Extra large text</Text>
+```
