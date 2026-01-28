@@ -24,7 +24,7 @@ export default function ProjectsPage() {
       <CardHeader
         divider
         size='large'
-        cardTitle='Projects'
+        cardTitle='Cognitive Debriefs'
         description='Manage your cognitive debriefing projects'
         endSlot={
           <Flex direction='column' gap='3' style={{ width: '100%' }}>
@@ -45,7 +45,7 @@ export default function ProjectsPage() {
                 asLink='next'
                 href={ROUTES.CREATE_PROJECT}
               >
-                New project
+                New Cognitive Debrief
               </Button>
             </Flex>
           </Flex>

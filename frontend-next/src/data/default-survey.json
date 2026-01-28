@@ -9,7 +9,7 @@
       "elements": [
         {
           "type": "radiogroup",
-          "name": "question1",
+          "name": "participant_gender",
           "title": "Gender",
           "choices": [
             "Male",
@@ -21,7 +21,7 @@
         },
         {
           "type": "text",
-          "name": "question2",
+          "name": "participant_age",
           "title": "Age (years)",
           "inputType": "number",
           "min": 0,
@@ -29,7 +29,7 @@
         },
         {
           "type": "text",
-          "name": "question3",
+          "name": "participant_profession",
           "title": "Profession"
         }
       ]

@@ -176,4 +176,238 @@
   .sd-item--checked .sd-item__decorator {
     background: var(--secondary-darkest);
   }
+
+  .svc-creator__banner {
+    display: none !important;
+  }
+
+  /* Cliniphai theme: Ensure white background for creator interface */
+  .svc-creator {
+    background-color: #ffffff !important;
+    --sjs-general-backcolor: #ffffff !important;
+    --sjs-general-backcolor-dark: #ffffff !important;
+    --sjs-general-backcolor-dim: #ffffff !important;
+    --sjs-general-backcolor-dim-light: #ffffff !important;
+    --sjs-general-backcolor-dim-dark: #ffffff !important;
+    --sjs-editorpanel-backcolor: #ffffff !important;
+    --sjs-editorpanel-hovercolor: #ffffff !important;
+    --sjs-question-background: #ffffff !important;
+    --sjs-questionpanel-backcolor: #ffffff !important;
+    --sjs-page-backcolor: #ffffff !important;
+    --sjs-page-selected-backcolor: #ffffff !important;
+    --sjs-page-hover-backcolor: #f8f8f8 !important;
+  }
+
+  /* Override selected page background in creator - remove green/teal */
+  .svc-page-tab.svc-page-tab--selected,
+  .svc-page-tab.svc-page-tab--active,
+  .svc-page-tab[aria-selected='true'],
+  .svc-page-tab[data-selected='true'] {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    border-color: #2563eb !important;
+  }
+
+  /* Override any green/teal backgrounds in page tabs */
+  .svc-page-tab {
+    background-color: #ffffff !important;
+    
+    &:hover {
+      background-color: #f8f8f8 !important;
+    }
+  }
+
+  /* Override page list item backgrounds */
+  .svc-page-list-item,
+  .svc-page-list-item--selected,
+  .svc-page-list-item--active {
+    background-color: #ffffff !important;
+    
+    &:hover {
+      background-color: #f8f8f8 !important;
+    }
+  }
+
+  /* Override any element with green/teal background color in creator */
+  .svc-creator * {
+    &[style*='rgb(25, 179, 148)'],
+    &[style*='rgba(25, 179, 148)'],
+    &[style*='#19b394'],
+    &[style*='#19B394'],
+    &[style*='rgb(230, 255, 250)'],
+    &[style*='rgba(230, 255, 250)'],
+    &[style*='#e6fffa'],
+    &[style*='#E6FFFA'] {
+      background-color: #ffffff !important;
+      background: #ffffff !important;
+    }
+  }
+
+  /* More aggressive override for any light green/teal backgrounds */
+  .svc-creator *[style*='background'] {
+    &[style*='rgb(25, 179, 148)'],
+    &[style*='rgba(25, 179, 148)'],
+    &[style*='#19b394'],
+    &[style*='#19B394'],
+    &[style*='rgb(230, 255, 250)'],
+    &[style*='rgba(230, 255, 250)'],
+    &[style*='#e6fffa'],
+    &[style*='#E6FFFA'],
+    &[style*='rgb(236, 253, 245)'],
+    &[style*='rgba(236, 253, 245)'],
+    &[style*='#ecfdf5'],
+    &[style*='#ECFDF5'] {
+      background-color: #ffffff !important;
+      background: #ffffff !important;
+    }
+  }
+
+  .svc-creator__container {
+    background-color: #ffffff !important;
+  }
+
+  .svc-creator__content {
+    background-color: #ffffff !important;
+  }
+
+  /* Ensure survey preview also has white background */
+  .sv-root-modern,
+  .sd-root-modern {
+    background-color: #ffffff !important;
+    --sjs-general-backcolor: #ffffff !important;
+    --sjs-general-backcolor-dark: #ffffff !important;
+    --sjs-general-backcolor-dim: #ffffff !important;
+    --sjs-general-backcolor-dim-light: #ffffff !important;
+    --sjs-general-backcolor-dim-dark: #ffffff !important;
+  }
+
+  /* Override page surface/content background - target the actual page content area */
+  .sd-page,
+  .sv-page,
+  .sd-container-modern,
+  .sv-container-modern,
+  .sd-page__content,
+  .sv-page__content,
+  .sd-page-content,
+  .sv-page-content,
+  .svc-page-content,
+  .svc-page__content {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+  }
+
+  /* Target page containers and surfaces */
+  .sd-container-modern__page,
+  .sv-container-modern__page,
+  .sd-page-container,
+  .sv-page-container {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+  }
+
+  /* Override any element with light green background in page area */
+  .svc-creator .sd-page,
+  .svc-creator .sv-page,
+  .svc-creator .sd-container-modern,
+  .svc-creator .sv-container-modern {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+    
+    &[style*='rgb(25, 179, 148)'],
+    &[style*='rgba(25, 179, 148)'],
+    &[style*='#19b394'],
+    &[style*='#19B394'],
+    &[style*='background'],
+    &[style*='background-color'] {
+      background-color: #ffffff !important;
+      background: #ffffff !important;
+    }
+  }
+
+  /* Target any nested elements within pages that might have green background */
+  .svc-creator .sd-page *,
+  .svc-creator .sv-page *,
+  .svc-creator .sd-container-modern *,
+  .svc-creator .sv-container-modern * {
+    &[style*='rgb(25, 179, 148)'],
+    &[style*='rgba(25, 179, 148)'],
+    &[style*='#19b394'],
+    &[style*='#19B394'] {
+      background-color: #ffffff !important;
+      background: #ffffff !important;
+    }
+  }
+
+  /* Override CSS variables that might control page background */
+  .svc-creator {
+    --sjs-page-backcolor: #ffffff !important;
+    --sjs-page-selected-backcolor: #ffffff !important;
+    --sjs-page-hover-backcolor: #f8f8f8 !important;
+    --sjs-general-backcolor-dim: #ffffff !important;
+    --sjs-general-backcolor-dim-light: #ffffff !important;
+    --sjs-general-backcolor-dim-dark: #ffffff !important;
+  }
+
+  /* Style options in a highlighted box below the label in Property Grid */
+  .svc-creator {
+    /* Target the property grid choices editor */
+    .svc-property-editor {
+      /* Find the choices editor container - it's typically after the label */
+      .svc-property-editor__content {
+        /* Target the choices list/table editor */
+        .svc-array-editor,
+        .svc-array-editor__content,
+        .svc-array-editor__table,
+        .svc-array-editor__table-content {
+          margin-top: var(--space-3) !important;
+          padding: var(--space-3) !important;
+          background-color: var(--accent-2, #f0f9ff) !important;
+          border: 1px solid var(--accent-6, #7dd3fc) !important;
+          border-radius: var(--radius-3, 8px) !important;
+          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+        }
+      }
+    }
+
+    /* More specific targeting for choices property editor */
+    .svc-property-editor[data-name="choices"],
+    .svc-property-editor[data-name="choices"] .svc-property-editor__content,
+    .svc-property-editor[data-name="choices"] .svc-array-editor,
+    .svc-property-editor[data-name="choices"] .svc-array-editor__table {
+      margin-top: var(--space-3) !important;
+      padding: var(--space-3) !important;
+      background-color: var(--accent-2, #f0f9ff) !important;
+      border: 1px solid var(--accent-6, #7dd3fc) !important;
+      border-radius: var(--radius-3, 8px) !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+    }
+
+    /* Target the property editor label to ensure spacing */
+    .svc-property-editor[data-name="choices"] .svc-property-editor__title {
+      margin-bottom: var(--space-2) !important;
+      display: block !important;
+    }
+
+    /* Style the choices table rows */
+    .svc-property-editor[data-name="choices"] .svc-array-editor__item {
+      background-color: transparent !important;
+      
+      &:hover {
+        background-color: var(--accent-3, #e0f2fe) !important;
+        border-radius: var(--radius-2, 4px) !important;
+      }
+    }
+
+    /* Alternative: Target by property editor class that contains choices */
+    .svc-property-editor:has(.svc-array-editor) {
+      .svc-property-editor__content {
+        margin-top: var(--space-3) !important;
+        padding: var(--space-3) !important;
+        background-color: var(--accent-2, #f0f9ff) !important;
+        border: 1px solid var(--accent-6, #7dd3fc) !important;
+        border-radius: var(--radius-3, 8px) !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05) !important;
+      }
+    }
+  }
 }

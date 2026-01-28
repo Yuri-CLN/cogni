@@ -34,22 +34,17 @@ import { FileDropzone } from '@/components/Shared/FileDropzone';
 import { validateScaleJson, transformScaleJson } from '@/lib/validators';
 import { useDocuments, useUploadDocument } from '@/services/queriesFn/cogdebriefDocumentsFn';
 import { IconDownload, IconRefresh, IconTrash } from '@tabler/icons-react';
-import DemographicsBuilder from '@/components/survey/DemographicsBuilder';
-import InterviewGuideDesigner from '@/components/survey/InterviewGuideDesigner';
-import type { DemographicField } from '@/types/projects';
 import { ProjectHeader } from '../_components/ProjectHeader';
 import sampleScale from '@/data/sample-scale-medication-adherence.json';
 import { useRef } from 'react';
 
-type Tab = 'edit' | 'scale' | 'documents' | 'demographics' | 'guide';
+type Tab = 'edit' | 'scale' | 'documents';
 type ProjectSection = 'overview' | 'setup' | 'participants';
 
 const TAB_MAP: Record<string, Tab> = {
   edit: 'edit',
   scale: 'scale',
   documents: 'documents',
-  demographics: 'demographics',
-  guide: 'guide',
 };
 
 function useProjectSection(): ProjectSection {
@@ -161,8 +156,6 @@ export default function ProjectSetupPage() {
             <Tabs.Trigger value='edit'>Edit</Tabs.Trigger>
             <Tabs.Trigger value='scale'>Scale</Tabs.Trigger>
             <Tabs.Trigger value='documents'>Documents</Tabs.Trigger>
-            <Tabs.Trigger value='demographics'>Demographics</Tabs.Trigger>
-            <Tabs.Trigger value='guide'>Interview Guide</Tabs.Trigger>
             </Tabs.List>
           </CardHeader>
 
@@ -176,14 +169,6 @@ export default function ProjectSetupPage() {
 
             <Tabs.Content value='documents' className='project-setup__tab-content'>
               <DocumentsTab projectId={projectId} />
-            </Tabs.Content>
-
-            <Tabs.Content value='demographics' className='project-setup__tab-content'>
-              <DemographicsTab project={project} onUpdate={updateProjectMutation} />
-            </Tabs.Content>
-
-            <Tabs.Content value='guide' className='project-setup__tab-content'>
-              <GuideTab projectId={projectId} />
             </Tabs.Content>
           </Tabs.Root>
       </Card>
@@ -886,73 +871,3 @@ function DocumentsTab({ projectId }: { projectId: string }) {
   );
 }
 
-// Demographics Tab Component
-function DemographicsTab({
-  project,
-  onUpdate,
-}: {
-  project: Project;
-  onUpdate: ReturnType<typeof useUpdateProject>;
-}) {
-  const handleDemographicsChange = async (fields: DemographicField[]) => {
-    try {
-      await onUpdate.mutateAsync({
-        projectId: project.id,
-        data: {
-          customDemographicFields: fields,
-          demographicTemplate: 'custom',
-        },
-      });
-      toast.success('Demographics updated', { duration: 2000 });
-    } catch (error) {
-      toast.error('Failed to update demographics');
-    }
-  };
-
-  return (
-    <CardContent>
-      <Flex direction='column' gap='4'>
-        <Flex direction='column' gap='2'>
-          <Text size='4' weight='bold'>
-            Participant Demographics Configuration
-          </Text>
-          <Text size='2' color='gray'>
-            Use the form builder below to create and edit demographic fields for participants. Changes
-            are saved automatically.
-          </Text>
-        </Flex>
-
-        <DemographicsBuilder
-          value={project.customDemographicFields || []}
-          onChange={handleDemographicsChange}
-          height='600px'
-        />
-
-        {project.customDemographicFields && project.customDemographicFields.length > 0 && (
-          <Box
-            p='3'
-            style={{
-              backgroundColor: 'var(--green-2)',
-              border: '1px solid var(--green-6)',
-              borderRadius: '8px',
-            }}
-          >
-            <Text size='2' style={{ color: 'var(--green-11)' }}>
-              <strong>{project.customDemographicFields.length}</strong> demographic field(s)
-              configured
-            </Text>
-          </Box>
-        )}
-      </Flex>
-    </CardContent>
-  );
-}
-
-// Guide Tab Component
-function GuideTab({ projectId }: { projectId: string }) {
-  return (
-    <CardContent>
-      <InterviewGuideDesigner projectId={projectId} height='600px' />
-    </CardContent>
-  );
-}

@@ -1,20 +1,35 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { ArrowLeft, FileText, Users, ClipboardList, Download } from 'lucide-react'
+import { ArrowLeft, FileText, Users, ClipboardList, Download, MessageSquare } from 'lucide-react'
 import { useProjects } from '@/contexts/ProjectContext'
 import { useParticipants } from '@/hooks/useParticipants'
+import { useInterviews } from '@/hooks/useInterviews'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { StatusBadge } from '@/components/shared/StatusBadge'
 import { formatDate } from '@/lib/utils'
+import { getStoredData, STORAGE_KEYS } from '@/lib/storage'
+import { InterviewGuide } from '@/types'
 
 export default function ProjectDetailPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
   const { projects, setCurrentProject } = useProjects()
   const { participants } = useParticipants(id || '')
+  const { interviews } = useInterviews(id || '')
   
   const project = projects.find(p => p.id === id)
+  
+  // Check if interview guide exists
+  const interviewGuide = useMemo(() => {
+    if (!id) return null
+    const guides = getStoredData<InterviewGuide[]>(STORAGE_KEYS.GUIDES, [])
+    return guides.find(g => g.projectId === id && g.isActive) || null
+  }, [id])
+  
+  // Calculate interview stats
+  const completedInterviews = interviews.filter(i => i.status === 'completed').length
+  const totalInterviews = interviews.length
   
   useEffect(() => {
     if (id) {
@@ -28,7 +43,7 @@ export default function ProjectDetailPage() {
       <div className="text-center py-12">
         <p className="text-gray-500 mb-4">Project not found</p>
         <Link to="/projects">
-          <Button variant="outline">Back to Projects</Button>
+          <Button variant="outline">Back to Cognitive Debriefs</Button>
         </Link>
       </div>
     )
@@ -39,29 +54,33 @@ export default function ProjectDetailPage() {
       label: 'Scale Items',
       value: project.scale?.items.length || 0,
       icon: FileText,
+      link: `/projects/${id}/setup`,
     },
     {
       label: 'Participants',
       value: participants.length,
       icon: Users,
+      link: `/projects/${id}/participants`,
     },
     {
       label: 'Interviews',
-      value: '0/0', // TODO: Calculate from interviews
-      icon: ClipboardList,
+      value: `${completedInterviews}/${totalInterviews}`,
+      icon: MessageSquare,
+      link: `/projects/${id}/interviews`,
     },
     {
       label: 'Completion',
-      value: '0%',
+      value: participants.length > 0 ? `${Math.round((completedInterviews / participants.length) * 100)}%` : '0%',
       icon: Download,
+      link: `/projects/${id}/interviews`,
     },
   ]
   
   const quickActions = [
-    { label: 'View/Edit Scale', icon: FileText, path: `/projects/${id}/setup#scale` },
+    { label: 'View/Edit Scale', icon: FileText, path: `/projects/${id}/setup` },
     { label: 'Add Participant', icon: Users, path: `/projects/${id}/participants` },
-    { label: 'Design Interview Guide', icon: ClipboardList, path: `/projects/${id}/setup#guide` },
-    { label: 'Manage Documents', icon: FileText, path: `/projects/${id}/setup#documents` },
+    { label: 'Design Interview Guide', icon: ClipboardList, path: `/projects/${id}/interview-guide` },
+    { label: 'Conduct Interviews', icon: MessageSquare, path: `/projects/${id}/interviews` },
   ]
   
   return (
@@ -69,7 +88,7 @@ export default function ProjectDetailPage() {
       <div className="mb-6">
         <Link to="/projects" className="inline-flex items-center text-sm text-gray-600 hover:text-gray-900 mb-4">
           <ArrowLeft className="h-4 w-4 mr-1" />
-          Back to Projects
+          Back to Cognitive Debriefs
         </Link>
         
         <div className="flex items-start justify-between">
@@ -77,7 +96,6 @@ export default function ProjectDetailPage() {
             <h1 className="text-3xl font-bold text-gray-900">{project.name}</h1>
             <div className="mt-2 flex items-center gap-4 text-sm text-gray-600">
               <span>{project.targetLanguageLabel}</span>
-              {project.sponsor && <span>• {project.sponsor}</span>}
               {project.targetDate && <span>• Due: {formatDate(project.targetDate)}</span>}
             </div>
           </div>
@@ -88,8 +106,8 @@ export default function ProjectDetailPage() {
       <div className="grid grid-cols-4 gap-4 mb-6">
         {stats.map((stat) => {
           const Icon = stat.icon
-          return (
-            <Card key={stat.label}>
+          const content = (
+            <Card className={stat.link ? 'hover:shadow-md transition-shadow cursor-pointer' : ''}>
               <CardContent className="p-6">
                 <div className="flex items-center gap-3">
                   <div className="p-2 bg-blue-100 rounded-md">
@@ -102,6 +120,14 @@ export default function ProjectDetailPage() {
                 </div>
               </CardContent>
             </Card>
+          )
+          
+          return stat.link ? (
+            <Link key={stat.label} to={stat.link}>
+              {content}
+            </Link>
+          ) : (
+            <div key={stat.label}>{content}</div>
           )
         })}
       </div>
@@ -148,14 +174,30 @@ export default function ProjectDetailPage() {
               <span className="text-green-600">✓</span>
               <span>Demographics configured ({project.demographicTemplate} template)</span>
             </div>
-            <div className="flex items-center gap-2 text-gray-400">
-              <span>○</span>
-              <span>Interview guide designed</span>
-            </div>
-            <div className="flex items-center gap-2 text-gray-400">
-              <span>○</span>
-              <span>Participants registered (minimum 5 recommended)</span>
-            </div>
+            {interviewGuide ? (
+              <Link 
+                to={`/projects/${id}/interview-guide`}
+                className="flex items-center gap-2 text-green-600 hover:text-green-700"
+              >
+                <span>✓</span>
+                <span>Interview guide designed</span>
+              </Link>
+            ) : (
+              <Link 
+                to={`/projects/${id}/interview-guide`}
+                className="flex items-center gap-2 text-gray-400 hover:text-gray-600"
+              >
+                <span>○</span>
+                <span>Interview guide designed</span>
+              </Link>
+            )}
+            <Link 
+              to={`/projects/${id}/participants`}
+              className={`flex items-center gap-2 ${participants.length >= 5 ? 'text-green-600 hover:text-green-700' : 'text-gray-400 hover:text-gray-600'}`}
+            >
+              <span>{participants.length >= 5 ? '✓' : '○'}</span>
+              <span>Participants registered ({participants.length}/5 minimum recommended)</span>
+            </Link>
           </div>
         </CardContent>
       </Card>

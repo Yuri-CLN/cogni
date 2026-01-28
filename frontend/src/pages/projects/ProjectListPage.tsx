@@ -14,54 +14,54 @@ export default function ProjectListPage() {
   const { projects, deleteProject, duplicateProject } = useProjects()
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
-
+  
   const filteredProjects = useMemo(() => {
     let filtered = projects
-
+    
     if (searchQuery) {
-      filtered = filtered.filter(p =>
+      filtered = filtered.filter(p => 
         p.name.toLowerCase().includes(searchQuery.toLowerCase())
       )
     }
-
+    
     if (statusFilter !== 'all') {
       filtered = filtered.filter(p => p.status === statusFilter)
     }
-
-    return filtered.sort((a, b) =>
+    
+    return filtered.sort((a, b) => 
       new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
     )
   }, [projects, searchQuery, statusFilter])
-
+  
   const handleDelete = (project: Project) => {
     if (confirm(`Are you sure you want to delete "${project.name}"?`)) {
       deleteProject(project.id)
       toast.success('Project deleted')
     }
   }
-
+  
   const handleDuplicate = (project: Project) => {
     duplicateProject(project.id)
     toast.success('Project duplicated')
   }
-
+  
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Projects</h1>
+        <h1 className="text-3xl font-bold text-gray-900">Cognitive Debriefs</h1>
         <Link to="/projects/new">
           <Button>
             <Plus className="h-4 w-4 mr-2" />
-            New Project
+            New Cognitive Debrief
           </Button>
         </Link>
       </div>
-
+      
       <div className="flex gap-4 mb-6">
         <div className="flex-1 relative">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
           <Input
-            placeholder="Search projects..."
+            placeholder="Search cognitive debriefs..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-10"
@@ -79,19 +79,19 @@ export default function ProjectListPage() {
           <option value="archived">Archived</option>
         </select>
       </div>
-
+      
       {filteredProjects.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center">
             <p className="text-gray-500 mb-4">
-              {projects.length === 0
-                ? "No projects yet. Create your first project to get started."
-                : "No projects match your filters."
+              {projects.length === 0 
+                ? "No cognitive debriefs yet. Create your first cognitive debrief to get started."
+                : "No cognitive debriefs match your filters."
               }
             </p>
             {projects.length === 0 && (
               <Link to="/projects/new">
-                <Button>Create your first project</Button>
+                <Button>Create your first cognitive debrief</Button>
               </Link>
             )}
           </CardContent>
@@ -110,7 +110,6 @@ export default function ProjectListPage() {
                     </Link>
                     <div className="mt-2 flex items-center gap-4 text-sm text-gray-500">
                       <span>{project.targetLanguageLabel}</span>
-                      {project.sponsor && <span>• {project.sponsor}</span>}
                       {project.targetDate && (
                         <span>• Due: {formatDate(project.targetDate)}</span>
                       )}

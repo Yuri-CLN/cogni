@@ -3,6 +3,7 @@ export const STORAGE_KEYS = {
   PARTICIPANTS: 'cogdebrief_participants',
   GUIDES: 'cogdebrief_guides',
   DOCUMENTS: 'cogdebrief_documents',
+  INTERVIEWS: 'cogdebrief_interviews',
 } as const;
 
 export function getStoredData<T>(key: string, defaultValue: T): T {

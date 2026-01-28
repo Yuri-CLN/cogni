@@ -9,11 +9,10 @@ import { StatusBadge } from '@/components/shared/StatusBadge'
 import { FileDropzone } from '@/components/shared/FileDropzone'
 import { validateScaleJson, transformScaleJson } from '@/lib/validators'
 import { toast } from 'sonner'
-import InterviewGuideDesigner from '@/components/survey/SurveyDesigner'
 import DemographicsBuilder from '@/components/survey/DemographicsBuilder'
 import { DemographicField } from '@/types'
 
-type Tab = 'overview' | 'scale' | 'documents' | 'demographics' | 'guide'
+type Tab = 'overview' | 'scale' | 'documents' | 'demographics'
 
 export default function ProjectSetupPage() {
   const { id } = useParams<{ id: string }>()
@@ -27,7 +26,7 @@ export default function ProjectSetupPage() {
       <div className="text-center py-12">
         <p className="text-gray-500 mb-4">Project not found</p>
         <Link to="/projects">
-          <Button variant="outline">Back to Projects</Button>
+          <Button variant="outline">Back to Cognitive Debriefs</Button>
         </Link>
       </div>
     )
@@ -72,7 +71,6 @@ export default function ProjectSetupPage() {
     { id: 'scale', label: 'Scale' },
     { id: 'documents', label: 'Documents' },
     { id: 'demographics', label: 'Demographics' },
-    { id: 'guide', label: 'Interview Guide' },
   ]
   
   return (
@@ -313,11 +311,6 @@ export default function ProjectSetupPage() {
             </div>
           )}
           
-          {activeTab === 'guide' && (
-            <div>
-              <InterviewGuideDesigner projectId={project.id} />
-            </div>
-          )}
         </CardContent>
       </Card>
     </div>

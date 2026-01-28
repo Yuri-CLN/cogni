@@ -7,8 +7,8 @@ import { ROUTES } from './routes';
  */
 export const ROUTE_LABELS: Record<string, string> = {
   [ROUTES.HOME]: 'Home',
-  [ROUTES.PROJECTS]: 'Projects',
-  [ROUTES.CREATE_PROJECT]: 'Create project',
+  [ROUTES.PROJECTS]: 'Cognitive Debrief',
+  [ROUTES.CREATE_PROJECT]: 'Create Cognitive Debrief',
   [ROUTES.CLIENT_PROJECTS]: 'My Projects',
   [ROUTES.TRANSLATE_NOW]: 'Translate Now',
   [ROUTES.FILES]: 'All Files',

@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { SurveyCreator, SurveyCreatorComponent } from 'survey-creator-react'
 import 'survey-core/defaultV2.min.css'
 import 'survey-creator-core/survey-creator-core.min.css'
+import { getCreatorThemeForCreatorUI, getSurveyThemeForCreator } from '@/lib/surveyTheme'
 import { DemographicField } from '@/types'
 import defaultSurvey from '@/data/default-survey.json'
-import defaultTheme from '@/data/default-survey-theme.json'
 
 interface DemographicsBuilderProps {
   value?: DemographicField[]
@@ -34,23 +34,19 @@ export default function DemographicsBuilder({
         showTestSurveyTab: false,
         showJSONEditorTab: true,
         showEmbededSurveyTab: false,
+        showThemeTab: false,
       })
+
+      // Customize Creator UI first screen (Designer tab, tabs bar, editable layout) — primary #2563eb, secondary #9333ea, background #f8fafc
+      creator.applyCreatorTheme(getCreatorThemeForCreatorUI())
       
-      // Use default survey JSON directly
-      const surveyJson = JSON.parse(JSON.stringify(defaultSurvey))
+      // Use default survey JSON and shared theme (primary #2563eb, secondary #9333ea, background #f8fafc)
+      const surveyTheme = getSurveyThemeForCreator()
+      const surveyJson = JSON.parse(JSON.stringify(defaultSurvey)) as Record<string, unknown>
+      surveyJson.theme = JSON.parse(JSON.stringify(surveyTheme))
       
-      // Apply theme
-      if (defaultTheme) {
-        surveyJson.theme = JSON.parse(JSON.stringify(defaultTheme))
-      }
-      
-      // Set the survey JSON
       creator.JSON = surveyJson
-      
-      // Set theme on creator
-      if (defaultTheme) {
-        creator.theme = JSON.parse(JSON.stringify(defaultTheme)) as any
-      }
+      creator.theme = JSON.parse(JSON.stringify(surveyTheme))
       
       // Listen for changes
       let timeoutId: NodeJS.Timeout

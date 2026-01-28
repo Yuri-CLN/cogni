@@ -52,6 +52,25 @@ export interface Project {
   updatedAt: string;
 }
 
+export type ParticipantEventType = 'entered' | 'changed' | 'saved' | 'locked' | 'unlocked';
+
+export interface ParticipantEvent {
+  id: string;
+  type: ParticipantEventType;
+  field?: string; // Field name if it's a field change
+  oldValue?: unknown; // Previous value (for 'changed' events)
+  newValue?: unknown; // New value (for 'changed' events)
+  timestamp: string;
+  userId?: string; // Could be used for multi-user scenarios
+}
+
+export interface ParticipantComment {
+  id: string;
+  text: string;
+  timestamp: string;
+  userId?: string;
+}
+
 export interface Participant {
   id: string;
   projectId: string;
@@ -59,6 +78,12 @@ export interface Participant {
   demographics: Record<string, unknown>;
   status: ParticipantStatus;
   createdAt: string;
+  history?: ParticipantEvent[];
+  comments?: ParticipantComment[];
+  isLocked?: boolean;
+  lockedAt?: string;
+  lockedBy?: string;
+  isSynthetic?: boolean;
 }
 
 export interface InterviewGuide {
@@ -69,6 +94,22 @@ export interface InterviewGuide {
   interviewerNotes: Record<string, string>;
   isActive: boolean;
   createdAt: string;
+}
+
+export interface Interview {
+  id: string;
+  projectId: string;
+  participantId: string;
+  guideId: string;
+  responses: Record<string, unknown>; // Survey responses
+  status: 'scheduled' | 'in_progress' | 'completed' | 'cancelled';
+  scheduledDate?: string;
+  conductedDate?: string;
+  completedDate?: string;
+  interviewerNotes?: string;
+  history?: ParticipantEvent[];
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface Document {
@@ -86,7 +127,7 @@ export interface CreateProjectInput {
   name: string;
   targetLanguage: string;
   targetLanguageLabel: string;
-  sponsor?: string;
+  expectedNumberOfParticipants?: number;
   targetDate?: string;
   scale?: Scale | null;
   demographicTemplate: DemographicTemplate;

@@ -16,19 +16,24 @@ interface ProjectContextType {
 const ProjectContext = createContext<ProjectContextType | null>(null)
 
 export function ProjectProvider({ children }: { children: ReactNode }) {
-  const [projects, setProjects] = useState<Project[]>([])
+  // Initialize from localStorage immediately using lazy initialization
+  const [projects, setProjects] = useState<Project[]>(() => {
+    return getStoredData<Project[]>(STORAGE_KEYS.PROJECTS, [])
+  })
   const [currentProject, setCurrentProjectState] = useState<Project | null>(null)
+  const [isInitialized, setIsInitialized] = useState(false)
   
-  // Load from localStorage on mount
+  // Mark as initialized after first render to prevent overwriting on mount
   useEffect(() => {
-    const stored = getStoredData<Project[]>(STORAGE_KEYS.PROJECTS, [])
-    setProjects(stored)
+    setIsInitialized(true)
   }, [])
   
-  // Persist to localStorage on change
+  // Persist to localStorage on change (but only after initial load)
   useEffect(() => {
-    setStoredData(STORAGE_KEYS.PROJECTS, projects)
-  }, [projects])
+    if (isInitialized) {
+      setStoredData(STORAGE_KEYS.PROJECTS, projects)
+    }
+  }, [projects, isInitialized])
   
   const createProject = (data: CreateProjectInput): Project => {
     const project: Project = {
@@ -36,6 +41,7 @@ export function ProjectProvider({ children }: { children: ReactNode }) {
       ...data,
       status: 'draft',
       scale: data.scale || null,
+      expectedNumberOfParticipants: data.expectedNumberOfParticipants,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }

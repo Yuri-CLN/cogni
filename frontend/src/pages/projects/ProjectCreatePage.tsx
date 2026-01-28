@@ -19,20 +19,20 @@ export default function ProjectCreatePage() {
   const navigate = useNavigate()
   const { createProject } = useProjects()
   const [step, setStep] = useState<Step>(1)
-
+  
   const [formData, setFormData] = useState<Partial<CreateProjectInput>>({
     name: '',
     targetLanguage: '',
     targetLanguageLabel: '',
-    sponsor: '',
     targetDate: '',
+    expectedNumberOfParticipants: undefined,
     scale: null,
     demographicTemplate: 'custom',
     customDemographicFields: [],
   })
-
+  
   const [scaleError, setScaleError] = useState<string | null>(null)
-
+  
   const handleNext = () => {
     if (step === 1) {
       // Only name and target language are required
@@ -45,25 +45,25 @@ export default function ProjectCreatePage() {
       setStep(3)
     }
   }
-
+  
   const handleBack = () => {
     if (step > 1) {
       setStep((step - 1) as Step)
     }
   }
-
+  
   const handleFileUpload = (file: File) => {
     const reader = new FileReader()
     reader.onload = (e) => {
       try {
         const json = JSON.parse(e.target?.result as string)
         const validation = validateScaleJson(json)
-
+        
         if (!validation.valid) {
           setScaleError(validation.errors.join('\n'))
           return
         }
-
+        
         const scale = transformScaleJson(json)
         setFormData(prev => ({ ...prev, scale }))
         setScaleError(null)
@@ -74,7 +74,7 @@ export default function ProjectCreatePage() {
     }
     reader.readAsText(file)
   }
-
+  
   const handleDownloadSample = () => {
     const jsonString = JSON.stringify(sampleScale, null, 2)
     const blob = new Blob([jsonString], { type: 'application/json' })
@@ -88,43 +88,43 @@ export default function ProjectCreatePage() {
     URL.revokeObjectURL(url)
     toast.success('Sample file downloaded')
   }
-
+  
   const handleCreate = () => {
     if (!formData.name || !formData.targetLanguage) {
       toast.error('Please fill in all required fields')
       return
     }
-
+    
     const project = createProject({
       name: formData.name!,
       targetLanguage: formData.targetLanguage!,
       targetLanguageLabel: formData.targetLanguageLabel!,
-      sponsor: formData.sponsor || undefined,
       targetDate: formData.targetDate || undefined,
+      expectedNumberOfParticipants: formData.expectedNumberOfParticipants,
       scale: formData.scale || null,
       demographicTemplate: formData.demographicTemplate || 'minimal',
       customDemographicFields: formData.customDemographicFields || [],
     })
-
-    toast.success('Project created successfully')
+    
+    toast.success('Cognitive debrief created successfully')
     navigate(`/projects/${project.id}`)
   }
-
+  
   const selectedLanguage = languages.find(l => l.code === formData.targetLanguage)
-
+  
   const handleDemographicsChange = (fields: DemographicField[]) => {
-    setFormData(prev => ({
-      ...prev,
+    setFormData(prev => ({ 
+      ...prev, 
       customDemographicFields: fields,
       demographicTemplate: 'custom'
     }))
   }
-
+  
   return (
     <div className="max-w-3xl mx-auto">
       <Card>
         <CardHeader>
-          <CardTitle>Create New Project</CardTitle>
+          <CardTitle>Create New Cognitive Debrief</CardTitle>
           <div className="flex items-center gap-2 mt-4">
             <div className={`flex items-center gap-2 ${step >= 1 ? 'text-blue-600' : 'text-gray-400'}`}>
               <div className={`w-8 h-8 rounded-full flex items-center justify-center ${step >= 1 ? 'bg-blue-600 text-white' : 'bg-gray-200'}`}>
@@ -148,7 +148,7 @@ export default function ProjectCreatePage() {
             </div>
           </div>
         </CardHeader>
-
+        
         <CardContent className="space-y-6">
           {step === 1 && (
             <div className="space-y-4">
@@ -162,7 +162,7 @@ export default function ProjectCreatePage() {
                   placeholder="UPDRS Part II Ukrainian Validation"
                 />
               </div>
-
+              
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Target Language *
@@ -187,18 +187,20 @@ export default function ProjectCreatePage() {
                   ))}
                 </select>
               </div>
-
+              
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
-                  Sponsor <span className="text-gray-400 text-xs font-normal">(optional)</span>
+                  Expected # of Participants <span className="text-gray-400 text-xs font-normal">(optional)</span>
                 </label>
                 <Input
-                  value={formData.sponsor}
-                  onChange={(e) => setFormData(prev => ({ ...prev, sponsor: e.target.value }))}
-                  placeholder="Pharma Corporation"
+                  type="number"
+                  min={1}
+                  value={formData.expectedNumberOfParticipants ?? ''}
+                  onChange={(e) => setFormData(prev => ({ ...prev, expectedNumberOfParticipants: e.target.value ? parseInt(e.target.value, 10) : undefined }))}
+                  placeholder="e.g. 20"
                 />
               </div>
-
+              
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   Target Completion Date <span className="text-gray-400 text-xs font-normal">(optional)</span>
@@ -211,7 +213,7 @@ export default function ProjectCreatePage() {
               </div>
             </div>
           )}
-
+          
           {step === 2 && (
             <div className="space-y-4">
               <div>
@@ -235,21 +237,21 @@ export default function ProjectCreatePage() {
                     toast.error(msg)
                   }}
                 />
-                <Button
-                    v
+                <button
                   onClick={() => setStep(3)}
+                  className="mt-4 text-sm text-blue-600 hover:underline"
                 >
                   Skip for now - upload later
-                </Button>
+                </button>
               </div>
-
+              
               {scaleError && (
                 <div className="p-4 bg-red-50 border border-red-200 rounded-md">
                   <p className="text-sm text-red-800 font-medium mb-2">Validation Errors:</p>
                   <pre className="text-xs text-red-700 whitespace-pre-wrap">{scaleError}</pre>
                 </div>
               )}
-
+              
               {formData.scale && !scaleError && (
                 <div className="p-4 bg-green-50 border border-green-200 rounded-md">
                   <div className="flex items-center justify-between mb-3">
@@ -266,7 +268,7 @@ export default function ProjectCreatePage() {
                       ✕ Remove
                     </button>
                   </div>
-
+                  
                   {formData.scale.items.length > 0 && (
                     <div className="mt-3 pt-3 border-t border-green-200">
                       <p className="text-xs font-medium text-green-800 mb-2">Preview (first 3 questions):</p>
@@ -291,13 +293,13 @@ export default function ProjectCreatePage() {
               )}
             </div>
           )}
-
+          
           {step === 3 && (
             <div className="space-y-4">
               <div>
                 <h3 className="text-lg font-medium mb-2">Participant Demographics Configuration</h3>
                 <p className="text-sm text-gray-600 mb-4">
-                  Use the form builder below to create custom demographic fields for participants.
+                  Use the form builder below to create custom demographic fields for participants. 
                   Add questions like age, sex, education level, and any other relevant information.
                 </p>
                 <DemographicsBuilder
@@ -315,7 +317,7 @@ export default function ProjectCreatePage() {
               </div>
             </div>
           )}
-
+          
           <div className="flex justify-between pt-4 border-t">
             <Button
               variant="outline"
@@ -331,7 +333,7 @@ export default function ProjectCreatePage() {
               </Button>
             ) : (
               <Button onClick={handleCreate}>
-                Create Project
+                Create Cognitive Debrief
               </Button>
             )}
           </div>

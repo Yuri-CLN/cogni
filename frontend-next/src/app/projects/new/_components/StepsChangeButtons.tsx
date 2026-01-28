@@ -77,7 +77,7 @@ export const StepsChangeButtons: FC<StepsChangeButtonsProps> = ({
           disabled={isDisabled || isSubmitting}
           className='project-create__step-change-button project-create__step-change-button--submit'
         >
-          {isSubmitting ? 'Creating...' : 'Create Project'}
+          {isSubmitting ? 'Creating...' : 'Create Cognitive Debrief'}
         </Button>
       ) : (
         <Button

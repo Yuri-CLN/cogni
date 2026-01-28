@@ -29,7 +29,7 @@ export const menuItems: menuItem[] = [
     path: ROUTES.CREATE_PROJECT,
     icon: IconPlus,
     order: 2,
-    hidden: false,
+    hidden: true,
   },
   {
     label: ROUTE_LABELS[ROUTES.PROJECTS],

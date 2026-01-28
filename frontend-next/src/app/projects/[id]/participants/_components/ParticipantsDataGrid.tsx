@@ -124,12 +124,12 @@ export function ParticipantsDataGrid({
         header: 'Demographics',
         enableSorting: false,
         accessorFn: (row) => {
-          // Show first 2-3 demographic fields as preview
+          // Show demographic values only (no labels)
           const entries = Object.entries(row.demographics);
-          return entries.slice(0, 3).map(([key, value]) => {
+          return entries.map(([_key, value]) => {
             const displayValue = Array.isArray(value) ? value.join(', ') : String(value);
-            return `${key.replace(/_/g, ' ')}: ${displayValue}`;
-          }).join('; ');
+            return displayValue;
+          }).join(', ');
         },
         meta: {
           cell: {
@@ -150,7 +150,7 @@ export function ParticipantsDataGrid({
             variant: 'date',
             size: 'small',
           },
-          size: 150,
+          size: 180,
         },
       },
       {

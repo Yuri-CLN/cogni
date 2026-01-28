@@ -26,7 +26,7 @@ interface BasicInfoFormValues {
   name: string;
   targetLanguage: string;
   targetLanguageLabel: string;
-  sponsor: string;
+  expectedNumberOfParticipants: string;
   targetDate: string;
 }
 
@@ -41,7 +41,7 @@ export default function CreateProjectPage() {
     name: '',
     targetLanguage: '',
     targetLanguageLabel: '',
-    sponsor: '',
+    expectedNumberOfParticipants: undefined,
     targetDate: '',
     scale: null,
     demographicTemplate: 'custom',
@@ -66,7 +66,7 @@ export default function CreateProjectPage() {
   const handleNext = () => {
     if (step === 1) {
       if (!formData.name || !formData.targetLanguage) {
-        toast.error('Please fill in Project Name and Target Language');
+        toast.error('Please fill in Cognitive Debrief Name and Target Language');
         return;
       }
       setStep(2);
@@ -130,16 +130,24 @@ export default function CreateProjectPage() {
         name: prev.name,
         targetLanguage: prev.targetLanguage,
         targetLanguageLabel: prev.targetLanguageLabel,
-        sponsor: prev.sponsor,
+        expectedNumberOfParticipants: prev.expectedNumberOfParticipants,
         targetDate: prev.targetDate,
       });
       const newKey = JSON.stringify(values);
       if (prevKey === newKey) {
         return prev;
       }
+      // Convert expectedNumberOfParticipants from string to number
+      const updatedValues: Partial<CreateProjectInput> = {
+        ...values,
+        expectedNumberOfParticipants:
+          values.expectedNumberOfParticipants && values.expectedNumberOfParticipants !== ''
+            ? parseInt(values.expectedNumberOfParticipants, 10)
+            : undefined,
+      };
       return {
         ...prev,
-        ...values,
+        ...updatedValues,
       };
     });
   }, []);
@@ -175,17 +183,17 @@ export default function CreateProjectPage() {
         name: formData.name,
         targetLanguage: targetLanguageCode,
         targetLanguageLabel: targetLanguageLabelValue,
-        sponsor: formData.sponsor || undefined,
+        expectedNumberOfParticipants: formData.expectedNumberOfParticipants,
         targetDate: formData.targetDate || undefined,
         scale: formData.scale || null,
         demographicTemplate: formData.demographicTemplate || 'minimal',
         customDemographicFields: formData.customDemographicFields || [],
       });
 
-      toast.success('Project created successfully');
+      toast.success('Cognitive debrief created successfully');
       router.push(`/projects/${project.id}`);
     } catch (error) {
-      toast.error('Failed to create project');
+      toast.error('Failed to create cognitive debrief');
       console.error('Create error:', error);
     }
   };
@@ -203,7 +211,7 @@ export default function CreateProjectPage() {
         divider
         disableNegativeMargins
         size='large'
-        cardTitle='Create project'
+        cardTitle='Create Cognitive Debrief'
         className='project-create__header'
         endSlot={
           <ProjectSteps
@@ -221,7 +229,7 @@ export default function CreateProjectPage() {
             name: formData.name || '',
             targetLanguage: formData.targetLanguage || '',
             targetLanguageLabel: formData.targetLanguageLabel || '',
-            sponsor: formData.sponsor || '',
+            expectedNumberOfParticipants: formData.expectedNumberOfParticipants?.toString() || '',
             targetDate: formData.targetDate || '',
           }}
           onValuesChange={handleBasicInfoChange}

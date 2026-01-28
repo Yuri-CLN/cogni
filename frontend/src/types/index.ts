@@ -28,12 +28,32 @@ export interface Project {
   targetLanguageLabel: string;
   sponsor?: string;
   targetDate?: string;
+  expectedNumberOfParticipants?: number;
   status: 'draft' | 'active' | 'completed' | 'archived';
   scale: Scale | null;
   demographicTemplate: 'minimal' | 'extended' | 'custom';
   customDemographicFields: DemographicField[];
   createdAt: string;
   updatedAt: string;
+}
+
+export type ParticipantEventType = 'entered' | 'changed' | 'saved' | 'locked' | 'unlocked';
+
+export interface ParticipantEvent {
+  id: string;
+  type: ParticipantEventType;
+  field?: string; // Field name if it's a field change
+  oldValue?: any; // Previous value (for 'changed' events)
+  newValue?: any; // New value (for 'changed' events)
+  timestamp: string;
+  userId?: string; // Could be used for multi-user scenarios
+}
+
+export interface ParticipantComment {
+  id: string;
+  text: string;
+  timestamp: string;
+  userId?: string;
 }
 
 export interface Participant {
@@ -43,6 +63,12 @@ export interface Participant {
   demographics: Record<string, any>;
   status: 'draft' | 'approved' | 'archived' | 'enrolled' | 'interviewed' | 'study completed';
   createdAt: string;
+  history: ParticipantEvent[];
+  comments: ParticipantComment[];
+  isLocked?: boolean;
+  lockedAt?: string;
+  lockedBy?: string;
+  isSynthetic?: boolean;
 }
 
 export interface InterviewGuide {
@@ -53,6 +79,22 @@ export interface InterviewGuide {
   interviewerNotes: Record<string, string>;
   isActive: boolean;
   createdAt: string;
+}
+
+export interface Interview {
+  id: string;
+  projectId: string;
+  participantId: string;
+  guideId: string;
+  responses: Record<string, any>; // Survey responses
+  status: 'scheduled' | 'in_progress' | 'completed' | 'cancelled';
+  scheduledDate?: string;
+  conductedDate?: string;
+  completedDate?: string;
+  interviewerNotes?: string;
+  history: ParticipantEvent[];
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface Document {
@@ -72,6 +114,7 @@ export interface CreateProjectInput {
   targetLanguageLabel: string;
   sponsor?: string;
   targetDate?: string;
+  expectedNumberOfParticipants?: number;
   scale?: Scale | null;
   demographicTemplate: 'minimal' | 'extended' | 'custom';
   customDemographicFields: DemographicField[];

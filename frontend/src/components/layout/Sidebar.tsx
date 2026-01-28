@@ -1,14 +1,26 @@
-import { Link, useLocation } from 'react-router-dom'
-import { FolderKanban, Settings } from 'lucide-react'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { FolderKanban, Settings, Wrench, Users, FileText, MessageSquare, FileCheck } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export default function Sidebar() {
   const location = useLocation()
+  const { id } = useParams<{ id: string }>()
+  const isProjectContext = !!id
   
-  const navItems = [
-    { path: '/projects', label: 'Projects', icon: FolderKanban },
+  const globalNavItems = [
+    { path: '/projects', label: 'Cognitive Debriefs', icon: FolderKanban },
     { path: '/settings', label: 'Settings', icon: Settings },
   ]
+  
+  const projectNavItems = id ? [
+    { path: `/projects/${id}/setup`, label: 'Setup', icon: Wrench },
+    { path: `/projects/${id}/participants`, label: 'Manage Participants', icon: Users },
+    { path: `/projects/${id}/interview-guide`, label: 'Design Interview Guide', icon: FileText },
+    { path: `/projects/${id}/interviews`, label: 'Interviews', icon: MessageSquare },
+    { path: `/projects/${id}/evidence`, label: 'Manage Evidence', icon: FileCheck },
+  ] : []
+  
+  const navItems = isProjectContext ? projectNavItems : globalNavItems
   
   return (
     <aside className="w-64 bg-white border-r border-gray-200 flex flex-col">
@@ -21,7 +33,8 @@ export default function Sidebar() {
         <ul className="space-y-1">
           {navItems.map((item) => {
             const Icon = item.icon
-            const isActive = location.pathname.startsWith(item.path)
+            const isActive = location.pathname === item.path || 
+              (item.path !== '/projects' && location.pathname.startsWith(item.path))
             
             return (
               <li key={item.path}>

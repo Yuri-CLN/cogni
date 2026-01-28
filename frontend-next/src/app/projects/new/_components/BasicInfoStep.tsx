@@ -10,7 +10,7 @@ interface BasicInfoFormValues {
   name: string;
   targetLanguage: string;
   targetLanguageLabel: string;
-  sponsor: string;
+  expectedNumberOfParticipants: string;
   targetDate: string;
 }
 
@@ -52,7 +52,7 @@ export const BasicInfoStep = ({
       name: initialValues?.name || '',
       targetLanguage: initialValues?.targetLanguage || '',
       targetLanguageLabel: initialValues?.targetLanguageLabel || '',
-      sponsor: initialValues?.sponsor || '',
+      expectedNumberOfParticipants: initialValues?.expectedNumberOfParticipants || '',
       targetDate: initialValues?.targetDate || '',
     },
   });
@@ -76,7 +76,7 @@ export const BasicInfoStep = ({
         name: initialValues?.name || '',
         targetLanguage: initialValues?.targetLanguage || '',
         targetLanguageLabel: initialValues?.targetLanguageLabel || '',
-        sponsor: initialValues?.sponsor || '',
+        expectedNumberOfParticipants: initialValues?.expectedNumberOfParticipants || '',
         targetDate: initialValues?.targetDate || '',
       });
       lastInitialValuesRef.current = currentKey;
@@ -124,18 +124,18 @@ export const BasicInfoStep = ({
             variant='contained'
             color='secondary'
           >
-            <CardHeader cardTitle='Basic Info' description='Name & target language' />
+            <CardHeader cardTitle='Basic Info' description='Cognitive debrief name & target language' />
 
             <CardContent>
               <Grid columns='2' gap='6'>
                 <Controller
                   name='name'
                   control={control}
-                  rules={{ required: 'Project name is required' }}
+                  rules={{ required: 'Cognitive debrief name is required' }}
                   render={({ field }) => (
                     <TextField
                       {...field}
-                      label='Project Name'
+                      label='Cognitive Debrief Name'
                       variant='surface'
                       required
                       placeholder='UPDRS Part II Ukrainian Validation'
@@ -168,15 +168,17 @@ export const BasicInfoStep = ({
                 />
 
                 <Controller
-                  name='sponsor'
+                  name='expectedNumberOfParticipants'
                   control={control}
                   render={({ field }) => (
                     <TextField
                       {...field}
                       variant='surface'
-                      label='Sponsor'
+                      type='number'
+                      label='Expected # of Participants'
                       helpText='Optional'
-                      placeholder='Pharma Corporation'
+                      placeholder='e.g. 20'
+                      min={1}
                     />
                   )}
                 />

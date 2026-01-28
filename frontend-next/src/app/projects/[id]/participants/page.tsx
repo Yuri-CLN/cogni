@@ -31,7 +31,6 @@ import {
 } from '@/services/queriesFn/cogdebriefParticipantsFn';
 import type { Participant } from '@/types/projects';
 import { ProjectHeader } from '../_components/ProjectHeader';
-import { ParticipantModal } from './_components/ParticipantModal';
 import { ParticipantCard } from './_components/ParticipantCard';
 import { ParticipantsDataGrid } from './_components/ParticipantsDataGrid';
 import { useViewMode } from '@/utils/useViewMode';
@@ -62,8 +61,6 @@ export default function ParticipantsPage() {
   const updateParticipantMutation = useUpdateParticipant();
   const deleteParticipantMutation = useDeleteParticipant();
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingParticipant, setEditingParticipant] = useState<Participant | null>(null);
   const [deletingParticipant, setDeletingParticipant] = useState<Participant | null>(null);
 
   // Use view mode hook for table/cards switching
@@ -87,16 +84,11 @@ export default function ParticipantsPage() {
   };
 
   const handleCreateClick = () => {
-    setEditingParticipant(null);
-    setIsModalOpen(true);
+    router.push(`/projects/${projectId}/participants/new`);
   };
 
   const handleEdit = (participantId: string) => {
-    const participant = participants.find((p) => p.id === participantId);
-    if (participant) {
-      setEditingParticipant(participant);
-      setIsModalOpen(true);
-    }
+    router.push(`/projects/${projectId}/participants/${participantId}`);
   };
 
   const handleDeleteClick = (participantId: string) => {
@@ -136,28 +128,6 @@ export default function ParticipantsPage() {
     }
   }, [updateParticipantMutation, projectId]);
 
-  const handleCreate = useCallback(async (data: { demographics: Record<string, unknown>; status: string }) => {
-    await createParticipantMutation.mutateAsync({
-      projectId,
-      data,
-    });
-  }, [createParticipantMutation, projectId]);
-
-  const handleUpdate = useCallback(async (participantId: string, data: { demographics: Record<string, unknown> }) => {
-    await updateParticipantMutation.mutateAsync({
-      projectId,
-      participantId,
-      data,
-    });
-  }, [updateParticipantMutation, projectId]);
-
-  const buildSurveyJson = () => {
-    // Use the demographics survey from the project's customDemographicFields
-    // For now, use default survey
-    return null; // null means use default survey
-  };
-
-  const surveyJson = buildSurveyJson();
 
   if (projectLoading) {
     return (
@@ -248,20 +218,6 @@ export default function ParticipantsPage() {
           )}
         </Flex>
       </Card>
-
-      {/* Participant Modal */}
-      <ParticipantModal
-        isOpen={isModalOpen}
-        onClose={() => {
-          setIsModalOpen(false);
-          setEditingParticipant(null);
-        }}
-        participant={editingParticipant}
-        projectId={projectId}
-        onCreate={handleCreate}
-        onUpdate={handleUpdate}
-        surveyJson={surveyJson}
-      />
 
       {/* Delete Confirmation Dialog */}
       <AlertDialogRoot open={!!deletingParticipant} onOpenChange={(open) => !open && setDeletingParticipant(null)}>
