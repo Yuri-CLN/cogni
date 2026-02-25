@@ -1,6 +1,7 @@
 import {
   IconFolder,
   IconLayoutDashboard,
+  IconLanguage,
   IconPlus,
   IconSettings,
 } from '@tabler/icons-react';
@@ -39,10 +40,17 @@ export const menuItems: menuItem[] = [
     hidden: false,
   },
   {
+    label: ROUTE_LABELS[ROUTES.TRANSLATE_NOW],
+    path: ROUTES.TRANSLATE_NOW,
+    icon: IconLanguage,
+    order: 4,
+    hidden: false,
+  },
+  {
     label: ROUTE_LABELS[ROUTES.SETTINGS],
     path: ROUTES.SETTINGS,
     icon: IconSettings,
-    order: 4,
+    order: 5,
     hidden: false,
   },
 ];

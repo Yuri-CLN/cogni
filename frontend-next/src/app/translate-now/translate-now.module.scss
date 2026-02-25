@@ -1,0 +1,305 @@
+.uploadCard {
+  :global(.file-upload__dropzone) {
+    min-height: 120px;
+  }
+}
+
+.treeCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.treeList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.treeItem {
+  display: flex;
+  flex-direction: column;
+}
+
+.treeFileRow {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: var(--gray-1);
+  border: 1px solid var(--gray-6);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--gray-2);
+  }
+}
+
+.treeFileRowSelected {
+  background-color: var(--accent-2);
+  border-color: var(--accent-6);
+}
+
+.treeExpandBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--gray-9);
+
+  &:hover {
+    background-color: var(--gray-4);
+    color: var(--gray-12);
+  }
+}
+
+.treeExpandPlaceholder {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.treeFileIcon {
+  display: flex;
+  align-items: center;
+  margin-right: 8px;
+  color: var(--gray-9);
+}
+
+.treeFileInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.treeFileName {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-12);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.treeFileMeta {
+  font-size: 11px;
+  color: var(--gray-9);
+}
+
+.treeChildren {
+  margin-left: 28px;
+  margin-top: 4px;
+  padding-left: 12px;
+  border-left: 2px solid var(--gray-5);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+// React Flow
+.reactFlowContainer {
+  width: 100%;
+  height: 360px;
+  background: var(--gray-2);
+  border-radius: var(--radius-3);
+  border: 1px solid var(--gray-6);
+  overflow: hidden;
+}
+
+.reactFlow {
+  :global(.react-flow__node.selected) {
+    .reactFlowNode {
+      box-shadow: 0 0 0 2px var(--accent-8);
+      border-color: var(--accent-7);
+    }
+  }
+}
+
+.reactFlowNode {
+  padding: 10px 14px;
+  background: var(--gray-1);
+  border: 1px solid var(--gray-6);
+  border-radius: 8px;
+  box-shadow: var(--shadow-2);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 140px;
+
+  &:hover {
+    background: var(--gray-2);
+    border-color: var(--gray-7);
+    box-shadow: var(--shadow-3);
+  }
+}
+
+.reactFlowNodeFile {
+  padding: 12px 16px;
+  min-width: 180px;
+}
+
+.reactFlowNodeContent {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.reactFlowNodeTask {
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 120px;
+}
+
+.reactFlowNodePlus {
+  padding: 0;
+  min-width: 40px;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: var(--gray-1);
+    border-color: var(--gray-6);
+  }
+}
+
+.plusNodeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--accent-9);
+
+  &:hover {
+    background: var(--accent-2);
+    color: var(--accent-11);
+  }
+}
+
+.reactFlowHandle {
+  width: 8px !important;
+  height: 8px !important;
+  background: var(--accent-9) !important;
+  border: 2px solid white !important;
+}
+
+.taskPanelTabs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  :global(.tabs__content) {
+    padding-top: 0;
+  }
+}
+
+.deliverablesTimeline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.deliverablesItem {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.deliverablesItemHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--gray-2);
+  border: 1px solid var(--gray-5);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: var(--gray-3);
+  }
+}
+
+.deliverablesChevron {
+  flex-shrink: 0;
+  color: var(--gray-9);
+}
+
+.outputList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.outputPackage {
+  padding: 8px 12px;
+  background-color: var(--gray-2);
+  border: 1px solid var(--gray-5);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.outputArtifacts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-left: 20px;
+  padding-top: 4px;
+}
+
+.outputArtifact {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--gray-4);
+  }
+}
+
+.flowBuilderCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.detailCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.emptyCard {
+  padding: 24px;
+  text-align: center;
+}
